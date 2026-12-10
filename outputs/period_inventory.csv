@@ -1,0 +1,323 @@
+period_normalized,n_records,n_raw_variants,raw_examples,is_undated,is_modern_or_copy,has_range,has_alternative,has_open_bound,is_uncertain,has_reuse,structure_category,legacy_first_pass
+New Kingdom,7164,1,'New Kingdom',False,False,False,False,False,False,False,single,New Kingdom
+Middle Kingdom,4671,1,'Middle Kingdom',False,False,False,False,False,False,False,single,Middle Kingdom
+"New Kingdom, Ramesside",3715,3,"'New Kingdom, Ramesside' | 'New Kingdom, Ramesside\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n' | 'New Kingdom, Ramesside\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n'",False,False,False,False,False,False,False,single,New Kingdom
+Third Intermediate Period,1325,1,'Third Intermediate Period',False,False,False,False,False,False,False,single,Third Intermediate
+Late Period,1193,1,'Late Period',False,False,False,False,False,False,False,single,Late Period
+"New Kingdom, Amarna Period",1097,1,"'New Kingdom, Amarna Period'",False,False,False,False,False,False,False,single,New Kingdom
+Late Period–Ptolemaic Period,899,5,'Late Period–Ptolemaic Period' | 'Late Period-Ptolemaic Period' | 'Late Period– Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+Roman Period,702,1,'Roman Period',False,False,False,False,False,False,False,single,Roman
+Second Intermediate Period,565,1,'Second Intermediate Period',False,False,False,False,False,False,False,single,Second Intermediate
+Ptolemaic Period,521,2,'Ptolemaic Period' | 'Ptolemaic  Period',False,False,False,False,False,False,False,single,Ptolemaic
+Old Kingdom,519,1,'Old Kingdom',False,False,False,False,False,False,False,single,Old Kingdom
+"Late Period, Saite",515,1,"'Late Period, Saite'",False,False,False,False,False,False,False,single,Late Period
+Middle Kingdom–Early New Kingdom,502,1,'Middle Kingdom–Early New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Middle Kingdom–Second Intermediate Period,397,3,'Middle Kingdom–Second Intermediate Period' | 'Middle Kingdom– Second Intermediate Period' | 'Middle Kingdom-Second Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Early Dynastic Period,371,1,'Early Dynastic Period',False,False,False,False,False,False,False,single,Early Dynastic
+Predynastic Period,358,1,'Predynastic Period',False,False,False,False,False,False,False,single,Predynastic
+Second Intermediate Period–Early New Kingdom,270,1,'Second Intermediate Period–Early New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Third Intermediate Period–Late Period,199,3,'Third Intermediate Period–Late Period' | 'Third Intermediate Period – Late Period' | 'Third Intermediate Period - Late Period',False,False,True,False,False,False,False,range,Multi-period
+Third Intermediate Period or later,193,1,'Third Intermediate Period or later',False,False,False,False,True,False,False,open_bound,Third Intermediate
+Ptolemaic or Roman Period,191,1,'Ptolemaic or Roman Period',False,False,False,True,False,False,False,alternative,Multi-period
+"Probably New Kingdom, Ramesside–Third Intermediate Period",153,2,"'Probably New Kingdom, Ramesside–Third Intermediate Period' | 'Probably New Kingdom, Ramesside–Third Intermediate Period\r\n'",False,False,True,False,False,True,False,range,Multi-period
+Ptolemaic Period–Roman Period,136,2,'Ptolemaic Period–Roman Period' | 'Ptolemaic Period--Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Late Middle Kingdom–Early New Kingdom,135,1,'Late Middle Kingdom–Early New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Original: New Kingdom,134,1,'Original: New Kingdom',False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Old Kingdom–First Intermediate Period,121,1,'Old Kingdom–First Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Twentieth Century; original New Kingdom,114,1,'Twentieth Century; original New Kingdom',False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+"Predynastic, Naqada II",110,1,"'Predynastic, Naqada II'",False,False,False,False,False,False,False,single,Predynastic
+Late Middle Kingdom,97,1,'Late Middle Kingdom',False,False,False,False,False,False,False,single,Middle Kingdom
+Late Middle Kingdom–Second Intermediate Period,87,1,'Late Middle Kingdom–Second Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Neolithic Period,70,1,'Neolithic Period',False,False,False,False,False,False,False,single,Unmatched
+First Intermediate Period,61,1,'First Intermediate Period',False,False,False,False,False,False,False,single,First Intermediate
+Meroitic Period,49,1,'Meroitic Period',False,False,False,False,False,False,False,single,Unmatched
+"Predynastic, Late Naqada l–Naqada II",49,1,"'Predynastic, Late Naqada l–Naqada II'",False,False,True,False,False,False,False,range,Predynastic
+Late Period–Roman Period,47,2,'Late Period–Roman Period' | 'Late Period – Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Late Ptolemaic or Roman Period,45,1,'Late Ptolemaic or Roman Period',False,False,False,True,False,False,False,alternative,Multi-period
+"Neolithic Period, Buto–Merimda–Maadi",39,1,"'Neolithic Period, Buto–Merimda–Maadi'",False,False,True,False,False,False,False,range,Unmatched
+Late Old Kingdom,36,1,'Late Old Kingdom',False,False,False,False,False,False,False,single,Old Kingdom
+Unknown,32,1,'Unknown',True,False,False,False,False,False,False,undated,Unmatched
+Late Old Kingdom–Early Middle Kingdom,31,1,'Late Old Kingdom–Early Middle Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Lower Paleolithic Period,30,1,'Lower Paleolithic Period',False,False,False,False,False,False,False,single,Unmatched
+First Intermediate Period–Middle Kingdom,29,1,'First Intermediate Period–Middle Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Napatan Period,28,1,'Napatan Period',False,False,False,False,False,False,False,single,Unmatched
+Islamic Period,26,1,'Islamic Period',False,False,False,False,False,False,False,single,Unmatched
+Persian–Ptolemaic Period,25,1,'Persian-Ptolemaic Period',False,False,True,False,False,False,False,range,Ptolemaic
+Old Kingdom–Middle Kingdom,24,1,'Old Kingdom–Middle Kingdom',False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, Badarian",23,1,"'Predynastic, Badarian'",False,False,False,False,False,False,False,single,Predynastic
+"Predynastic, Naqada II–Naqada III",23,1,"'Predynastic, Naqada II–Naqada III'",False,False,True,False,False,False,False,range,Predynastic
+"Predynastic, Naqada III",22,1,"'Predynastic, Naqada III'",False,False,False,False,False,False,False,single,Predynastic
+"Twentieth Century; original New Kingdom, Ramesside",21,1,"'Twentieth Century; original New Kingdom, Ramesside'",False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Late Period–Ptolemaic,20,1,'Late Period–Ptolemaic',False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, Naqada I",20,1,"'Predynastic, Naqada I'",False,False,False,False,False,False,False,single,Predynastic
+Roman Period or later,20,1,'Roman Period or later',False,False,False,False,True,False,False,open_bound,Roman
+Late New Kingdom to early Third Intermediate Period,19,1,'Late New Kingdom to early Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Date being researched,18,1,'Date being researched',True,False,False,False,False,False,False,undated,Unmatched
+Late Period or later,18,1,'Late Period or later',False,False,False,False,True,False,False,open_bound,Late Period
+Third Intermediate Period or Late Period,18,1,'Third Intermediate Period or Late Period',False,False,False,True,False,False,False,alternative,Multi-period
+Late Period (Saite),17,1,'Late Period (Saite)',False,False,False,False,False,False,False,single,Late Period
+Late Period to Roman Period,17,1,'Late Period to Roman Period',False,False,True,False,False,False,False,range,Multi-period
+"New Kingdom, Ramesside (?)",17,1,"'New Kingdom, Ramesside (?)'",False,False,False,False,False,True,False,uncertain,New Kingdom
+Neolithic–Predynastic Period,16,1,'Neolithic–Predynastic Period',False,False,True,False,False,False,False,range,Predynastic
+New Kingdom–Third Intermediate Period,16,3,'New Kingdom–Third Intermediate Period' | 'New Kingdom – Third Intermediate Period' | 'New Kingdom-Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Early New Kingdom,15,1,'Early New Kingdom',False,False,False,False,False,False,False,single,New Kingdom
+"New Kingdom, Ramesside Period",15,1,"'New Kingdom, Ramesside Period'",False,False,False,False,False,False,False,single,New Kingdom
+"New Kingdom, Ramesside–Late Period",15,1,"'New Kingdom, Ramesside–Late Period'",False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, Naqada III–Early Dynastic Period",15,1,"'Predynastic, Naqada III–Early Dynastic Period'",False,False,True,False,False,False,False,range,Multi-period
+Early Dynastic Period–Old Kingdom,14,1,'Early Dynastic Period–Old Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Predynastic Period–Old Kingdom,14,1,'Predynastic Period–Old Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Late Period ?,13,1,'Late Period ?',False,False,False,False,False,True,False,uncertain,Late Period
+New Kingdom ?,12,1,'New Kingdom ?',False,False,False,False,False,True,False,uncertain,New Kingdom
+Paleolithic to Neolithic,12,1,'Paleolithic to Neolithic',False,False,True,False,False,False,False,range,Unmatched
+Third Intermediate Period (Kushite),12,1,'Third Intermediate Period (Kushite)',False,False,False,False,False,False,False,single,Third Intermediate
+Third Intermediate Period–Kushite Period,12,1,'Third Intermediate Period–Kushite Period',False,False,True,False,False,False,False,range,Third Intermediate
+First Intermediate Period–early Middle Kingdom,11,1,'First Intermediate Period–early Middle Kingdom',False,False,True,False,False,False,False,range,Multi-period
+New Kingdom or later,11,2,'New Kingdom or later' | 'New Kingdom or later\r\n\r\n\r\n\r\n\r\n\r\n\r\n',False,False,False,False,True,False,False,open_bound,New Kingdom
+Ptolemaic–Early Roman Period,11,1,'Ptolemaic–Early Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Third Intermediate Period ?,11,1,'Third Intermediate Period ?',False,False,False,False,False,True,False,uncertain,Third Intermediate
+"Late Period, Saite–Ptolemaic Period",9,1,"'Late Period, Saite–Ptolemaic Period'",False,False,True,False,False,False,False,range,Multi-period
+Middle Kingdom ?,9,1,'Middle Kingdom ?',False,False,False,False,False,True,False,uncertain,Middle Kingdom
+Middle–New Kingdom,9,2,'Middle–New Kingdom' | 'Middle-New Kingdom',False,False,True,False,False,False,False,range,New Kingdom
+Modern,9,1,'Modern',False,True,False,False,False,False,False,modern_or_copy,Unmatched
+Ptolemaic Period ?,9,1,'Ptolemaic Period ?',False,False,False,False,False,True,False,uncertain,Ptolemaic
+Roman Period ?,9,1,'Roman Period ?',False,False,False,False,False,True,False,uncertain,Roman
+Roman Period?,9,1,'Roman Period?',False,False,False,False,False,True,False,uncertain,Roman
+Early Dynastic Period ?,8,1,'Early Dynastic Period ?',False,False,False,False,False,True,False,uncertain,Early Dynastic
+Late New Kingdom,8,1,'Late New Kingdom',False,False,False,False,False,False,False,single,New Kingdom
+"Late Period, Saite Period",8,1,"'Late Period, Saite Period'",False,False,False,False,False,False,False,single,Late Period
+Neolithic Period–Predynastic Period,8,1,'Neolithic Period–Predynastic Period',False,False,True,False,False,False,False,range,Predynastic
+"Predynastic, Late Naqada III",8,1,"'Predynastic, Late Naqada III'",False,False,False,False,False,False,False,single,Predynastic
+"Predynastic, Late Naqada l–Early Naqada II",8,2,"'Predynastic, Late Naqada l–Early Naqada II' | 'Predynastic, Late Naqada l– Early Naqada II'",False,False,True,False,False,False,False,range,Predynastic
+Third Intermediate Period–Ptolemaic Period,8,1,'Third Intermediate Period–Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+A-Group,7,1,'A-Group',False,False,False,False,False,False,False,single,Unmatched
+C-Group,7,1,'C-Group',False,False,False,False,False,False,False,single,Unmatched
+Late Period or Ptolemaic Period,7,1,'Late Period or Ptolemaic Period',False,False,False,True,False,False,False,alternative,Multi-period
+"Late Period, Persian Period",7,1,"'Late Period, Persian Period'",False,False,False,False,False,False,False,single,Late Period
+Middle Kingdom (?),7,1,'Middle Kingdom (?)',False,False,False,False,False,True,False,uncertain,Middle Kingdom
+Middle Kingdom–early New Kingdom,7,1,'Middle Kingdom–early New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+"New Kingdom, Ramesside, later than",7,1,"'New Kingdom, Ramesside, later than'",False,False,False,False,True,False,False,open_bound,New Kingdom
+"Predynastic, Late Naqada III–Early Dynastic Period",7,1,"'Predynastic, Late Naqada III–Early Dynastic Period'",False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, Naqada III–Dynasty 1",7,2,"'Predynastic, Naqada III-Dynasty 1' | 'Predynastic, Naqada III–Dynasty 1'",False,False,True,False,False,False,False,range,Predynastic
+Third Intermediate Period–Saite Period,7,1,'Third Intermediate Period–Saite Period',False,False,True,False,False,False,False,range,Third Intermediate
+Uncertain,7,1,'Uncertain',True,False,False,False,False,False,False,undated,Unmatched
+"Late Period, Kushite–Saite",6,1,"'Late Period, Kushite–Saite'",False,False,True,False,False,False,False,range,Late Period
+Middle Paleolithic Period,6,1,'Middle Paleolithic Period',False,False,False,False,False,False,False,single,Unmatched
+"New Kingdom, Ramesside–Third Intermediate Period",6,2,"'New Kingdom, Ramesside–Third Intermediate Period' | 'New Kingdom, Ramesside - Third Intermediate Period'",False,False,True,False,False,False,False,range,Multi-period
+New Kingdom–Late Period,6,2,'New Kingdom–Late Period' | 'New Kingdom – Late Period',False,False,True,False,False,False,False,range,Multi-period
+"Third Intermediate Period, Kushite Period",6,1,"'Third Intermediate Period, Kushite Period'",False,False,False,False,False,False,False,single,Third Intermediate
+Early Ptolemaic Period,5,1,'Early Ptolemaic Period',False,False,False,False,False,False,False,single,Ptolemaic
+"Late Middle Kingdom or New Kingdom, Ramesside",5,1,"'Late Middle Kingdom or New Kingdom, Ramesside'",False,False,False,True,False,False,False,alternative,Multi-period
+Late Period (?),5,1,'Late Period (?)',False,False,False,False,False,True,False,uncertain,Late Period
+Late Period (Saite)–Ptolemaic Period,5,2,'Late Period (Saite)–Ptolemaic Period' | 'Late Period (Saite) – Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+Middle Kingdom or Second Intermediate Period,5,1,'Middle Kingdom or Second Intermediate Period',False,False,False,True,False,False,False,alternative,Multi-period
+"New Kingdom, Ramesside or later",5,1,"'New Kingdom, Ramesside or later'",False,False,False,False,True,False,False,open_bound,New Kingdom
+New Kingdom–Ptolemaic,5,1,'New Kingdom–Ptolemaic',False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, Late Naqada II",5,1,"'Predynastic, Late Naqada II'",False,False,False,False,False,False,False,single,Predynastic
+"Predynastic, Late Naqada I–Early Naqada II",5,1,"'Predynastic, Late Naqada I–Early Naqada II'",False,False,True,False,False,False,False,range,Predynastic
+Second Intermediate Period–New Kingdom,5,1,'Second Intermediate Period–New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Third Intermediate Period (Kushite)–Late Period,5,1,'Third Intermediate Period (Kushite)–Late Period',False,False,True,False,False,False,False,range,Multi-period
+Coptic Period,4,1,'Coptic Period',False,False,False,False,False,False,False,single,Coptic
+Late Old Kingdom–First Intermediate Period,4,2,'Late Old Kingdom–First Intermediate Period' | 'Late Old Kingdom-First Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Middle Kingdom–New Kingdom,4,1,'Middle Kingdom–New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Middle Paleolithic,4,1,'Middle Paleolithic',False,False,False,False,False,False,False,single,Unmatched
+"New Kingdom, Ramesside ?",4,1,"'New Kingdom, Ramesside ?'",False,False,False,False,False,True,False,uncertain,New Kingdom
+Old Kingdom–New Kingdom,4,1,'Old Kingdom–New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, Naqada l–Early Naqada II",4,1,"'Predynastic, Naqada l–Early Naqada II'",False,False,True,False,False,False,False,range,Predynastic
+Ptolemaic–Byzantine Period,4,1,'Ptolemaic–Byzantine Period',False,False,True,False,False,False,False,range,Multi-period
+Ptolemaic–Roman Period,4,2,'Ptolemaic‒Roman Period' | 'Ptolemaic–Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Ramesside–Third Intermediate Period,4,1,'Ramesside–Third Intermediate Period',False,False,True,False,False,False,False,range,Third Intermediate
+Roman Period or earlier,4,1,'Roman Period or earlier',False,False,False,False,True,False,False,open_bound,Roman
+Second Intermediate Period–early New Kingdom,4,1,'Second Intermediate Period–early New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Dates being researched,3,1,'Dates being researched',True,False,False,False,False,False,False,undated,Unmatched
+Late New Kingdom–Third Intermediate Period,3,2,'Late New Kingdom–Third Intermediate Period' | 'Late New Kingdom – Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+"Late Period, Saite or later",3,1,"'Late Period, Saite or later'",False,False,False,False,True,False,False,open_bound,Late Period
+"Late Period, Saite?",3,2,"""'Late Period, Saite?"" | 'Late Period, Saite?'",False,False,False,False,False,True,False,uncertain,Late Period
+Late Second Intermediate Period,3,1,'Late Second Intermediate Period',False,False,False,False,False,False,False,single,Second Intermediate
+Late Second Intermediate Period–Early New Kingdom,3,1,'Late Second Intermediate Period–Early New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Middle Kingdom or later,3,1,'Middle Kingdom or later',False,False,False,False,True,False,False,open_bound,Middle Kingdom
+New Kingdom to Third Intermediate Period,3,1,'New Kingdom to Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+"New Kingdom, Ramesside, probably later",3,1,"'New Kingdom, Ramesside, probably later'",False,False,False,False,True,True,False,open_bound,New Kingdom
+Predynastic–Early Dynastic,3,1,'Predynastic–Early Dynastic',False,False,True,False,False,False,False,range,Multi-period
+Probably Ptolemaic Period,3,1,'Probably Ptolemaic Period',False,False,False,False,False,True,False,uncertain,Ptolemaic
+Ramesside Period,3,1,'Ramesside Period',False,False,False,False,False,False,False,single,Unmatched
+"Roman Period, Augustus",3,1,"'Roman Period, Augustus'",False,False,False,False,False,False,False,single,Roman
+"Roman Period, later than",3,1,"'Roman Period, later than'",False,False,False,False,True,False,False,open_bound,Roman
+Second Intermediate Period–early Dynasty 18,3,1,'Second Intermediate Period–early Dynasty 18',False,False,True,False,False,False,False,range,Second Intermediate
+Upper Paleolithic Period,3,1,'Upper Paleolithic Period',False,False,False,False,False,False,False,single,Unmatched
+Early Dynastic Period–New Kingdom,2,1,'Early Dynastic Period–New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Early Middle Paleolithic,2,1,'Early Middle Paleolithic',False,False,False,False,False,False,False,single,Unmatched
+Early New Kingdom–Ramesside Period,2,1,'Early New Kingdom–Ramesside Period',False,False,True,False,False,False,False,range,New Kingdom
+First Persian Period,2,1,'First Persian Period',False,False,False,False,False,False,False,single,Unmatched
+"Late 19th Century, original New Kingdom (ca. 1479–1458 B.C.)",2,1,"'Late 19th Century, original New Kingdom (ca. 1479–1458 B.C.)'",False,True,True,False,False,False,False,modern_or_copy,New Kingdom
+Late Middle Kingdom or early second Intermediate Period,2,1,'Late Middle Kingdom or early second Intermediate Period',False,False,False,True,False,False,False,alternative,Multi-period
+Late Naqada II,2,1,'Late Naqada II',False,False,False,False,False,False,False,single,Unmatched
+Late New Kingdom to Third Intermediate Period,2,1,'Late New Kingdom to Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Late New Kingdom–Early Third Intermediate Period,2,1,'Late New Kingdom–Early Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Late Period–Early Ptolemaic Period,2,1,'Late Period–Early Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+Middle Kingdom?,2,1,'Middle Kingdom?',False,False,False,False,False,True,False,uncertain,Middle Kingdom
+Middle or Late New Kingdom,2,1,'Middle or Late New Kingdom',False,False,False,True,False,False,False,alternative,New Kingdom
+Neolithic,2,1,'Neolithic',False,False,False,False,False,False,False,single,Unmatched
+Neolithic Period ?,2,1,'Neolithic Period ?',False,False,False,False,False,True,False,uncertain,Unmatched
+New KIngdom,2,1,'New KIngdom',False,False,False,False,False,False,False,single,New Kingdom
+New Kingdom or early Third Intermediate Period,2,1,'New Kingdom or early Third Intermediate Period',False,False,False,True,False,False,False,alternative,Multi-period
+New Kingdom to Late Period,2,1,'New Kingdom to Late Period',False,False,True,False,False,False,False,range,Multi-period
+"New Kingdom, Ramesside Period–Third Intermediate Period",2,1,"'New Kingdom, Ramesside Period–Third Intermediate Period'",False,False,True,False,False,False,False,range,Multi-period
+"New Kingdom, Ramesside or Third Intermediate Period",2,1,"'New Kingdom, Ramesside or Third Intermediate Period'",False,False,False,True,False,False,False,alternative,Multi-period
+"New Kingdom, post-Amarna Period",2,1,"'New Kingdom, post-Amarna Period'",False,False,False,False,False,False,False,single,New Kingdom
+New Kingdom–Ptolemaic Period,2,1,'New Kingdom–Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, Naqada II–Early Dynastic Period",2,1,"'Predynastic, Naqada II–Early Dynastic Period'",False,False,True,False,False,False,False,range,Multi-period
+"Predynastic, early Naqada II",2,1,"'Predynastic, early Naqada II'",False,False,False,False,False,False,False,single,Predynastic
+Probably Late Period,2,1,'Probably Late Period',False,False,False,False,False,True,False,uncertain,Late Period
+Ptolemaic Period or Roman Period,2,1,'Ptolemaic Period or Roman Period',False,False,False,True,False,False,False,alternative,Multi-period
+"Ptolemaic Period, early",2,1,"'Ptolemaic Period, early'",False,False,False,False,False,False,False,single,Ptolemaic
+Roman Period and later,2,1,'Roman Period and later',False,False,False,False,True,False,False,open_bound,Roman
+Saite Period,2,1,'Saite Period',False,False,False,False,False,False,False,single,Unmatched
+Third Intermediate Period or earlier,2,1,'Third Intermediate Period or earlier',False,False,False,False,True,False,False,open_bound,Third Intermediate
+Third Intermediate Period–Islamic Period,2,1,'Third Intermediate Period–Islamic Period',False,False,True,False,False,False,False,range,Third Intermediate
+Third Intermediate Period–Late Period ?,2,1,'Third Intermediate Period–Late Period ?',False,False,True,False,False,True,False,range,Multi-period
+Twentieth Century; original Middle Kingdom,2,1,'Twentieth Century; original Middle Kingdom',False,True,False,False,False,False,False,modern_or_copy,Middle Kingdom
+,1,0,,True,False,False,False,False,False,False,undated,Unmatched
+Byzantine Period,1,1,'Byzantine Period',False,False,False,False,False,False,False,single,Byzantine
+Byzantine Period or later,1,1,'Byzantine Period or later',False,False,False,False,True,False,False,open_bound,Byzantine
+Byzantine or Islamic Period,1,1,'Byzantine or Islamic Period',False,False,False,True,False,False,False,alternative,Byzantine
+Byzantine–Islamic Period?,1,1,'Byzantine–Islamic Period?',False,False,True,False,False,True,False,range,Byzantine
+Dynasty 30–Ptolemaic Period,1,1,'Dynasty 30–Ptolemaic Period',False,False,True,False,False,False,False,range,Ptolemaic
+Dynasty 30–early Ptolemaic Period,1,1,'Dynasty 30–early Ptolemaic Period',False,False,True,False,False,False,False,range,Ptolemaic
+Early Dynastic Period–Early Old Kingdom,1,1,'Early Dynastic Period–Early Old Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Early Middle Kingdom,1,1,'Early Middle Kingdom',False,False,False,False,False,False,False,single,Middle Kingdom
+End of Late Period–Ptolemaic Period,1,1,'End of Late Period–Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+First Intermediate Period?,1,1,'First Intermediate Period?',False,False,False,False,False,True,False,uncertain,First Intermediate
+First Intermediate Period–Early Middle Kingdom,1,1,'First Intermediate Period–Early Middle Kingdom',False,False,True,False,False,False,False,range,Multi-period
+"Islamic Period, perhaps",1,1,"'Islamic Period, perhaps'",False,False,False,False,False,True,False,uncertain,Unmatched
+Kushite Period–Late Period,1,1,'Kushite Period–Late Period',False,False,True,False,False,False,False,range,Late Period
+Late Antique,1,1,'Late Antique',False,False,False,False,False,False,False,single,Unmatched
+Late Dynastic–Ptolemaic Period,1,1,'Late Dynastic - Ptolemaic Period',False,False,True,False,False,False,False,range,Ptolemaic
+Late Middle Kingdom or Second Intermediate Period,1,1,'Late Middle Kingdom or Second Intermediate Period',False,False,False,True,False,False,False,alternative,Multi-period
+Late Middle Kingdom or early Second Intermediate Period,1,1,'Late Middle Kingdom or early Second Intermediate Period',False,False,False,True,False,False,False,alternative,Multi-period
+Late Middle Kingdom–New Kingdom,1,1,'Late Middle Kingdom–New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Late Middle Kingdom–early Second Intermediate Period,1,1,'Late Middle Kingdom - early Second Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Late Naqada III or early Dynasty 1,1,1,'Late Naqada III or early Dynasty 1',False,False,False,True,False,False,False,alternative,Unmatched
+Late Naqada II–possibly early Naqada III,1,1,'Late Naqada II–possibly early Naqada III',False,False,True,False,False,True,False,range,Unmatched
+Late Naqada I–Early Naqada II,1,1,'Late Naqada I–Early Naqada II',False,False,True,False,False,False,False,range,Unmatched
+Late Naqada l–Early Naqada II,1,1,'Late Naqada l–Early Naqada II',False,False,True,False,False,False,False,range,Unmatched
+Late New Kingdom (Ramesside),1,1,'Late New Kingdom (Ramesside)',False,False,False,False,False,False,False,single,New Kingdom
+Late New Kingdom or later,1,1,'Late New Kingdom or later',False,False,False,False,True,False,False,open_bound,New Kingdom
+Late New Kingdom–Ptolemaic Period,1,1,'Late New Kingdom–Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+Late New Kingdom–early Third Intermediate Period,1,1,'Late New Kingdom–early Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Late Period (Saite) or later,1,1,'Late Period (Saite) or later',False,False,False,False,True,False,False,open_bound,Late Period
+Late Period and Modern,1,1,'Late Period and Modern',False,True,True,False,False,False,False,modern_or_copy,Late Period
+Late Period or Roman Period,1,1,'Late Period or Roman Period',False,False,False,True,False,False,False,alternative,Multi-period
+Late Period to Ptolemaic Period,1,1,'Late Period to Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+Late Period to early Ptolemaic Period,1,1,'Late Period to early Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+"Late Period, Kushite–early Saite",1,1,"'Late Period, Kushite-early Saite'",False,False,True,False,False,False,False,range,Late Period
+"Late Period, Saite or Persian",1,1,"'Late Period, Saite or Persian'",False,False,False,True,False,False,False,alternative,Late Period
+"Late Period, probably Saite Period",1,1,"'Late Period, probably Saite Period'",False,False,False,False,False,True,False,uncertain,Late Period
+Late Period: Persian,1,1,'Late Period: Persian',False,False,False,False,False,False,False,single,Late Period
+Late Period?,1,1,'Late Period?',False,False,False,False,False,True,False,uncertain,Late Period
+Late Period–Ptolemaic Period?,1,1,'Late Period–Ptolemaic Period?',False,False,True,False,False,True,False,range,Multi-period
+Late Period–early Ptolemaic,1,1,'Late Period–early Ptolemaic',False,False,True,False,False,False,False,range,Multi-period
+Late Period–early Roman Period,1,1,'Late Period–early Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Late Period–middle Ptolemaic Period,1,1,'Late Period–middle Ptolemaic Period',False,False,True,False,False,False,False,range,Multi-period
+Late Perod–Ptolemaic Period,1,1,'Late Perod–Ptolemaic Period',False,False,True,False,False,False,False,range,Ptolemaic
+Late Predynastic Period,1,1,'Late Predynastic Period',False,False,False,False,False,False,False,single,Predynastic
+Late Ptolemaic Period,1,1,'Late Ptolemaic Period',False,False,False,False,False,False,False,single,Ptolemaic
+Late Ptolemaic Period–early Roman Period,1,1,'Late Ptolemaic Period–early Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Late Ramesside–Saite Period,1,1,'Late Ramesside–Saite Period',False,False,True,False,False,False,False,range,Unmatched
+Late Roman Period,1,1,'Late Roman Period',False,False,False,False,False,False,False,single,Roman
+Late Second Intermediate Period–early New Kingdom,1,1,'Late Second Intermediate Period–early New Kingdom',False,False,True,False,False,False,False,range,Multi-period
+Later Third Intermediate Period–Late Period,1,1,'Later Third Intermediate Period–Late Period',False,False,True,False,False,False,False,range,Multi-period
+Lower Paleolithic Period (?),1,1,'Lower Paleolithic Period (?)',False,False,False,False,False,True,False,uncertain,Unmatched
+Meroitic,1,1,'Meroitic',False,False,False,False,False,False,False,single,Unmatched
+Middle Kingdom (/),1,1,'Middle Kingdom (/)',False,False,False,False,False,True,False,uncertain,Middle Kingdom
+Middle Kingdom to Second Intermediate Period,1,1,'Middle Kingdom to Second Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+"Middle Kingdom, Dynasty 12",1,1,"'Middle Kingdom, Dynasty 12'",False,False,False,False,False,False,False,single,Middle Kingdom
+"Middle Kingdom, probably",1,1,"'Middle Kingdom, probably'",False,False,False,False,False,True,False,uncertain,Middle Kingdom
+Middle Kingdom–Early New Kingdom; reused Third Intermediate Period,1,1,'Middle Kingdom–Early New Kingdom; reused Third Intermediate Period',False,False,True,False,False,False,True,range,Multi-period
+Middle Kingdom–Second Intermediate Period (?),1,1,'Middle Kingdom-Second Intermediate Period (?)',False,False,True,False,False,True,False,range,Multi-period
+Middle Kingdom–Sedcond Intermediate Period,1,1,'Middle Kingdom–Sedcond Intermediate Period',False,False,True,False,False,False,False,range,Middle Kingdom
+Middle Kingdom–Third Intermediate Period,1,1,'Middle Kingdom–Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Modern (model); New Kingdom (original),1,1,'Modern (model); New Kingdom (original)',False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Modern (model); Old Kingdom (original),1,1,'Modern (model); Old Kingdom (original)',False,True,False,False,False,False,False,modern_or_copy,Old Kingdom
+"Modern (sickle); New Kingdom, Ramesside (sickle inserts)",1,1,"'Modern (sickle); New Kingdom, Ramesside (sickle inserts)'",False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Modern ?,1,1,'Modern ?',False,True,False,False,False,True,False,modern_or_copy,Unmatched
+"Modern, Old Kingdom (original)",1,1,"'Modern, Old Kingdom (original)'",False,True,False,False,False,False,False,modern_or_copy,Old Kingdom
+Naqada II,1,1,'Naqada II',False,False,False,False,False,False,False,single,Unmatched
+Naqada III,1,1,'Naqada III',False,False,False,False,False,False,False,single,Unmatched
+Naqada III–Dynasty 1,1,1,'Naqada III–Dynasty 1',False,False,True,False,False,False,False,range,Unmatched
+Naqada IIc–d1,1,1,'Naqada IIc–d1',False,False,True,False,False,False,False,range,Unmatched
+Neolithic or later,1,1,'Neolithic or later',False,False,False,False,True,False,False,open_bound,Unmatched
+New Kingdom or Third Intermediate Period,1,1,'New Kingdom or Third Intermediate Period',False,False,False,True,False,False,False,alternative,Multi-period
+New Kingdom or later ?,1,1,'New Kingdom or later ?',False,False,False,False,True,True,False,open_bound,New Kingdom
+New Kingdom to 3rd Intermediate Period,1,1,'New Kingdom to 3rd Intermediate Period',False,False,True,False,False,False,False,range,New Kingdom
+"New Kingdom, Amarna Period–Ramesside",1,1,"'New Kingdom, Amarna Period–Ramesside'",False,False,True,False,False,False,False,range,New Kingdom
+"New Kingdom, Amarna Period–post-Amarna Period",1,1,"'New Kingdom, Amarna Period - post-Amarna Period'",False,False,True,False,False,False,False,range,New Kingdom
+"New Kingdom, Ramesside perhaps",1,1,"'New Kingdom, Ramesside perhaps'",False,False,False,False,False,True,False,uncertain,New Kingdom
+"New Kingdom, Ramesside, possibly later",1,1,"'New Kingdom, Ramesside, possibly later'",False,False,False,False,True,True,False,open_bound,New Kingdom
+"New Kingdom, Ramesside–Kushite Period",1,1,"'New Kingdom, Ramesside–Kushite Period'",False,False,True,False,False,False,False,range,New Kingdom
+"New Kingdom, early",1,1,"'New Kingdom, early'",False,False,False,False,False,False,False,single,New Kingdom
+"New Kingdom, late",1,1,"'New Kingdom, late'",False,False,False,False,False,False,False,single,New Kingdom
+"New Kingdom, possibly",1,1,"'New Kingdom, possibly'",False,False,False,False,False,True,False,uncertain,New Kingdom
+"New Kingdom, possibly Ramesside Period",1,1,"'New Kingdom, possibly Ramesside Period'",False,False,False,False,False,True,False,uncertain,New Kingdom
+New Kingdom?,1,1,'New Kingdom?',False,False,False,False,False,True,False,uncertain,New Kingdom
+New Kingdom–Third Intermediate Period?,1,1,'New Kingdom–Third Intermediate Period?',False,False,True,False,False,True,False,range,Multi-period
+New Kingdom–late Third Intermediate Period,1,1,'New Kingdom–late Third Intermediate Period',False,False,True,False,False,False,False,range,Multi-period
+Old Kingdom ?,1,1,'Old Kingdom ?',False,False,False,False,False,True,False,uncertain,Old Kingdom
+Old Syrian Period,1,1,'Old Syrian Period',False,False,False,False,False,False,False,single,Unmatched
+"Original New Kingdom, Ramesside",1,1,"'Original New Kingdom, Ramesside'",False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Original: New Kingom,1,1,'Original: New Kingom',False,True,False,False,False,False,False,modern_or_copy,Unmatched
+Original: Old Kingdom,1,1,'Original: Old Kingdom',False,True,False,False,False,False,False,modern_or_copy,Old Kingdom
+Persian Period or later,1,1,'Persian Period or later',False,False,False,False,True,False,False,open_bound,Unmatched
+Possibly Third Intermediate Period–Late Period,1,1,'Possibly Third Intermediate Period–Late Period',False,False,True,False,False,True,False,range,Multi-period
+Predynastic (?),1,1,'Predynastic (?)',False,False,False,False,False,True,False,uncertain,Predynastic
+"Predynastic Period, Naqada III–Early Dynastic Period",1,1,"'Predynastic Period, Naqada III–Early Dynastic Period'",False,False,True,False,False,False,False,range,Multi-period
+"Predynastic Period, late Naqada III",1,1,"'Predynastic Period, late Naqada III'",False,False,False,False,False,False,False,single,Predynastic
+"Predynastic Period, mid Naqada I-early Naqada II",1,1,"'Predynastic Period, mid Naqada I-early Naqada II'",False,False,False,False,False,False,False,single,Predynastic
+Predynastic Period–Dynasty I,1,1,'Predynastic Period-Dynasty I',False,False,True,False,False,False,False,range,Predynastic
+"Predynastic, Naqada II Period",1,1,"'Predynastic, Naqada II Period'",False,False,False,False,False,False,False,single,Predynastic
+"Predynastic, Naqada IIc–d2",1,1,"'Predynastic, Naqada IIc-d2'",False,False,True,False,False,False,False,range,Predynastic
+"Predynastic, Naqada I–early Naqada II",1,1,"'Predynastic, Naqada I–early Naqada II'",False,False,True,False,False,False,False,range,Predynastic
+"Predynastic, Naqada l–Naqada II",1,1,"'Predynastic, Naqada l–Naqada II'",False,False,True,False,False,False,False,range,Predynastic
+"Predynastic, late Naqada I–early Naqada II",1,1,"'Predynastic, late Naqada I–early Naqada II'",False,False,True,False,False,False,False,range,Predynastic
+Probably Neolithic–Predynastic Period,1,1,'Probably Neolithic–Predynastic Period',False,False,True,False,False,True,False,range,Predynastic
+Probably New Kingdom–Third Intermediate Period,1,1,'Probably New Kingdom - Third Intermediate Period',False,False,True,False,False,True,False,range,Multi-period
+Probably Third Intermediate Period,1,1,'Probably Third Intermediate Period',False,False,False,False,False,True,False,uncertain,Third Intermediate
+Ptolemaic,1,1,'Ptolemaic',False,False,False,False,False,False,False,single,Ptolemaic
+Ptolemaic Period or later,1,1,'Ptolemaic Period or later',False,False,False,False,True,False,False,open_bound,Ptolemaic
+Ptolemaic Period to Roman Period,1,1,'Ptolemaic Period to Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Ptolemaic Period–early Roman Period,1,1,'Ptolemaic Period - early Roman Period',False,False,True,False,False,False,False,range,Multi-period
+Ptolemaic or Roman Period?,1,1,'Ptolemaic or Roman Period?',False,False,False,True,False,True,False,alternative,Multi-period
+Ptolemaic–Roman,1,1,'Ptolemaic–Roman',False,False,True,False,False,False,False,range,Multi-period
+Ramesside,1,1,'Ramesside',False,False,False,False,False,False,False,single,Unmatched
+Roman Period and Islamic Period,1,1,'Roman Period and Islamic Period',False,False,True,False,False,False,False,range,Roman
+"Roman Period, Claudian or early Flavian",1,1,"'Roman Period, Claudian or early Flavian'",False,False,False,True,False,False,False,alternative,Roman
+"Roman Period, Hadrian",1,1,"'Roman Period, Hadrian'",False,False,False,False,False,False,False,single,Roman
+"Roman Period, Nero",1,1,"'Roman Period, Nero'",False,False,False,False,False,False,False,single,Roman
+"Roman Period, Trajan",1,1,"'Roman Period, Trajan'",False,False,False,False,False,False,False,single,Roman
+"Roman Period, early",1,1,"'Roman Period, early'",False,False,False,False,False,False,False,single,Roman
+Roman–Coptic Period,1,1,'Roman-Coptic Period',False,False,True,False,False,False,False,range,Multi-period
+Saite Period–Late Period,1,1,'Saite Period–Late Period',False,False,True,False,False,False,False,range,Late Period
+Second Intermdiate Period,1,1,'Second Intermdiate Period',False,False,False,False,False,False,False,single,Unmatched
+Second Intermediate Period (?),1,1,'Second Intermediate Period (?)',False,False,False,False,False,True,False,uncertain,Second Intermediate
+"Second Intermediate Period, Hyksos",1,1,"'Second Intermediate Period, Hyksos'",False,False,False,False,False,False,False,single,Second Intermediate
+Second Intermediate Period–Early New Kingdom ?,1,1,'Second Intermediate Period–Early New Kingdom ?',False,False,True,False,False,True,False,range,Multi-period
+Second–Third Intermediate Period,1,1,'Second–Third Intermediate Period',False,False,True,False,False,False,False,range,Third Intermediate
+Third Intermediate Period (?),1,1,'Third Intermediate Period (?)',False,False,False,False,False,True,False,uncertain,Third Intermediate
+Third Intermediate Period (including Kushite),1,1,'Third Intermediate Period (including Kushite)',False,False,False,False,False,False,False,single,Third Intermediate
+Third Intermediate Period or Saite Period,1,1,'Third Intermediate Period or Saite Period',False,False,False,True,False,False,False,alternative,Third Intermediate
+"Third Intermediate Period, Kushite?",1,1,"'Third Intermediate Period, Kushite?'",False,False,False,False,False,True,False,uncertain,Third Intermediate
+"Third Intermediate Period, possibly earlier",1,1,"'Third Intermediate Period, possibly earlier'",False,False,False,False,True,True,False,open_bound,Third Intermediate
+Third Intermediate PeriodLate Period,1,1,'Third Intermediate PeriodLate Period',False,False,False,False,False,False,False,single,Multi-period
+Third Intermediate Period–Kushite,1,1,'Third Intermediate Period–Kushite',False,False,True,False,False,False,False,range,Third Intermediate
+Third Intermediate Period–Late Period (?),1,1,'Third Intermediate Period–Late Period (?)',False,False,True,False,False,True,False,range,Multi-period
+"Third Intermediate Period–Late Period, Kushite or later",1,1,"'Third Intermediate Period–Late Period, Kushite or later'",False,False,True,False,True,False,False,range,Multi-period
+Third Intermediate or Late Period,1,1,'Third Intermediate or Late Period',False,False,False,True,False,False,False,alternative,Multi-period
+Third Intermediate–Late Period,1,1,'Third Intermediate–Late Period',False,False,True,False,False,False,False,range,Multi-period
+Third Intermeidate–Late Period,1,1,'Third Intermeidate–Late Period',False,False,True,False,False,False,False,range,Late Period
+Twentieth Century,1,1,'Twentieth Century',False,True,False,False,False,False,False,modern_or_copy,Unmatched
+"Twentieth Century; New Kingdom, Ramesside",1,1,"'Twentieth Century; New Kingdom, Ramesside'",False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Twentieth Century; original Early New Kingdom,1,1,'Twentieth Century; original Early New Kingdom',False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Twentieth Century; original First Intermediate Period–Middle Kingdom,1,1,'Twentieth Century; original First Intermediate Period–Middle Kingdom',False,True,True,False,False,False,False,modern_or_copy,Multi-period
+"Twentieth Century; original New Kingdom, Ramesside Period",1,1,"'Twentieth Century; original New Kingdom, Ramesside Period'",False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+"Twentieth Century; original New Kingdom; New Kingdom, Ramesside",1,1,"'Twentieth Century; original New Kingdom; New Kingdom, Ramesside'",False,True,False,False,False,False,False,modern_or_copy,New Kingdom
+Twentieth Century; original Old Kingdom,1,1,'Twentieth Century; original Old Kingdom',False,True,False,False,False,False,False,modern_or_copy,Old Kingdom
+early Ptolemaic Period,1,1,'early Ptolemaic Period',False,False,False,False,False,False,False,single,Ptolemaic

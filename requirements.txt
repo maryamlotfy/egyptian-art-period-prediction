@@ -1,0 +1,27 @@
+# Egyptian Art Period Prediction — project dependencies
+# Python 3.12 (tested with 3.12.16, Homebrew, Apple Silicon)
+#
+# Rebuild the environment from a clean checkout:
+#   /opt/homebrew/bin/python3.12 -m venv .venv
+#   .venv/bin/python -m pip install -r requirements.txt
+#
+# Only direct dependencies are listed; pip resolves their sub-dependencies.
+
+# Data handling
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+
+# Machine learning
+scikit-learn==1.9.1
+torch==2.15.0
+
+# Association rule mining
+mlxtend==0.25.0
+
+# Visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Testing
+pytest==9.2.0

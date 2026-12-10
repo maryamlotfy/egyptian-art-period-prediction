@@ -1,0 +1,29 @@
+# --- Python environment (rebuild with requirements.txt) ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Data: large, or regenerable from the raw file by running the scripts ---
+# Raw Met file (or the symbolic link to it); download from the Met Open Access repo
+data/
+# Intermediate datasets produced by the pipeline
+processed/
+# Any stray copy of the raw file
+MetObjects.csv
+
+# outputs/ is tracked on purpose: small result tables (CSV) and figures are
+# research evidence. Large model files saved there are excluded:
+outputs/**/*.pt
+outputs/**/*.pkl
+outputs/**/*.joblib
+
+# --- Operating system and editor clutter ---
+.DS_Store
+~$*
+.vscode/
+.idea/
+
+# --- Local, machine-specific settings and secrets ---
+.env

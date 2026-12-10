@@ -1,0 +1,270 @@
+"""Map Met ``Period`` strings to major historical periods (Phase 2, Task 2.2).
+
+How a Period string is mapped
+-----------------------------
+1. Normalize formatting (``period_text.normalize_period_text``).
+2. Correct known spelling errors and expand abbreviated ranges
+   (:data:`TYPO_CORRECTIONS`, :data:`ABBREVIATION_EXPANSIONS`). Every
+   correction is listed here so that the change is documented.
+3. Find every period *term* in the string ("Ramesside", "Saite",
+   "Dynasty 30", "Naqada II", ...) and translate it to a major period
+   (an *era*) using :data:`ERA_TERMS`.
+4. Decide a mapping status:
+
+   * ``single_era``: all terms point to one era. This includes ranges that
+     stay inside one era ("Predynastic, Naqada I–Naqada II").
+   * ``multi_era``: terms point to two or more eras ("Late Period–Ptolemaic").
+   * ``modern_or_copy``: a modern object or a copy of an ancient one.
+   * ``undated``: "Unknown", "Date being researched", empty.
+   * ``parallel_culture``: a non-Egyptian culture that does not fit the
+     Egyptian sequence (Nubian A-Group, Meroitic, Old Syrian ...).
+   * ``unmapped``: none of the above; should not occur (tested).
+
+This module only maps text to eras. Which eras become classes, and whether
+uncertain or open-ended records are used for training, are separate
+decisions (Tasks 2.4–2.5).
+"""
+
+import re
+
+from period_text import normalize_period_text, period_structure_flags
+
+# --- Era vocabulary -----------------------------------------------------------
+
+# Major periods in chronological order. The position in this tuple is used
+# to find the earliest and latest era a string mentions.
+ERAS: tuple[str, ...] = (
+    "Paleolithic",
+    "Neolithic",
+    "Predynastic",
+    "Early Dynastic",
+    "Old Kingdom",
+    "First Intermediate Period",
+    "Middle Kingdom",
+    "Second Intermediate Period",
+    "New Kingdom",
+    "Third Intermediate Period",
+    "Late Period",
+    "Ptolemaic Period",
+    "Roman Period",
+    "Late Antique",
+    "Islamic Period",
+)
+ERA_INDEX: dict[str, int] = {era: i for i, era in enumerate(ERAS)}
+
+# Dynasty 25 (the Kushite kings). The Met's own records place it in the
+# Third Intermediate Period: 85 records read Period "Third Intermediate
+# Period" with Dynasty "Dynasty 25 (Kushite)", and the Late Period begins in
+# 664 BCE with Dynasty 26 (Saite). Only 7 records follow the other
+# convention ("Late Period, Kushite–Saite"). Change this to "Late Period" to
+# test the alternative.
+DEFAULT_KUSHITE_ERA: str = "Third Intermediate Period"
+
+# Conventional dynasty -> era assignment used by Egyptologists and the Met.
+# (Dynasty 11 began in the First Intermediate Period; it is assigned to the
+# Middle Kingdom here. It does not occur in any Period string.)
+_DYNASTY_ERA_RANGES: tuple[tuple[int, int, str], ...] = (
+    (1, 2, "Early Dynastic"),
+    (3, 8, "Old Kingdom"),
+    (9, 10, "First Intermediate Period"),
+    (11, 12, "Middle Kingdom"),
+    (13, 17, "Second Intermediate Period"),
+    (18, 20, "New Kingdom"),
+    (21, 24, "Third Intermediate Period"),
+    (26, 31, "Late Period"),
+)
+_ROMAN_NUMERALS: dict[str, int] = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
+
+
+def _term(pattern: str) -> re.Pattern:
+    """Compile a whole-word, case-insensitive pattern."""
+    return re.compile(rf"\b(?:{pattern})\b", re.IGNORECASE)
+
+
+# (era, pattern) pairs. A string can match several of them.
+ERA_TERMS: tuple[tuple[str, re.Pattern], ...] = (
+    ("Paleolithic", _term(r"paleolithic")),
+    ("Neolithic", _term(r"neolithic")),
+    ("Predynastic", _term(r"predynastic|naqada|badarian")),
+    ("Early Dynastic", _term(r"early dynastic")),
+    ("Old Kingdom", _term(r"old kingdom")),
+    ("First Intermediate Period", _term(r"first intermediate")),
+    ("Middle Kingdom", _term(r"middle kingdom")),
+    ("Second Intermediate Period", _term(r"second intermediate|hyksos")),
+    ("New Kingdom", _term(r"new kingdom|ramesside|(?:post-)?amarna")),
+    ("Third Intermediate Period", _term(r"third intermediate|3rd intermediate")),
+    ("Late Period", _term(r"late period|late dynastic|saite|persian")),
+    ("Ptolemaic Period", _term(r"ptolemaic")),
+    ("Roman Period", _term(r"roman")),
+    ("Late Antique", _term(r"byzantine|coptic|late antique")),
+    ("Islamic Period", _term(r"islamic")),
+)
+_KUSHITE_RE = _term(r"kushite")
+_DYNASTY_RE = re.compile(r"\bdynasty\s+(\d{1,2}|[ivx]{1,4})\b", re.IGNORECASE)
+
+# Cultures outside the Egyptian period sequence.
+PARALLEL_CULTURE_TERMS: tuple[tuple[str, re.Pattern], ...] = (
+    ("Nubian", _term(r"a-group|c-group|napatan|meroitic")),
+    ("Levantine", _term(r"old syrian")),
+)
+
+# --- Documented text corrections ----------------------------------------------
+
+# (pattern, replacement, reason). Applied in order, case-insensitive.
+TYPO_CORRECTIONS: tuple[tuple[str, str, str], ...] = (
+    (r"\bIntermeidate\b", "Intermediate", "misspelling"),
+    (r"\bIntermdiate\b", "Intermediate", "misspelling"),
+    (r"\bSedcond\b", "Second", "misspelling"),
+    (r"\bKingom\b", "Kingdom", "misspelling"),
+    (r"\bPerod\b", "Period", "misspelling"),
+    (r"\bNaqada l\b", "Naqada I", "lower-case L typed instead of Roman numeral I"),
+    (r"PeriodLate\b", "Period–Late", "missing range separator"),
+)
+
+# Abbreviated ranges where the shared word is written only once.
+ABBREVIATION_EXPANSIONS: dict[str, str] = {
+    "Middle–New Kingdom": "Middle Kingdom–New Kingdom",
+    "Second–Third Intermediate Period": (
+        "Second Intermediate Period–Third Intermediate Period"
+    ),
+}
+
+
+def correct_period_text(normalized: str) -> str:
+    """Apply the documented spelling corrections and range expansions.
+
+    Args:
+        normalized: Output of ``normalize_period_text``.
+
+    Returns:
+        The corrected string (unchanged if no correction applies).
+
+    Example:
+        >>> correct_period_text("Second Intermdiate Period")
+        'Second Intermediate Period'
+    """
+    corrected = normalized
+    for pattern, replacement, _reason in TYPO_CORRECTIONS:
+        corrected = re.sub(pattern, replacement, corrected, flags=re.IGNORECASE)
+    return ABBREVIATION_EXPANSIONS.get(corrected, corrected)
+
+
+# --- Term detection -----------------------------------------------------------
+
+
+def _dynasty_number(token: str) -> int:
+    """Convert '30' or 'I' to an integer dynasty number."""
+    return int(token) if token.isdigit() else _ROMAN_NUMERALS.get(token.lower(), -1)
+
+
+def _era_for_dynasty(number: int, kushite_era: str) -> str | None:
+    """Return the era of a dynasty number, or None if unknown."""
+    if number == 25:
+        return kushite_era
+    for first, last, era in _DYNASTY_ERA_RANGES:
+        if first <= number <= last:
+            return era
+    return None
+
+
+def find_eras(text: str, kushite_era: str = DEFAULT_KUSHITE_ERA) -> list[str]:
+    """List every era a (corrected) Period string refers to, oldest first.
+
+    Args:
+        text: A corrected Period string.
+        kushite_era: Era assigned to "Kushite" and Dynasty 25.
+
+    Returns:
+        Distinct era names in chronological order; empty if none found.
+
+    Example:
+        >>> find_eras("Persian–Ptolemaic Period")
+        ['Late Period', 'Ptolemaic Period']
+    """
+    if kushite_era not in ERA_INDEX:
+        raise ValueError(f"Unknown era for Kushite: {kushite_era!r}")
+    eras = {era for era, pattern in ERA_TERMS if pattern.search(text)}
+    if _KUSHITE_RE.search(text):
+        eras.add(kushite_era)
+    for match in _DYNASTY_RE.finditer(text):
+        era = _era_for_dynasty(_dynasty_number(match.group(1)), kushite_era)
+        if era is not None:
+            eras.add(era)
+    return sorted(eras, key=ERA_INDEX.__getitem__)
+
+
+def find_parallel_cultures(text: str) -> list[str]:
+    """List non-Egyptian cultures named in a Period string."""
+    return [name for name, pattern in PARALLEL_CULTURE_TERMS if pattern.search(text)]
+
+
+# --- Mapping -------------------------------------------------------------------
+
+MAPPING_STATUSES: tuple[str, ...] = (
+    "single_era",
+    "multi_era",
+    "modern_or_copy",
+    "undated",
+    "parallel_culture",
+    "unmapped",
+)
+
+
+def map_period(raw: object, kushite_era: str = DEFAULT_KUSHITE_ERA) -> dict:
+    """Map one raw Period value to its era(s) and a mapping status.
+
+    Args:
+        raw: A raw ``Period`` value (string or NaN).
+        kushite_era: Era assigned to "Kushite" and Dynasty 25.
+
+    Returns:
+        A dict with:
+
+        * ``period_normalized`` / ``period_corrected``: the text after each step.
+        * ``eras_mentioned``: eras found, oldest first, joined by "; ".
+        * ``era_start`` / ``era_end``: earliest and latest era (or None).
+        * ``n_eras``: number of distinct eras.
+        * ``mapping_status``: one of :data:`MAPPING_STATUSES`.
+        * ``major_period``: the era, only when the status is ``single_era``.
+        * ``parallel_culture``: e.g. "Nubian", else None.
+        * ``is_uncertain``, ``has_open_bound``, ``has_alternative``,
+          ``has_range``: structure flags carried over from period_text.
+
+    Example:
+        >>> map_period("New Kingdom, Ramesside")["major_period"]
+        'New Kingdom'
+    """
+    normalized = normalize_period_text(raw)
+    corrected = correct_period_text(normalized)
+    flags = period_structure_flags(corrected)
+    eras = find_eras(corrected, kushite_era)
+    cultures = find_parallel_cultures(corrected)
+
+    if flags["is_undated"]:
+        status = "undated"
+    elif flags["is_modern_or_copy"]:
+        status = "modern_or_copy"
+    elif len(eras) == 1:
+        status = "single_era"
+    elif len(eras) > 1:
+        status = "multi_era"
+    elif cultures:
+        status = "parallel_culture"
+    else:
+        status = "unmapped"
+
+    return {
+        "period_normalized": normalized,
+        "period_corrected": corrected,
+        "eras_mentioned": "; ".join(eras),
+        "era_start": eras[0] if eras else None,
+        "era_end": eras[-1] if eras else None,
+        "n_eras": len(eras),
+        "mapping_status": status,
+        "major_period": eras[0] if status == "single_era" else None,
+        "parallel_culture": "; ".join(cultures) or None,
+        "is_uncertain": flags["is_uncertain"],
+        "has_open_bound": flags["has_open_bound"],
+        "has_alternative": flags["has_alternative"],
+        "has_range": flags["has_range"],
+    }

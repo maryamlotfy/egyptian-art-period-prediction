@@ -1,0 +1,16 @@
+era,n_records,begin_p05,begin_median,end_median,end_p95
+Paleolithic,45,-300000,-90000,-35000,-300
+Neolithic,111,-7000,-4500,-4000,-3900
+Predynastic,652,-4400,-3850,-3100,-2960
+Early Dynastic,371,-3100,-3100,-2649,-2649
+Old Kingdom,555,-2649,-2381,-2381,-2150
+First Intermediate Period,61,-2150,-2100,-2030,-2030
+Middle Kingdom,4770,-2051,-1981,-1885,-1640
+Second Intermediate Period,570,-1700,-1640,-1550,-1550
+New Kingdom,12031,-1550,-1390,-1336,-1070
+Third Intermediate Period,1357,-1070,-1000,-970,-664
+Late Period,1747,-688,-664,-526,-332
+Ptolemaic Period,531,-400,-332,-30,-30
+Roman Period,711,-99,-30,364,364
+Late Antique,6,26,100,699,700
+Islamic Period,26,600,600,900,1475

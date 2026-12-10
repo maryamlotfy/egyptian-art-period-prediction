@@ -1,0 +1,159 @@
+"""Unit tests for period_mapping.py, using real Period strings from the Met data."""
+
+import pytest
+
+from period_mapping import (
+    ERAS,
+    correct_period_text,
+    find_eras,
+    map_period,
+)
+
+# --- Corrections ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("Second Intermdiate Period", "Second Intermediate Period"),
+        ("Third Intermeidate–Late Period", "Third Intermediate–Late Period"),
+        ("Middle Kingdom–Sedcond Intermediate Period",
+         "Middle Kingdom–Second Intermediate Period"),
+        ("Original: New Kingom", "Original: New Kingdom"),
+        ("Late Perod–Ptolemaic Period", "Late Period–Ptolemaic Period"),
+        ("Predynastic, Late Naqada l–Naqada II", "Predynastic, Late Naqada I–Naqada II"),
+        ("Third Intermediate PeriodLate Period", "Third Intermediate Period–Late Period"),
+        ("Middle–New Kingdom", "Middle Kingdom–New Kingdom"),
+        # Correct strings are left untouched
+        ("New Kingdom, Ramesside", "New Kingdom, Ramesside"),
+        # "Naqada II" must not be damaged by the "Naqada l" rule
+        ("Predynastic, Naqada II", "Predynastic, Naqada II"),
+    ],
+)
+def test_correct_period_text(text, expected):
+    assert correct_period_text(text) == expected
+
+
+# --- Single-era strings (including ranges inside one era) ------------------------
+
+
+@pytest.mark.parametrize(
+    "raw, era",
+    [
+        ("New Kingdom", "New Kingdom"),
+        ("New KIngdom", "New Kingdom"),  # case typo
+        ("New Kingdom, Ramesside", "New Kingdom"),
+        ("Ramesside Period", "New Kingdom"),
+        ("New Kingdom, post-Amarna Period", "New Kingdom"),
+        ("Late Period, Saite", "Late Period"),
+        ("Saite Period", "Late Period"),
+        ("First Persian Period", "Late Period"),
+        ("Late Naqada II", "Predynastic"),
+        ("Predynastic, Naqada I–Naqada II", "Predynastic"),  # range within one era
+        ("Predynastic, Badarian", "Predynastic"),
+        ("Second Intermediate Period, Hyksos", "Second Intermediate Period"),
+        ("Second Intermdiate Period", "Second Intermediate Period"),  # typo
+        ("Middle Kingdom, Dynasty 12", "Middle Kingdom"),
+        ("New Kingdom to 3rd Intermediate Period", None),  # multi: checked below
+        ("Third Intermediate Period (Kushite)", "Third Intermediate Period"),
+        ("Third Intermediate Period–Kushite Period", "Third Intermediate Period"),
+        ("Roman Period, Claudian or early Flavian", "Roman Period"),
+        ("Neolithic Period, Buto–Merimda–Maadi", "Neolithic"),
+        ("Lower Paleolithic Period", "Paleolithic"),
+        ("Coptic Period", "Late Antique"),
+        ("Islamic Period", "Islamic Period"),
+        ("Late Period ?", "Late Period"),  # uncertain, but one era
+        ("Roman Period or later", "Roman Period"),  # open bound, but one era
+    ],
+)
+def test_single_era(raw, era):
+    result = map_period(raw)
+    if era is None:
+        assert result["mapping_status"] == "multi_era"
+    else:
+        assert result["mapping_status"] == "single_era"
+        assert result["major_period"] == era
+
+
+# --- Multi-era strings: the cases the old substring rule got wrong ----------------
+
+
+@pytest.mark.parametrize(
+    "raw, start, end",
+    [
+        ("Late Period–Ptolemaic Period", "Late Period", "Ptolemaic Period"),
+        ("Persian-Ptolemaic Period", "Late Period", "Ptolemaic Period"),
+        ("Middle-New Kingdom", "Middle Kingdom", "New Kingdom"),
+        ("Second–Third Intermediate Period",
+         "Second Intermediate Period", "Third Intermediate Period"),
+        ("Neolithic–Predynastic Period", "Neolithic", "Predynastic"),
+        ("Predynastic, Naqada III–Dynasty 1", "Predynastic", "Early Dynastic"),
+        ("Predynastic Period-Dynasty I", "Predynastic", "Early Dynastic"),
+        ("Dynasty 30–Ptolemaic Period", "Late Period", "Ptolemaic Period"),
+        ("Late Dynastic - Ptolemaic Period", "Late Period", "Ptolemaic Period"),
+        ("Ramesside–Third Intermediate Period", "New Kingdom", "Third Intermediate Period"),
+        ("Second Intermediate Period–early Dynasty 18",
+         "Second Intermediate Period", "New Kingdom"),
+        ("Ptolemaic or Roman Period", "Ptolemaic Period", "Roman Period"),
+        ("Roman Period and Islamic Period", "Roman Period", "Islamic Period"),
+        ("Third Intermediate PeriodLate Period",
+         "Third Intermediate Period", "Late Period"),
+        ("Middle Kingdom–Early New Kingdom; reused Third Intermediate Period",
+         "Middle Kingdom", "Third Intermediate Period"),
+    ],
+)
+def test_multi_era(raw, start, end):
+    result = map_period(raw)
+    assert result["mapping_status"] == "multi_era"
+    assert result["major_period"] is None
+    assert (result["era_start"], result["era_end"]) == (start, end)
+
+
+# --- Other statuses ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "raw, status",
+    [
+        ("Twentieth Century; original New Kingdom", "modern_or_copy"),
+        ("Original: New Kingom", "modern_or_copy"),
+        ("Modern (model); Old Kingdom (original)", "modern_or_copy"),
+        ("Unknown", "undated"),
+        ("Dates being researched", "undated"),
+        (None, "undated"),
+        ("Meroitic Period", "parallel_culture"),
+        ("A-Group", "parallel_culture"),
+        ("Old Syrian Period", "parallel_culture"),
+    ],
+)
+def test_other_statuses(raw, status):
+    result = map_period(raw)
+    assert result["mapping_status"] == status
+    assert result["major_period"] is None
+
+
+def test_copy_keeps_the_era_of_the_original():
+    """A facsimile is excluded from labels, but we still record what it copies."""
+    result = map_period("Twentieth Century; original New Kingdom")
+    assert result["eras_mentioned"] == "New Kingdom"
+
+
+# --- The Kushite setting ------------------------------------------------------------
+
+
+def test_kushite_setting_changes_the_mapping():
+    text = "Third Intermediate Period (Kushite)"
+    assert map_period(text)["mapping_status"] == "single_era"
+    alternative = map_period(text, kushite_era="Late Period")
+    assert alternative["mapping_status"] == "multi_era"
+
+
+def test_unknown_kushite_era_is_rejected():
+    with pytest.raises(ValueError):
+        find_eras("Kushite", kushite_era="Kushite Period")
+
+
+def test_eras_are_returned_in_chronological_order():
+    eras = find_eras("Ptolemaic Period–Late Period")  # written in reverse
+    assert eras == ["Late Period", "Ptolemaic Period"]
+    assert eras == sorted(eras, key=ERAS.index)

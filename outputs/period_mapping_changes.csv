@@ -1,0 +1,72 @@
+period_normalized,n_records,legacy_label,new_label,mapping_status,eras_mentioned
+Original: New Kingdom,134,New Kingdom,no label,modern_or_copy,New Kingdom
+Twentieth Century; original New Kingdom,114,New Kingdom,no label,modern_or_copy,New Kingdom
+Neolithic Period,70,no label,Neolithic,single_era,Neolithic
+"Neolithic Period, Buto–Merimda–Maadi",39,no label,Neolithic,single_era,Neolithic
+Lower Paleolithic Period,30,no label,Paleolithic,single_era,Paleolithic
+Islamic Period,26,no label,Islamic Period,single_era,Islamic Period
+Persian–Ptolemaic Period,25,Ptolemaic Period,no label,multi_era,Late Period; Ptolemaic Period
+"Twentieth Century; original New Kingdom, Ramesside",21,New Kingdom,no label,modern_or_copy,New Kingdom
+Neolithic–Predynastic Period,16,Predynastic,no label,multi_era,Neolithic; Predynastic
+Middle–New Kingdom,9,New Kingdom,no label,multi_era,Middle Kingdom; New Kingdom
+Neolithic Period–Predynastic Period,8,Predynastic,no label,multi_era,Neolithic; Predynastic
+"Predynastic, Naqada III–Dynasty 1",7,Predynastic,no label,multi_era,Predynastic; Early Dynastic
+Third Intermediate Period–Saite Period,7,Third Intermediate Period,no label,multi_era,Third Intermediate Period; Late Period
+Middle Paleolithic Period,6,no label,Paleolithic,single_era,Paleolithic
+"Late Period, Kushite–Saite",6,Late Period,no label,multi_era,Third Intermediate Period; Late Period
+Middle Paleolithic,4,no label,Paleolithic,single_era,Paleolithic
+Ramesside–Third Intermediate Period,4,Third Intermediate Period,no label,multi_era,New Kingdom; Third Intermediate Period
+Ramesside Period,3,no label,New Kingdom,single_era,New Kingdom
+Upper Paleolithic Period,3,no label,Paleolithic,single_era,Paleolithic
+Second Intermediate Period–early Dynasty 18,3,Second Intermediate Period,no label,multi_era,Second Intermediate Period; New Kingdom
+Twentieth Century; original Middle Kingdom,2,Middle Kingdom,no label,modern_or_copy,Middle Kingdom
+Late Naqada II,2,no label,Predynastic,single_era,Predynastic
+Third Intermediate Period–Islamic Period,2,Third Intermediate Period,no label,multi_era,Third Intermediate Period; Islamic Period
+"Late 19th Century, original New Kingdom (ca. 1479–1458 B.C.)",2,New Kingdom,no label,modern_or_copy,New Kingdom
+Saite Period,2,no label,Late Period,single_era,Late Period
+Early Middle Paleolithic,2,no label,Paleolithic,single_era,Paleolithic
+First Persian Period,2,no label,Late Period,single_era,Late Period
+Neolithic,2,no label,Neolithic,single_era,Neolithic
+Neolithic Period ?,2,no label,Neolithic,single_era,Neolithic
+Twentieth Century; original Early New Kingdom,1,New Kingdom,no label,modern_or_copy,New Kingdom
+Probably Neolithic–Predynastic Period,1,Predynastic,no label,multi_era,Neolithic; Predynastic
+"Twentieth Century; original New Kingdom, Ramesside Period",1,New Kingdom,no label,modern_or_copy,New Kingdom
+"Twentieth Century; original New Kingdom; New Kingdom, Ramesside",1,New Kingdom,no label,modern_or_copy,New Kingdom
+Twentieth Century; original Old Kingdom,1,Old Kingdom,no label,modern_or_copy,Old Kingdom
+"Twentieth Century; New Kingdom, Ramesside",1,New Kingdom,no label,modern_or_copy,New Kingdom
+Third Intermeidate–Late Period,1,Late Period,no label,multi_era,Third Intermediate Period; Late Period
+Second Intermdiate Period,1,no label,Second Intermediate Period,single_era,Second Intermediate Period
+Second–Third Intermediate Period,1,Third Intermediate Period,no label,multi_era,Second Intermediate Period; Third Intermediate Period
+Third Intermediate Period or Saite Period,1,Third Intermediate Period,no label,multi_era,Third Intermediate Period; Late Period
+Roman Period and Islamic Period,1,Roman Period,no label,multi_era,Roman Period; Islamic Period
+Ramesside,1,no label,New Kingdom,single_era,New Kingdom
+Late Period and Modern,1,Late Period,no label,modern_or_copy,Late Period
+"Late Period, Kushite–early Saite",1,Late Period,no label,multi_era,Third Intermediate Period; Late Period
+Late Perod–Ptolemaic Period,1,Ptolemaic Period,no label,multi_era,Late Period; Ptolemaic Period
+Late Naqada l–Early Naqada II,1,no label,Predynastic,single_era,Predynastic
+Late Naqada I–Early Naqada II,1,no label,Predynastic,single_era,Predynastic
+Byzantine or Islamic Period,1,Late Antique,no label,multi_era,Late Antique; Islamic Period
+Byzantine–Islamic Period?,1,Late Antique,no label,multi_era,Late Antique; Islamic Period
+Dynasty 30–Ptolemaic Period,1,Ptolemaic Period,no label,multi_era,Late Period; Ptolemaic Period
+Dynasty 30–early Ptolemaic Period,1,Ptolemaic Period,no label,multi_era,Late Period; Ptolemaic Period
+"Islamic Period, perhaps",1,no label,Islamic Period,single_era,Islamic Period
+Kushite Period–Late Period,1,Late Period,no label,multi_era,Third Intermediate Period; Late Period
+Late Antique,1,no label,Late Antique,single_era,Late Antique
+Late Dynastic–Ptolemaic Period,1,Ptolemaic Period,no label,multi_era,Late Period; Ptolemaic Period
+Late Naqada II–possibly early Naqada III,1,no label,Predynastic,single_era,Predynastic
+Lower Paleolithic Period (?),1,no label,Paleolithic,single_era,Paleolithic
+"New Kingdom, Ramesside–Kushite Period",1,New Kingdom,no label,multi_era,New Kingdom; Third Intermediate Period
+"Original New Kingdom, Ramesside",1,New Kingdom,no label,modern_or_copy,New Kingdom
+Original: Old Kingdom,1,Old Kingdom,no label,modern_or_copy,Old Kingdom
+Persian Period or later,1,no label,Late Period,single_era,Late Period
+Predynastic Period–Dynasty I,1,Predynastic,no label,multi_era,Predynastic; Early Dynastic
+New Kingdom to 3rd Intermediate Period,1,New Kingdom,no label,multi_era,New Kingdom; Third Intermediate Period
+Modern (model); New Kingdom (original),1,New Kingdom,no label,modern_or_copy,New Kingdom
+Middle Kingdom–Sedcond Intermediate Period,1,Middle Kingdom,no label,multi_era,Middle Kingdom; Second Intermediate Period
+Modern (model); Old Kingdom (original),1,Old Kingdom,no label,modern_or_copy,Old Kingdom
+"Modern (sickle); New Kingdom, Ramesside (sickle inserts)",1,New Kingdom,no label,modern_or_copy,New Kingdom
+"Modern, Old Kingdom (original)",1,Old Kingdom,no label,modern_or_copy,Old Kingdom
+Naqada II,1,no label,Predynastic,single_era,Predynastic
+Naqada III,1,no label,Predynastic,single_era,Predynastic
+Naqada IIc–d1,1,no label,Predynastic,single_era,Predynastic
+Neolithic or later,1,no label,Neolithic,single_era,Neolithic
