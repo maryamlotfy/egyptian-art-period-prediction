@@ -10,10 +10,11 @@ in detail as they are cleaned and used (Phases 3–4).
 |---|---|---|---|
 | `data/raw/MetObjects.csv` | download (not in git) | 503,207 | Original Met Open Access file. Never modified. |
 | `processed/met_egyptian_raw_subset.csv` | `main.py` | 28,159 | Department = Egyptian Art; original 54 columns, unchanged. |
-| `processed/egyptian_labeled.csv` | `build_labeled_dataset.py` | 28,159 | The subset's 54 original columns (unchanged, same order) + 17 label columns below. **Starting point for Phase 3.** |
+| `processed/egyptian_labeled.csv` | `build_labeled_dataset.py` | 28,159 | The subset's 54 original columns (unchanged, same order) + 17 label columns below. Input to Phase 3. |
+| `processed/egyptian_clean.csv` | `build_clean_dataset.py` | 28,159 | All 71 columns of `egyptian_labeled.csv`, unchanged, + Phase 3 cleaned columns below. |
 
-`processed/` is not in git; rebuild it with `main.py` then
-`build_labeled_dataset.py`.
+`processed/` is not in git; rebuild it with `main.py`, then
+`build_labeled_dataset.py`, then `build_clean_dataset.py`.
 
 ## Label columns in `egyptian_labeled.csv`
 
@@ -48,3 +49,15 @@ Third Intermediate Period, Late Period, Ptolemaic Period, Roman Period.
 
 Counts: `outputs/class_distribution.csv`; figure:
 `outputs/figures/class_distribution.png`.
+
+## Cleaned columns in `egyptian_clean.csv` (Phase 3)
+
+### Task 3.1 — normalized text
+
+`<column>_clean` for Object Name, Title, Medium, Dimensions, Credit Line,
+Geography Type, Country, Region, Subregion, Locale, Locus, Excavation and Tags
+(e.g. `object_name_clean`, `credit_line_clean`). Each holds the original value
+after `normalize_text()`: HTML removed, whitespace and line breaks collapsed,
+dangling end separators removed, empty → missing. Capitalisation and the `|`
+multi-value separator are kept. Type: text (missing where the original was
+missing or blank).

@@ -1,0 +1,14 @@
+column,non_missing_before,values_changed,became_missing,distinct_before,distinct_after,distinct_keys_after
+Object Name,28121,209,0,10162,10120,9837
+Title,28159,116,0,10522,10498,10157
+Medium,28157,332,3,2373,2284,2186
+Dimensions,22988,986,7,15523,15476,15065
+Credit Line,28021,85,0,673,666,659
+Geography Type,28147,0,0,37,37,37
+Country,28136,0,0,17,17,17
+Region,20078,1,0,49,48,46
+Subregion,19047,1,0,237,236,229
+Locale,15884,66,0,889,884,850
+Locus,7526,4,0,1421,1421,1384
+Excavation,16768,14,0,412,408,405
+Tags,4710,0,0,689,689,689
