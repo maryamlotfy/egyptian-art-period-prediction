@@ -186,6 +186,7 @@ DIMENSION_COLUMNS: tuple[str, ...] = (
     "dim_max_cm",
     "dim_n_measurements",
     "dim_has_repeated_label",
+    "dim_unit_assumed",
     "dim_parse_status",
 )
 

@@ -102,7 +102,9 @@ def test_first_occurrence_and_repeat_flag():
     [
         ("11 × 3 × 2 cm", "unlabeled_only", 11.0),
         ("16 15/16 in. (43 cm)", "unlabeled_only", 43.0),
-        ("11 x 3 x 2", "no_measurement", None),     # no unit: not assumed
+        ("11 x 3 x 2", "unlabeled_only", 11.0),     # numbers only: cm assumed
+        ("8.5 / 3.5 x 16 x 3", "unlabeled_only", 16.0),
+        ("see 30.8.66", "no_measurement", None),     # words: never assumed
         ("N.A.", "no_measurement", None),
         ("various", "no_measurement", None),
     ],
@@ -125,3 +127,10 @@ def test_extract_dimensions_aligned():
     result = extract_dimensions(column)
     assert result.index.tolist() == [7, 8, 9]
     assert result["dim_height_cm"].isna().tolist() == [False, True, False]
+
+
+def test_unit_assumption_is_flagged():
+    assert parse_dimensions("6 x 5.8 x 4.3")["dim_unit_assumed"] is True
+    assert parse_dimensions("H. 6 cm")["dim_unit_assumed"] is False
+    assert parse_dimensions("see 30.8.66")["dim_unit_assumed"] is False
+    assert parse_dimensions(None)["dim_unit_assumed"] is False

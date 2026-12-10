@@ -6,8 +6,8 @@ dim_depth_cm,3644.0,0.1,3.3,335.0
 dim_thickness_cm,1543.0,0.012,0.8,132.1
 dim_diameter_cm,3203.0,0.05,4.3,110.0
 weight_g,442.0,0.2,200.0,6758600.0
-dim_max_cm,22489.0,0.024,6.0,2560.0
+dim_max_cm,22628.0,0.024,6.0,2560.0
 status: parsed,21788.0,,,
-status: unlabeled_only,702.0,,,
-status: no_measurement,491.0,,,
+status: unlabeled_only,841.0,,,
+status: no_measurement,352.0,,,
 status: missing,5178.0,,,

@@ -76,6 +76,12 @@ _METRIC_UNIT_RE = re.compile(r"\d\s*(?:mm|cm|m|kg|g)\b")
 _FRAME_RE = re.compile(r"\b(?:framed|frame|with mount|mount|mounted)\b")
 _SCALE_RE = re.compile(r"scale\s*:?\s*\d+\s*:\s*\d+")
 _SPLIT_CM_RE = re.compile(r"(?<=\d)\s*c\s+m\b")   # typo "36.8 c m"
+# A text made only of numbers and separators ("6 x 5.8 x 4.3"). Such sizes
+# are assumed to be in cm (student decision, Task 3.4): records of the same
+# lots that do give a unit use cm with similar numbers. Anything with words
+# ("see 30.8.66") is never given an assumed unit.
+_UNITLESS_SIZES_RE = re.compile(r"[\d\s.,x×/\-]*\d[\d\s.,x×/\-]*")
+ASSUMED_UNIT = "cm"
 _DECIMAL_COMMA_RE = re.compile(r"(\d),(\d{1,2})(?!\d)")
 _THOUSANDS_COMMA_RE = re.compile(r"(\d),(\d{3})(?!\d)")
 
@@ -200,16 +206,22 @@ def parse_dimensions(value: object) -> dict:
         ``weight_g``, ``dim_max_cm`` (largest linear measurement anywhere in
         the text, labelled or not), ``dim_n_measurements``,
         ``dim_has_repeated_label`` (the same dimension appears more than once,
-        e.g. several parts) and ``dim_parse_status``.
+        e.g. several parts), ``dim_unit_assumed`` (the text gave numbers
+        only and cm was assumed) and ``dim_parse_status``.
     """
     result = {f"dim_{dim}_cm": math.nan for dim in LINEAR_DIMENSIONS}
     result.update({"weight_g": math.nan, "dim_max_cm": math.nan,
-                   "dim_n_measurements": 0, "dim_has_repeated_label": False})
+                   "dim_n_measurements": 0, "dim_has_repeated_label": False,
+                   "dim_unit_assumed": False})
     if value is None or (not isinstance(value, str) and pd.isna(value)) or not str(value).strip():
         result["dim_parse_status"] = "missing"
         return result
 
-    measurements = read_measurements(_preclean(str(value)))
+    text = _preclean(str(value))
+    if _UNITLESS_SIZES_RE.fullmatch(text.strip()):
+        text = f"{text} {ASSUMED_UNIT}"
+        result["dim_unit_assumed"] = True
+    measurements = read_measurements(text)
     seen: set[str] = set()
     linear_values = []
     labelled = False

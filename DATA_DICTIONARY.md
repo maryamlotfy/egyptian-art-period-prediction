@@ -97,6 +97,7 @@ Vocabulary and counts: `outputs/materials.csv`; unrecognised parts:
 | `dim_max_cm` | float | Largest linear size anywhere in the text (labelled or not) | 11.0 |
 | `dim_n_measurements` | int | Number of measurements read (after frame/mount removal) | 3 |
 | `dim_has_repeated_label` | bool | A dimension appears more than once (several parts) | False |
+| `dim_unit_assumed` | bool | Text gave numbers only; cm was assumed (student decision) | False |
 | `dim_parse_status` | text | parsed / unlabeled_only / no_measurement / missing | parsed |
 
 Summary: `outputs/dimension_parse_summary.csv`.
