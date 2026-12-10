@@ -72,3 +72,18 @@ missing or blank).
 | `object_name_had_royal_name` | bool | A royal name was removed from the type (audit column, **not a feature**) | "Head of Akhenaten" → True |
 
 Counts and examples per type: `outputs/object_types.csv`.
+
+### Task 3.3 — materials (from Medium)
+
+| Column | Type | Meaning | Example ("Wood, gesso, paint, gold leaf") |
+|---|---|---|---|
+| `materials` | text | All recognised materials, canonical names, `\|`-joined, text order; missing if none | `wood\|gesso\|paint\|gilding` |
+| `n_materials` | int | Number of recognised materials | 4 |
+| `primary_material` | text | First *body* material (`unknown` if none) | `wood` |
+| `primary_material_family` | text | Family of the primary material: stone, faience, ceramic, metal, glass, plant, textile, animal, composite, modern, surface, unknown | `plant` |
+| `has_paint` / `has_ink` / `has_gilding` / `has_glaze` | bool | Surface treatment named in Medium | True / False / True / False |
+| `medium_is_uncertain` | bool | Medium expresses doubt ("?", "Ivory or bone") | False |
+| `medium_mentions_modern` | bool | Medium mentions modern parts or restoration | False |
+
+Vocabulary and counts: `outputs/materials.csv`; unrecognised parts:
+`outputs/material_unmatched_parts.csv`.

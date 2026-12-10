@@ -1,0 +1,71 @@
+material,family,role,n_records_named,n_records_primary,n_train_primary
+faience,faience,body,6248,6126,5270
+paint,surface,surface,4361,0,0
+limestone,stone,body,3212,3203,2956
+pottery,ceramic,body,3161,3153,2963
+steatite,stone,body,2263,2219,1983
+ink,surface,surface,2091,5,2
+glaze,surface,surface,1815,6,3
+glass,glass,body,1794,1663,1128
+copper alloy,metal,body,1477,1369,918
+wood,plant,body,1437,1299,1081
+linen,textile,body,945,771,596
+travertine,stone,body,924,905,861
+gold,metal,body,863,710,591
+mud,ceramic,body,781,726,709
+flint,stone,body,653,643,412
+clay,ceramic,body,624,603,461
+stone,stone,body,568,511,415
+carnelian,stone,body,536,356,213
+paper,modern,body,411,408,237
+plaster,composite,body,350,195,54
+ivory,animal,body,339,295,238
+silver,metal,body,274,218,180
+lapis lazuli,stone,body,221,141,106
+amethyst,stone,body,191,150,74
+bone,animal,body,188,152,112
+reed,plant,body,172,144,134
+shell,animal,body,171,143,111
+jasper,stone,body,165,138,105
+plant fiber,plant,body,153,97,83
+quartzite,stone,body,152,150,141
+gilding,surface,surface,152,25,25
+paste,faience,body,152,38,27
+papyrus,plant,body,146,140,118
+cord,textile,body,129,7,6
+serpentinite,stone,body,128,111,90
+greywacke,stone,body,123,112,99
+diorite,stone,body,122,110,87
+hematite,stone,body,116,69,52
+gesso,surface,surface,115,0,0
+granite,stone,body,100,99,88
+resin,composite,body,93,7,6
+varnish,surface,surface,90,0,0
+quartz,stone,body,85,55,32
+sandstone,stone,body,83,77,74
+beryl,stone,body,81,63,19
+feldspar,stone,body,73,54,44
+leather,animal,body,71,30,26
+egyptian blue,faience,body,68,49,42
+agate,stone,body,65,57,36
+granodiorite,stone,body,63,58,49
+obsidian,stone,body,62,47,25
+animal remains,animal,body,60,29,25
+turquoise,stone,body,58,7,5
+anhydrite,stone,body,52,42,31
+electrum,metal,body,51,37,30
+basalt,stone,body,48,44,40
+porphyry,stone,body,44,41,21
+wax,composite,body,44,26,23
+slate,stone,body,39,38,36
+garnet,stone,body,37,17,4
+metal,metal,body,35,4,4
+iron,metal,body,34,30,29
+organic material,composite,body,28,19,19
+marble,stone,body,28,26,24
+cartonnage,composite,body,28,18,15
+breccia,stone,body,25,18,13
+lead,metal,body,22,18,17
+hair,animal,body,11,7,7
+wool,textile,body,6,3,3
+graphite,surface,surface,5,3,3

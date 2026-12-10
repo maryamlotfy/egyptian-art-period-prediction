@@ -43,3 +43,17 @@ def test_add_object_types():
     assert summary.loc["bead", "n_records"] == 2
     assert summary.loc["head", "n_train"] == 0
     assert summary["cum_pct_train"].iloc[-1] == 100.0
+
+
+def test_add_materials():
+    from build_clean_dataset import MATERIAL_COLUMNS, add_materials
+    data = pd.DataFrame({
+        "medium_clean": ["Limestone, paint", "Bronze or copper alloy", None, "Faience"],
+        "record_role": ["train", "train", "train", "excluded"],
+    })
+    result, summary = add_materials(data)
+    assert all(column in result.columns for column in MATERIAL_COLUMNS)
+    assert result["primary_material"].tolist() == ["limestone", "copper alloy", "unknown", "faience"]
+    assert summary.loc["paint", "n_records_named"] == 1
+    assert summary.loc["paint", "n_records_primary"] == 0
+    assert summary.loc["faience", "n_train_primary"] == 0

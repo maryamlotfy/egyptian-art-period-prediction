@@ -7,9 +7,12 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
         * Task 3.1: ``<column>_clean`` for each column in :data:`TEXT_COLUMNS`.
         * Task 3.2: ``object_type``, ``object_is_fragment``,
           ``object_is_model``, ``object_name_had_royal_name``.
+        * Task 3.3: material columns (see :data:`MATERIAL_COLUMNS`).
 
         ``outputs/text_normalization_summary.csv``: what Task 3.1 changed.
         ``outputs/object_types.csv``: every object type with record counts.
+        ``outputs/materials.csv``: every material with record counts.
+        ``outputs/material_unmatched_parts.csv``: Medium parts not recognised.
 
 The script stops without writing if validation fails.
 
@@ -24,6 +27,7 @@ import pandas as pd
 
 from build_labeled_dataset import validate_labeled_dataset
 from config import OUTPUT_DIR, PROCESSED_DIR
+from materials import MATERIALS, extract_materials, unmatched_parts
 from object_types import extract_object_types
 from text_cleaning import normalize_column, text_change_summary
 
@@ -31,6 +35,8 @@ LABELED_PATH = PROCESSED_DIR / "egyptian_labeled.csv"
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
 TEXT_SUMMARY_PATH = OUTPUT_DIR / "text_normalization_summary.csv"
 OBJECT_TYPES_PATH = OUTPUT_DIR / "object_types.csv"
+MATERIALS_PATH = OUTPUT_DIR / "materials.csv"
+UNMATCHED_MATERIALS_PATH = OUTPUT_DIR / "material_unmatched_parts.csv"
 
 OBJECT_TYPE_COLUMNS: tuple[str, ...] = (
     "object_type",
@@ -119,6 +125,57 @@ def add_object_types(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return result, summary
 
 
+MATERIAL_COLUMNS: tuple[str, ...] = (
+    "materials",
+    "n_materials",
+    "primary_material",
+    "primary_material_family",
+    "has_paint",
+    "has_ink",
+    "has_gilding",
+    "has_glaze",
+    "medium_is_uncertain",
+    "medium_mentions_modern",
+)
+
+
+def add_materials(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Task 3.3: add material columns extracted from ``medium_clean``.
+
+    Args:
+        data: The dataset after Task 3.1 (needs ``medium_clean`` and
+            ``record_role``).
+
+    Returns:
+        ``(result, summary)``: a copy with :data:`MATERIAL_COLUMNS` added,
+        and one row per vocabulary material with its family, role, the number
+        of records naming it, the number where it is primary, and the
+        training-record count.
+    """
+    result = data.copy()
+    extracted = extract_materials(data["medium_clean"])
+    for column in MATERIAL_COLUMNS:
+        result[column] = extracted[column]
+
+    is_train = result["record_role"] == "train"
+    material_lists = result["materials"].fillna("").str.split("|")
+    rows = []
+    for material in MATERIALS:
+        named = material_lists.map(lambda names, m=material.name: m in names)
+        primary = result["primary_material"] == material.name
+        rows.append({
+            "material": material.name,
+            "family": material.family,
+            "role": material.role,
+            "n_records_named": int(named.sum()),
+            "n_records_primary": int(primary.sum()),
+            "n_train_primary": int((primary & is_train).sum()),
+        })
+    summary = (pd.DataFrame(rows).set_index("material")
+               .sort_values("n_records_named", ascending=False))
+    return result, summary
+
+
 def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[str]:
     """Check the cleaned dataset; return a list of problems (empty = valid).
 
@@ -142,6 +199,16 @@ def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[s
             problems.append(f"missing column: {column}")
     if "object_type" in clean.columns and clean["object_type"].isna().any():
         problems.append("object_type has missing values (expected 'unknown' instead)")
+
+    for column in MATERIAL_COLUMNS:
+        if column not in clean.columns:
+            problems.append(f"missing column: {column}")
+    if "primary_material" in clean.columns:
+        no_medium_but_material = (labeled["Medium"].isna()
+                                  & (clean["primary_material"] != "unknown"))
+        if no_medium_but_material.any():
+            problems.append(f"primary_material set for {int(no_medium_but_material.sum())} "
+                            "records without Medium")
     return problems
 
 
@@ -163,6 +230,17 @@ def main() -> None:
     logger.info("Most common object types:\n%s",
                 type_summary.head(15)[["n_records", "n_train", "cum_pct_train"]].to_string())
 
+    clean, material_summary = add_materials(clean)
+    unmatched = unmatched_parts(clean["medium_clean"])
+    has_medium = clean["medium_clean"].notna()
+    logger.info("Task 3.3: %d vocabulary materials; primary material unknown for %d of "
+                "%d records with a Medium; %d unrecognised Medium parts (%d occurrences)",
+                len(MATERIALS),
+                int((has_medium & (clean["primary_material"] == "unknown")).sum()),
+                int(has_medium.sum()), len(unmatched), int(unmatched.sum()))
+    logger.info("Primary material family (all records):\n%s",
+                clean["primary_material_family"].value_counts().to_string())
+
     problems = validate_clean_dataset(clean, labeled)
     if problems:
         for problem in problems:
@@ -175,10 +253,12 @@ def main() -> None:
     OUTPUT_DIR.mkdir(exist_ok=True)
     text_summary.to_csv(TEXT_SUMMARY_PATH)
     type_summary.to_csv(OBJECT_TYPES_PATH)
-    logger.info("Saved %s, %s and %s",
-                CLEAN_PATH.relative_to(PROCESSED_DIR.parent),
-                TEXT_SUMMARY_PATH.relative_to(OUTPUT_DIR.parent),
-                OBJECT_TYPES_PATH.relative_to(OUTPUT_DIR.parent))
+    material_summary.to_csv(MATERIALS_PATH)
+    unmatched.rename_axis("medium_part").rename("n_occurrences").to_csv(UNMATCHED_MATERIALS_PATH)
+    saved = [CLEAN_PATH, TEXT_SUMMARY_PATH, OBJECT_TYPES_PATH,
+             MATERIALS_PATH, UNMATCHED_MATERIALS_PATH]
+    logger.info("Saved %s", ", ".join(str(path.relative_to(PROCESSED_DIR.parent))
+                                      for path in saved))
 
 
 if __name__ == "__main__":
