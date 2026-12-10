@@ -87,3 +87,16 @@ Counts and examples per type: `outputs/object_types.csv`.
 
 Vocabulary and counts: `outputs/materials.csv`; unrecognised parts:
 `outputs/material_unmatched_parts.csv`.
+
+### Task 3.4 — sizes (from Dimensions)
+
+| Column | Type | Meaning | Example ("H. 11 × W. 3.8 cm, 5.4 kg") |
+|---|---|---|---|
+| `dim_height_cm`, `dim_width_cm`, `dim_length_cm`, `dim_depth_cm`, `dim_thickness_cm`, `dim_diameter_cm` | float | First labelled value of each dimension, in cm; NaN if not given | 11.0, 3.8, NaN, … |
+| `weight_g` | float | First weight, in grams | 5400.0 |
+| `dim_max_cm` | float | Largest linear size anywhere in the text (labelled or not) | 11.0 |
+| `dim_n_measurements` | int | Number of measurements read (after frame/mount removal) | 3 |
+| `dim_has_repeated_label` | bool | A dimension appears more than once (several parts) | False |
+| `dim_parse_status` | text | parsed / unlabeled_only / no_measurement / missing | parsed |
+
+Summary: `outputs/dimension_parse_summary.csv`.

@@ -57,3 +57,14 @@ def test_add_materials():
     assert summary.loc["paint", "n_records_named"] == 1
     assert summary.loc["paint", "n_records_primary"] == 0
     assert summary.loc["faience", "n_train_primary"] == 0
+
+
+def test_add_dimensions():
+    from build_clean_dataset import DIMENSION_COLUMNS, add_dimensions
+    data = pd.DataFrame({"dimensions_clean": ["H. 11 × W. 3.8 cm", None, "N.A."]})
+    result, summary = add_dimensions(data)
+    assert all(column in result.columns for column in DIMENSION_COLUMNS)
+    assert result["dim_height_cm"].tolist()[0] == 11.0
+    assert result["dim_parse_status"].tolist() == ["parsed", "missing", "no_measurement"]
+    assert summary.loc["dim_height_cm", "count"] == 1
+    assert summary.loc["status: missing", "count"] == 1

@@ -8,11 +8,13 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
         * Task 3.2: ``object_type``, ``object_is_fragment``,
           ``object_is_model``, ``object_name_had_royal_name``.
         * Task 3.3: material columns (see :data:`MATERIAL_COLUMNS`).
+        * Task 3.4: size columns from Dimensions (see :data:`DIMENSION_COLUMNS`).
 
         ``outputs/text_normalization_summary.csv``: what Task 3.1 changed.
         ``outputs/object_types.csv``: every object type with record counts.
         ``outputs/materials.csv``: every material with record counts.
         ``outputs/material_unmatched_parts.csv``: Medium parts not recognised.
+        ``outputs/dimension_parse_summary.csv``: parse status and value ranges.
 
 The script stops without writing if validation fails.
 
@@ -27,6 +29,7 @@ import pandas as pd
 
 from build_labeled_dataset import validate_labeled_dataset
 from config import OUTPUT_DIR, PROCESSED_DIR
+from dimensions import LINEAR_DIMENSIONS, PARSE_STATUSES, extract_dimensions
 from materials import MATERIALS, extract_materials, unmatched_parts
 from object_types import extract_object_types
 from text_cleaning import normalize_column, text_change_summary
@@ -37,6 +40,7 @@ TEXT_SUMMARY_PATH = OUTPUT_DIR / "text_normalization_summary.csv"
 OBJECT_TYPES_PATH = OUTPUT_DIR / "object_types.csv"
 MATERIALS_PATH = OUTPUT_DIR / "materials.csv"
 UNMATCHED_MATERIALS_PATH = OUTPUT_DIR / "material_unmatched_parts.csv"
+DIMENSION_SUMMARY_PATH = OUTPUT_DIR / "dimension_parse_summary.csv"
 
 OBJECT_TYPE_COLUMNS: tuple[str, ...] = (
     "object_type",
@@ -176,6 +180,43 @@ def add_materials(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return result, summary
 
 
+DIMENSION_COLUMNS: tuple[str, ...] = (
+    *(f"dim_{dimension}_cm" for dimension in LINEAR_DIMENSIONS),
+    "weight_g",
+    "dim_max_cm",
+    "dim_n_measurements",
+    "dim_has_repeated_label",
+    "dim_parse_status",
+)
+
+
+def add_dimensions(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Task 3.4: add numeric size columns parsed from ``dimensions_clean``.
+
+    Args:
+        data: The dataset after Task 3.1 (needs ``dimensions_clean``).
+
+    Returns:
+        ``(result, summary)``: a copy with :data:`DIMENSION_COLUMNS` added,
+        and a summary with one row per numeric column (count, min, median,
+        max) followed by one row per parse status (count).
+    """
+    result = data.copy()
+    parsed = extract_dimensions(data["dimensions_clean"])
+    for column in DIMENSION_COLUMNS:
+        result[column] = parsed[column]
+
+    numeric = [c for c in DIMENSION_COLUMNS if c.endswith("_cm") or c == "weight_g"]
+    value_rows = result[numeric].agg(["count", "min", "median", "max"]).T
+    status_rows = (result["dim_parse_status"].value_counts()
+                   .reindex(PARSE_STATUSES, fill_value=0)
+                   .rename("count").to_frame())
+    status_rows.index = [f"status: {status}" for status in status_rows.index]
+    summary = pd.concat([value_rows, status_rows]).round(3)
+    summary.index.name = "item"
+    return result, summary
+
+
 def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[str]:
     """Check the cleaned dataset; return a list of problems (empty = valid).
 
@@ -203,6 +244,16 @@ def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[s
     for column in MATERIAL_COLUMNS:
         if column not in clean.columns:
             problems.append(f"missing column: {column}")
+    for column in DIMENSION_COLUMNS:
+        if column not in clean.columns:
+            problems.append(f"missing column: {column}")
+    if "dim_max_cm" in clean.columns:
+        sizes = clean[[c for c in DIMENSION_COLUMNS if c.endswith("_cm")]]
+        if (sizes <= 0).any().any():
+            problems.append("a size is zero or negative")
+        no_text_but_size = labeled["Dimensions"].isna() & clean["dim_max_cm"].notna()
+        if no_text_but_size.any():
+            problems.append(f"{int(no_text_but_size.sum())} sizes without Dimensions text")
     if "primary_material" in clean.columns:
         no_medium_but_material = (labeled["Medium"].isna()
                                   & (clean["primary_material"] != "unknown"))
@@ -241,6 +292,9 @@ def main() -> None:
     logger.info("Primary material family (all records):\n%s",
                 clean["primary_material_family"].value_counts().to_string())
 
+    clean, dimension_summary = add_dimensions(clean)
+    logger.info("Task 3.4 dimensions:\n%s", dimension_summary.to_string())
+
     problems = validate_clean_dataset(clean, labeled)
     if problems:
         for problem in problems:
@@ -255,8 +309,9 @@ def main() -> None:
     type_summary.to_csv(OBJECT_TYPES_PATH)
     material_summary.to_csv(MATERIALS_PATH)
     unmatched.rename_axis("medium_part").rename("n_occurrences").to_csv(UNMATCHED_MATERIALS_PATH)
+    dimension_summary.to_csv(DIMENSION_SUMMARY_PATH)
     saved = [CLEAN_PATH, TEXT_SUMMARY_PATH, OBJECT_TYPES_PATH,
-             MATERIALS_PATH, UNMATCHED_MATERIALS_PATH]
+             MATERIALS_PATH, UNMATCHED_MATERIALS_PATH, DIMENSION_SUMMARY_PATH]
     logger.info("Saved %s", ", ".join(str(path.relative_to(PROCESSED_DIR.parent))
                                       for path in saved))
 
