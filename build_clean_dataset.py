@@ -9,12 +9,16 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
           ``object_is_model``, ``object_name_had_royal_name``.
         * Task 3.3: material columns (see :data:`MATERIAL_COLUMNS`).
         * Task 3.4: size columns from Dimensions (see :data:`DIMENSION_COLUMNS`).
+        * Task 3.5: ``is_facsimile`` and ``modeling_role`` (``record_role``
+          with facsimiles moved to the role ``facsimile``). From Phase 4 on,
+          training records are ``modeling_role == "train"``.
 
         ``outputs/text_normalization_summary.csv``: what Task 3.1 changed.
         ``outputs/object_types.csv``: every object type with record counts.
         ``outputs/materials.csv``: every material with record counts.
         ``outputs/material_unmatched_parts.csv``: Medium parts not recognised.
         ``outputs/dimension_parse_summary.csv``: parse status and value ranges.
+        ``outputs/facsimiles.csv``: every detected facsimile, for review.
 
 The script stops without writing if validation fails.
 
@@ -30,8 +34,10 @@ import pandas as pd
 from build_labeled_dataset import validate_labeled_dataset
 from config import OUTPUT_DIR, PROCESSED_DIR
 from dimensions import LINEAR_DIMENSIONS, PARSE_STATUSES, extract_dimensions
+from facsimiles import FACSIMILE_ROLE, detect_facsimiles, modeling_role
 from materials import MATERIALS, extract_materials, unmatched_parts
 from object_types import extract_object_types
+from period_mapping import RECORD_ROLES
 from text_cleaning import normalize_column, text_change_summary
 
 LABELED_PATH = PROCESSED_DIR / "egyptian_labeled.csv"
@@ -41,6 +47,7 @@ OBJECT_TYPES_PATH = OUTPUT_DIR / "object_types.csv"
 MATERIALS_PATH = OUTPUT_DIR / "materials.csv"
 UNMATCHED_MATERIALS_PATH = OUTPUT_DIR / "material_unmatched_parts.csv"
 DIMENSION_SUMMARY_PATH = OUTPUT_DIR / "dimension_parse_summary.csv"
+FACSIMILES_PATH = OUTPUT_DIR / "facsimiles.csv"
 
 OBJECT_TYPE_COLUMNS: tuple[str, ...] = (
     "object_type",
@@ -218,6 +225,34 @@ def add_dimensions(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return result, summary
 
 
+FACSIMILE_COLUMNS: tuple[str, ...] = ("is_facsimile", "modeling_role")
+MODELING_ROLES: tuple[str, ...] = (*RECORD_ROLES, FACSIMILE_ROLE)
+FACSIMILE_REVIEW_COLUMNS: tuple[str, ...] = (
+    "Object Number", "Object Name", "Medium", "Period", "Artist Display Name",
+    "accession_lot", "record_role", "class_label",
+)
+
+
+def add_facsimiles(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Task 3.5: flag facsimiles and give them their own modelling role.
+
+    Args:
+        data: The dataset after Task 3.1 (needs ``object_name_clean``,
+            ``medium_clean`` and ``record_role``).
+
+    Returns:
+        ``(result, facsimiles)``: a copy with :data:`FACSIMILE_COLUMNS` added,
+        and the facsimile records (:data:`FACSIMILE_REVIEW_COLUMNS` that are
+        present) for manual review. ``class_label`` is kept unchanged, so the
+        period of the original painting stays available for Phase 7.
+    """
+    result = data.copy()
+    result["is_facsimile"] = detect_facsimiles(data["object_name_clean"], data["medium_clean"])
+    result["modeling_role"] = modeling_role(data["record_role"], result["is_facsimile"])
+    columns = [c for c in FACSIMILE_REVIEW_COLUMNS if c in result.columns]
+    return result, result.loc[result["is_facsimile"], columns]
+
+
 def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[str]:
     """Check the cleaned dataset; return a list of problems (empty = valid).
 
@@ -255,6 +290,20 @@ def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[s
         no_text_but_size = labeled["Dimensions"].isna() & clean["dim_max_cm"].notna()
         if no_text_but_size.any():
             problems.append(f"{int(no_text_but_size.sum())} sizes without Dimensions text")
+    for column in FACSIMILE_COLUMNS:
+        if column not in clean.columns:
+            problems.append(f"missing column: {column}")
+    if "modeling_role" in clean.columns:
+        unknown = set(clean["modeling_role"]) - set(MODELING_ROLES)
+        if unknown:
+            problems.append(f"unknown modeling roles: {sorted(unknown)}")
+        is_fac_role = clean["modeling_role"] == FACSIMILE_ROLE
+        if not is_fac_role.equals(clean["is_facsimile"].astype(bool)):
+            problems.append("modeling_role 'facsimile' does not match is_facsimile")
+        changed = ~is_fac_role & (clean["modeling_role"] != labeled["record_role"])
+        if changed.any():
+            problems.append(f"modeling_role differs from record_role for "
+                            f"{int(changed.sum())} non-facsimile records")
     if "primary_material" in clean.columns:
         no_medium_but_material = (labeled["Medium"].isna()
                                   & (clean["primary_material"] != "unknown"))
@@ -296,6 +345,15 @@ def main() -> None:
     clean, dimension_summary = add_dimensions(clean)
     logger.info("Task 3.4 dimensions:\n%s", dimension_summary.to_string())
 
+    clean, facsimiles = add_facsimiles(clean)
+    logger.info("Task 3.5: %d facsimiles; Phase 2 roles and classes of these records:\n%s",
+                len(facsimiles),
+                pd.crosstab(facsimiles["record_role"], facsimiles["class_label"].fillna("(none)"),
+                            margins=True).to_string())
+    logger.info("Training records: %d by record_role, %d by modeling_role",
+                int((clean["record_role"] == "train").sum()),
+                int((clean["modeling_role"] == "train").sum()))
+
     problems = validate_clean_dataset(clean, labeled)
     if problems:
         for problem in problems:
@@ -311,8 +369,9 @@ def main() -> None:
     material_summary.to_csv(MATERIALS_PATH)
     unmatched.rename_axis("medium_part").rename("n_occurrences").to_csv(UNMATCHED_MATERIALS_PATH)
     dimension_summary.to_csv(DIMENSION_SUMMARY_PATH)
-    saved = [CLEAN_PATH, TEXT_SUMMARY_PATH, OBJECT_TYPES_PATH,
-             MATERIALS_PATH, UNMATCHED_MATERIALS_PATH, DIMENSION_SUMMARY_PATH]
+    facsimiles.to_csv(FACSIMILES_PATH, index=False)
+    saved = [CLEAN_PATH, TEXT_SUMMARY_PATH, OBJECT_TYPES_PATH, MATERIALS_PATH,
+             UNMATCHED_MATERIALS_PATH, DIMENSION_SUMMARY_PATH, FACSIMILES_PATH]
     logger.info("Saved %s", ", ".join(str(path.relative_to(PROCESSED_DIR.parent))
                                       for path in saved))
 

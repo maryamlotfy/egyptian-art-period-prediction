@@ -37,7 +37,7 @@ the target. `accession_lot` is used only to group cross-validation folds.
 | `has_alternative` | boolean | "A or B" | `True` for "Ptolemaic or Roman Period" |
 | `has_range` | boolean | "A–B", "A to B", "A and B" | `True` |
 | `label_group` | category | how trustworthy the label is: `certain_single`, `uncertain_single`, `open_bound_single`, `multi_era`, `modern_or_copy`, `parallel_culture`, `undated` | `certain_single` |
-| `record_role` | category | what the record is used for: `train`, `range_check`, `separate_analysis`, `excluded` | `train` |
+| `record_role` | category | what the record is used for: `train`, `range_check`, `separate_analysis`, `excluded` | `train` (Phase 3 refines it as `modeling_role`) |
 | `class_label` | category / empty | **the classification target**, one of 11 classes; filled only when `record_role = train` | `Prehistoric` (for a Neolithic record) |
 | `accession_lot` | text | first two parts of `Object Number` (provisional rule; see `accession.py`) | `30.8` |
 
@@ -101,3 +101,14 @@ Vocabulary and counts: `outputs/materials.csv`; unrecognised parts:
 | `dim_parse_status` | text | parsed / unlabeled_only / no_measurement / missing | parsed |
 
 Summary: `outputs/dimension_parse_summary.csv`.
+
+### Task 3.5 — facsimiles
+
+| Column | Type | Meaning | Example ("Facsimile, Nakht (TT 52)", "Tempera on paper") |
+|---|---|---|---|
+| `is_facsimile` | bool | Modern painted copy of an ancient wall (rule in METHODOLOGY.md §3.5) | True |
+| `modeling_role` | text | `record_role`, except facsimiles get `facsimile`. **Use `modeling_role == "train"` to select training records from Phase 4 on.** | facsimile |
+
+`record_role` and `class_label` are unchanged; a facsimile keeps the class of
+the original painting (for Phase 7 analysis only). Review list:
+`outputs/facsimiles.csv`.
