@@ -1,0 +1,8 @@
+label_group,pct_missing_Excavation,pct_missing_Locale,pct_missing_Region,pct_missing_Dimensions
+certain_single,36.4,39.2,24.4,19.8
+uncertain_single,63.6,79.0,53.8,10.5
+open_bound_single,82.7,90.1,79.9,5.7
+multi_era,59.3,68.9,53.4,8.7
+modern_or_copy,71.5,14.4,3.0,41.3
+parallel_culture,2.2,6.5,1.1,20.4
+undated,98.4,98.4,52.5,24.6

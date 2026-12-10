@@ -200,6 +200,56 @@ def find_parallel_cultures(text: str) -> list[str]:
 
 # --- Mapping -------------------------------------------------------------------
 
+LABEL_GROUPS: tuple[str, ...] = (
+    "certain_single",
+    "uncertain_single",
+    "open_bound_single",
+    "multi_era",
+    "modern_or_copy",
+    "parallel_culture",
+    "undated",
+    "unmapped",
+)
+
+
+# Decision (Task 2.3, approved by the student on 2026-12-10):
+# only records with a certain, single-era label are used to train and
+# cross-validate models. Multi-era, uncertain ("?") and open-ended ("or later")
+# records are kept out of training but used as a separate range-check set:
+# does the model's prediction fall inside the recorded range (or at/after the
+# lower bound)? See METHODOLOGY.md, section 2.3.
+TRAINING_LABEL_GROUPS: tuple[str, ...] = ("certain_single",)
+RANGE_CHECK_LABEL_GROUPS: tuple[str, ...] = (
+    "multi_era",
+    "uncertain_single",
+    "open_bound_single",
+)
+
+
+def assign_label_group(mapping: dict) -> str:
+    """Split records by how trustworthy their period label is.
+
+    Single-era records are divided by certainty, because a label like
+    "Third Intermediate Period or later" names only the *earliest* possible
+    period, and "Late Period ?" is a guess.
+
+    Args:
+        mapping: Output of :func:`map_period`.
+
+    Returns:
+        One of :data:`LABEL_GROUPS`. Open-ended labels take priority over
+        "?" when a string has both.
+    """
+    status = mapping["mapping_status"]
+    if status != "single_era":
+        return status
+    if mapping["has_open_bound"]:
+        return "open_bound_single"
+    if mapping["is_uncertain"]:
+        return "uncertain_single"
+    return "certain_single"
+
+
 MAPPING_STATUSES: tuple[str, ...] = (
     "single_era",
     "multi_era",

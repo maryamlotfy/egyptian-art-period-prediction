@@ -157,3 +157,35 @@ def test_eras_are_returned_in_chronological_order():
     eras = find_eras("Ptolemaic Period–Late Period")  # written in reverse
     assert eras == ["Late Period", "Ptolemaic Period"]
     assert eras == sorted(eras, key=ERAS.index)
+
+
+# --- Label groups (Task 2.3) ----------------------------------------------------
+
+from period_mapping import assign_label_group  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    "raw, group",
+    [
+        ("New Kingdom, Ramesside", "certain_single"),
+        ("Late Period ?", "uncertain_single"),
+        ("Probably Late Period", "uncertain_single"),
+        ("Third Intermediate Period or later", "open_bound_single"),
+        ("New Kingdom or later ?", "open_bound_single"),  # open bound wins over "?"
+        ("Late Period–Ptolemaic Period", "multi_era"),
+        ("Original: New Kingdom", "modern_or_copy"),
+        ("Meroitic Period", "parallel_culture"),
+        ("Unknown", "undated"),
+    ],
+)
+def test_assign_label_group(raw, group):
+    assert assign_label_group(map_period(raw)) == group
+
+
+def test_training_and_range_check_groups_do_not_overlap():
+    """A record must never be both a training record and a range-check record."""
+    from period_mapping import (
+        LABEL_GROUPS, RANGE_CHECK_LABEL_GROUPS, TRAINING_LABEL_GROUPS,
+    )
+    assert not set(TRAINING_LABEL_GROUPS) & set(RANGE_CHECK_LABEL_GROUPS)
+    assert set(TRAINING_LABEL_GROUPS) | set(RANGE_CHECK_LABEL_GROUPS) <= set(LABEL_GROUPS)

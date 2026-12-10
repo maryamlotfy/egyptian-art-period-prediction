@@ -1,0 +1,29 @@
+era_start,era_end,span_width,n_records,pct_of_multi
+Late Period,Ptolemaic Period,1,977,26.1
+Middle Kingdom,New Kingdom,2,663,17.7
+Middle Kingdom,Second Intermediate Period,1,497,13.3
+Ptolemaic Period,Roman Period,1,394,10.5
+Second Intermediate Period,New Kingdom,1,287,7.7
+Third Intermediate Period,Late Period,1,248,6.6
+New Kingdom,Third Intermediate Period,1,221,5.9
+Old Kingdom,First Intermediate Period,1,125,3.3
+Late Period,Roman Period,2,66,1.8
+Old Kingdom,Middle Kingdom,2,55,1.5
+First Intermediate Period,Middle Kingdom,1,41,1.1
+Predynastic,Early Dynastic,1,38,1.0
+Neolithic,Predynastic,1,25,0.7
+New Kingdom,Late Period,2,24,0.6
+Early Dynastic,Old Kingdom,1,15,0.4
+Predynastic,Old Kingdom,2,14,0.4
+Paleolithic,Neolithic,1,12,0.3
+Third Intermediate Period,Ptolemaic Period,2,8,0.2
+New Kingdom,Ptolemaic Period,3,8,0.2
+Old Kingdom,New Kingdom,4,4,0.1
+Ptolemaic Period,Late Antique,2,4,0.1
+Middle Kingdom,Third Intermediate Period,3,2,0.1
+Third Intermediate Period,Islamic Period,5,2,0.1
+Late Antique,Islamic Period,1,2,0.1
+Early Dynastic,New Kingdom,5,2,0.1
+Roman Period,Islamic Period,2,1,0.0
+Roman Period,Late Antique,1,1,0.0
+Second Intermediate Period,Third Intermediate Period,2,1,0.0

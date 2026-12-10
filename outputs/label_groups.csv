@@ -1,0 +1,8 @@
+label_group,n_records,median_date_span_years,pct_records
+certain_single,23544.0,20.0,83.6
+uncertain_single,143.0,255.0,0.5
+open_bound_single,283.0,0.0,1.0
+multi_era,3737.0,300.0,13.3
+modern_or_copy,298.0,15.0,1.1
+parallel_culture,93.0,450.0,0.3
+undated,61.0,0.0,0.2
