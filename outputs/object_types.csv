@@ -1,0 +1,1776 @@
+object_type,n_records,n_train,pct_fragment,examples,cum_pct_train
+scarab,2705,2449,0.0,"scarab, hieroglyphs, cartouche, Seti II | scarab, hieroglyphs, menkheperre, winged sun disk ostrich feathers | Scarab, bracelet, Wah",10.4
+amulet,1780,1146,1.1,"Amulet, Hedgehog | amulet, Ibex | Amulet, lion headed goddess",15.3
+relief,1750,1612,56.1,"relief, plaque, sculptor's model, donation, child god | relief, plaque, sculptor's model, donation, royal, head | relief, plaque, sculptor's model, donation, royal, head, queen, goddess",22.2
+jar label,1512,1505,0.0,"Jar Label, fat | Jar Label, honey | Jar Label, fine wine, mansion",28.6
+sealing,1054,1044,5.5,"Sealing, jar, hieroglyphs, Neithhotep, Hetepneith | Sealing, jar, Neithhotep,Hetepneith, Menes, Menesgrab | Sealing, jar, Neithhotep,Hetepneith, Menes,Menesgrab",33.1
+bead,857,611,0.9,"Bead, cartouche, royal | Bead, spacer, Atum, Raharakhty, winged | bead, cowrie form",35.7
+shabti,821,761,0.9,"Shabti, mummiform | Shabti, Senebimi | Shabti",38.9
+inlay,628,383,15.3,"inlay, foreigner, asiatic, libyan | Inlay, Ibis, Maat feather | Inlay, inner coffin of Senebtisi, arranged on board",40.6
+jar,567,535,10.9,"jar, globular, rope decoration | jar, two-handled | Jar",42.8
+pendant,469,418,0.2,"Pendant, shell | Pendant, falcon | Pendants, from girdle (7)",44.6
+ring,448,421,19.9,"Ring, Ruiu, scarab | Ring, Neb-maat-re, Amenhotep III | Ring, signet",46.4
+tile,429,429,10.5,"Tile, apartments of King Djoser | Model Tile, food offerings | Tile, palace of Ramesses II",48.2
+vase,423,394,59.8,"Vase, monkey, baby | Vase, stone, flaring | Vase",49.9
+facsimile,402,232,0.0,"Facsimile, Nefermaat and Itet, Meidum geese | Facsimile, Mentuhotep II | Facsimile, Aashyt, sarcophagus",50.9
+statuette,380,202,3.2,"statuette, hippo goddess, possibly Taweret, amulet | Statuette, male beer-maker | Statuette, woman and child",51.8
+foundation deposit plaque,363,363,0.0,"Foundation Deposit Plaque, rectangular | Foundation Deposit Plaque | Foundation Deposit Plaque, cartouche",53.3
+cone,362,358,0.0,"Cone | Cone, uninscribed | Cone, circular impression, Djehutynefer",54.9
+ostracon,336,228,0.0,"Ostracon, figured, pharaoh, Lion, hieratic | Ostracon, figured, Senenmut | Ostracon, figured, kings, bull, ear",55.8
+bowl,276,252,11.6,"Bowl | Bowl, wide mouth | Bowl, marsh scenes",56.9
+mold,275,274,0.0,"Mold, metalwork | Mold, bird | Mold, jewelry",58.1
+necklace,270,177,0.0,"Necklace, Myt | Necklace, wedjat eyes, Myt | Necklace, Myt, Mayet, amulets, wadjet-eye, scarab",58.8
+tool,260,204,0.0,"Tool, ""Opening of the Mouth"", Peseshkef | Tool, mesekhetyu, Hatshepsut foundation deposit | Model tools, with piece of linen, Neferu",59.7
+plaque,246,226,1.6,"plaque, uraei, beetle, winged falcon-headed sun god | Plaque, jewelry | Plaque, half circle, cartouches",60.7
+figurine,240,143,4.6,"Figurine, Gazelle | Figurine, Jerboa | Figurine, Hippopotamus",61.3
+vessel,237,223,76.4,"vessel, pointed base | Vessel, Ewer | Vessel, lug handles, squat",62.2
+sarcophagus,235,233,94.5,"Sarcophagus | Sarcophagus, Henhenet | Sarcophagus, fragment, Senenmut",63.2
+linen,232,170,35.3,"Linen, inscribed | Linen fragment | Linen",63.9
+worker shabti,187,187,0.0,"Worker shabti of Ahmose, overseer of the portal | Worker Shabti, Henettawy C",64.7
+statue,178,160,7.9,"statue, figurine, braid, foreigner, servant | Statue, guardian figure | Statue, kneeling captive",65.4
+head,172,142,7.0,"head, king, Thutose IV, Amenhotep III, blue crown, khepresh | head, queen, vulture headdress | head, royal, seshed, nubian wig, uraeus, provincial",66.0
+seal,172,136,0.6,"Seal, hedgehog amulet | Seal, boy | Seal",66.6
+coin,163,163,0.0,"Coin, Aureus of Vespasian | Coin, Ptolemy III | Coin, Ptolemy IV",67.3
+bracelet,151,125,9.9,"Bracelet, Senebtisi | Bracelet, Amenhotep III, Nebmaatre | Bracelet",67.8
+game piece,150,124,0.7,"Game pieces (8), knucklebones (2); TW-STOP7 | Game piece, baboon | Game piece",68.4
+earring,145,106,1.4,"Earring, bull-head | Earring, ibex head | Earring, hoop",68.8
+talatat,135,135,0.0,"Talatat, Syrians, Nubians, Amarna | Talatat, Akhenaten, duck | Talatat, olive branch",69.4
+cast,134,0,0.0,"Cast, Hatshepsut Temple, Punt reliefs, west wall | Cast, Hatshepsut Temple, Punt reliefs, south wall | Cast, Hatshepsut Temple, Punt reliefs",69.4
+stela,124,101,7.3,"Stela, Maati | Stela, Megegi, Henit, Attendant | Stela, Sithormery, offerings",69.8
+linen mark,124,122,0.0,"Linen mark, Ahmose-Tumerisi | Linen mark, Wah | Linen mark, Kemsit, Khety",70.3
+coffin,124,110,19.4,"Coffin, Ahmose, anthropoid | Coffin, Khnumhotep | Coffin, Hapiankhtifii",70.8
+ornament,123,121,2.4,"Ornament, hair, rosette, Senebtisi | Ornament, rosette | Ornament",71.3
+dish,121,114,5.8,"Dish, libation | Dish fragment, Hathor of Dendera | Dish, lotus leaf",71.8
+knife,116,84,0.0,"Knife (dagger) | Knife | Knife, Bifacial Knife",72.2
+papyrus,115,96,0.9,"Papyrus, Sethnakht, funerary | Papyrus, letter, hieratic | Papyrus, funerary, Amduat, Nauny",72.6
+canopic jar,113,106,0.9,"Canopic jar, Nephthys | Canopic jar, Any | Canopic jar, baboon, Hapy",73.0
+sickle,104,43,0.0,"sickle, insert, element, denticulate, bifacial, tool | sickle, element, denticulate, bifacial, tool | sickle, insert, denticulate, backed, blade, tool, segment, element",73.2
+weight,100,79,0.0,"Weight, 5 deben | Weight, 3 Deben, Gazelle | Weight, 6 deben, bull",73.5
+cylinder seal,99,85,0.0,"Cylinder seal, Amenemhat Sebekhotep | Cylinder Seal, Amenemhat-Senbef | Cylinder Seal, bilingual, Sehetepibre II",73.9
+fragment,93,38,100.0,"Fragment, feldspar (1 with 92 unaccessioned; dish) | Fragment, red jasper (1 with 31 unaccessioned; dish) | fragments, cylindrical pendant",74.1
+figure,88,4,0.0,"figure, Osiris | figure, magical, execration, tablet | Figure, Ibis",74.1
+food,88,81,0.0,"Food, case, bird, duck | Food, case, bird, pigeon | Food, box, beef, shoulder",74.4
+arrowhead,87,87,0.0,"Arrowhead | Arrowhead, Projectile Point | arrowhead, Hollow-Base, concave-base, Projectile Point",74.8
+kohl jar,86,61,0.0,"Kohl jar, stick | Kohl jar | Kohl jar, Sithathoryunet",75.1
+mummy cloth,80,64,100.0,"Mummy Cloth Fragment | Mummy Cloth Fragment, unnamed | Mummy Cloth Fragment, Ramesses III",75.3
+scaraboid,78,69,1.3,"Scaraboid | Scaraboid, Amenemhat III | Scaraboid, hes, nefer, ankh",75.6
+foundation deposit,73,73,0.0,"Foundation Deposit, plaque | Foundation Deposit, double rolls | Foundation deposit, brick, tablet",75.9
+palette,73,68,0.0,"Palette, mud turtle | palette, painting, Amenhotep III | Model Palette, Nehemay",76.2
+model,71,65,0.0,"Model, Pyramid and Pyramid Temple of king Sahure | Model, brewer, vat, Ankhenes-Pepi | Model, ""Opening of the Mouth"" ritual equipment",76.5
+cowroid,69,68,0.0,"Cowroid, Auserre Apophis | Cowroid, Queen Ahmose Nefertari | Cowroid",76.8
+bottle,64,60,9.4,"Bottle | Bottle, fluted | Bottle, perfume, trussed ducks",77.1
+cup,63,49,4.8,"Cup, Nesikhonsu | Model cup | Cup, metal, handle",77.3
+music,62,52,0.0,"Music, sistrum, Teti, papyrus, falcon | Music, harp | Music, menat, cat",77.5
+tableware,62,62,0.0,Model tableware (part of set of 71 objects),77.7
+blade,60,15,0.0,"Blade, Tool | Blade | Blade, notch",77.8
+ointment jar,56,51,1.8,"Ointment jar, miniature | Ointment jar, Pepi I, Sed, festival | Ointment jar, foundation deposit, Hatshepsut",78.0
+votive,55,55,0.0,"Votive, plaque, cow | Votive, cow plaque | Votive, plaque, cow, Hathor",78.3
+menat,53,53,84.9,"Ptolemy, menat, cartouche, pendant | Menat, Taharqo nursed by the lion-headed goddess Bastet | Menat, inscribed for Queen Ahmose Nefertari",78.5
+canopic box,52,52,1.9,"Canopic box, Siptah, side decoration, top edge | Canopic box, Siptah, interior surface | Canopic box, Siptah, top surface, interior surface",78.7
+arrow,52,35,3.8,"Arrow | Arrow, butt end | Arrow, blunt pile",78.9
+mask,51,49,3.9,"Mask, Khonsu | Mask, diadem | Mask, Wah",79.1
+sheet,49,48,0.0,"Sheet, weavers marks, sheer, very fine spin, very fine weave | Sheet, tufted, mark preserved | Sheet, tufted, missing mark, weaver's mark preserved",79.3
+hair pin,49,47,2.0,"Hair pin | Hair pin, ivory, cobra, uraeus, sun disk | Hair pin fragment",79.5
+canopic chest,49,45,22.4,"Canopic chest | Canopic chest, Hapiankhtifi | Canopic chest, Khonsu",79.7
+linen sheet,47,43,10.6,"Linen Sheet, mark | Linen sheet, Myt | Linen sheet, Aashyt",79.9
+kohl tube,45,43,6.7,"Kohl Tube, double, Bes-image | Kohl tube, 7 openings, Hatshepsut cartouche, jar | Kohl Tube, palm column, Thutmose IV cartouche",80.0
+heart scarab,42,32,0.0,"Heart Scarab, Hatnefer | Heart scarab, Neferkhawet | Heart scarab, Amenirdis I, Kashta",80.2
+architectural ornament,41,41,0.0,"Architectural ornament, cobra head | Architectural ornament, Cobra head (?) | Architectural ornament, grapes",80.3
+chisel,41,37,2.4,"Model chisel | Chisel, bronze or copper | Chisel, carpenter, Hatshepsut, Maatkare",80.5
+jug,40,36,5.0,"Jug, ring base | Jug | Jug, Dolphins",80.7
+arrow point,39,32,0.0,"Arrow point, Neferkhawet | Arrow point, Apries | Arrow point",80.8
+unknown,39,24,0.0,", uninscribed scarab",80.9
+brick,39,36,0.0,"Brick, glazed | Brick, Ramesses II | Brick, Nebwenenef Ramesses II",81.0
+sculptor's model/votive,39,3,0.0,"Sculptor's model/votive, Swallow | Sculptor's model/votive, Vulture and Cobra, falcon opposite side | Sculptor's model/votive, owl face",81.1
+chalice,39,17,0.0,"Chalice, cup, lotiform | Chalice, cup, lotiform, relief | Chalice, cup, lotiform, relief, inscription",81.1
+basket,38,33,0.0,"Basket, lid, Maritamun | Basket, lid, Meritamun | Basket, hemisphere, conical lid",81.3
+falcon amulet,38,3,0.0,Falcon Amulet | Falcon amulet | falcon amulet,81.3
+unfinished bead,37,37,0.0,unfinished bead; mosaic glass marble,81.4
+anklet,36,30,0.0,"Anklet, Senebtisi | Anklet, Sithathoryunet | Anklet",81.6
+glass,36,36,77.8,"Glass | Glass, rod, cane | glass fragment",81.7
+shell,34,28,0.0,"Shell | Shell, Senwosret I | Shells, string",81.8
+comb,34,32,14.7,"Comb, ornamental (teeth missing) | Comb | Comb, horse",82.0
+ax,34,29,0.0,"Ax, long | Model ax | Ax",82.1
+funerary figure,33,23,0.0,"Funerary figure, shabti, Akhenaten | Funerary figure, Duamutef, Viscera figure | Funerary figure, Imseti, Viscera figure",82.2
+spacer,33,5,0.0,"Spacer | Spacer (?) | Spacer, Sithathoryunet",82.2
+spear,33,32,0.0,"Model spear | Spear, javelin, ebony hilt | Spear, hilt, shaft, blunt pile, knob, bark decoration",82.4
+glass inlay,32,32,0.0,Glass inlay,82.5
+box,32,25,12.5,"Box, cosmetic | Box, sliding lids | Box, Gable-topped",82.6
+votive bracelet,32,32,0.0,Votive bracelet,82.7
+kohl stick,32,17,0.0,"Kohl stick | Kohl Stick | Kohl stick, ivory",82.8
+bandage,32,3,0.0,"Bandage, Prince Amenemhat | Bandage | Bandage, Mummy cloth",82.8
+offering table,31,29,3.2,"Offering table | Offering table (part of set of 71 objects) | Offering table, Amenemhat I",83.0
+fish hook,30,30,0.0,Fish hook | Fish Hook,83.1
+headrest,30,19,3.3,"Headrest | Model headrest, Ahmose-Tumerisi | Headrest, Khentika",83.2
+pot,29,6,0.0,"Pot, ""nw"" pot, miniature | Model pot | Pot, quadruple, Nespekashuty",83.2
+coffin inlay,29,1,0.0,Coffin inlay | Coffin Inlay,83.2
+finger stall,29,29,0.0,"Finger stall, Group 2 | Finger stall, Group 1 | Finger stall, Group 3",83.3
+shroud,28,12,46.4,"Shroud, Merytamun | Shroud, Prince Amenemhat | Shroud, woman",83.4
+strainer or vase,27,27,100.0,"Strainer or vase fragment | Strainer or vase fragment, see 07.228.204 | Strainer or vase fragment, see 07.228.227",83.5
+adze,27,26,0.0,"Model adze | Adze, carpenter, Hatshepsut, Maatkare | Adze",83.6
+mummy label,27,22,0.0,"Mummy Label, Psentsenpshay, son of Thoteu | Mummy label | Mummy Label, Pleni",83.7
+glass rod,27,25,0.0,"Glass rod, black | Glass rod, yellow | Glass rods (18)",83.8
+mummy,27,13,0.0,"Mummy, Prince Amenemhat, human remains | Mummy, Artemidora, human remains | Mummy, youth, panel portrait, human remains",83.8
+staff,26,24,0.0,"Staff, Senebtisi | Staff, stave, bent | Staff, stave, Imhotep",83.9
+fish net weight,26,26,0.0,Fish net weight (?) | Fish net weight,84.1
+toe stall,26,26,0.0,"Toe stall, Group 2 | Toe stall, Group 3 | Toe stall, Group 1",84.2
+amulet plaque,26,12,3.8,"Amulet plaque, Wedjat eye, Gautsoshen | Amulet plaque, Wedjat eye, Tiye | Amulet plaque, Nebmaatre, serpent goddesses; wedjat on opposite side",84.2
+scraper,26,9,0.0,"Scraper | Scraper, Tool",84.3
+mirror,26,22,0.0,"Mirror, Reniseneb, papyrus handle | Mirror, falcon, payprus | Mirror, falcons, papyrus umbel",84.4
+jar lid,26,25,3.8,"Jar lid, Senwosret | Jar lid | Jar Lid",84.5
+bead plaque,25,20,0.0,"Bead plaque | Bead plaque, Hathor emblem, Amenhotep I | Bead plaque, Amenhotep I",84.5
+ring bezel,25,24,0.0,"Ring bezel, cow, lotus | Ring bezel, Tutankhamun | Ring bezel, rosette",84.6
+tweezer,25,20,8.0,"Tweezers | Tweezers, block, tweezer | Tweezer",84.7
+mace head,25,24,0.0,"Mace head | Mace head, Senebtisi | Mace head, disc",84.8
+reel,25,25,0.0,"Reel | Reel, thread wrapped",84.9
+mold-pressed amulet,25,0,100.0,Mold-pressed amulet or fragment (1 of 25),84.9
+ear stud,25,24,0.0,Ear Stud | Ear stud (?) | Ear stud,85.0
+broad collar,24,24,4.2,"Broad collar, Senebtisi | Broad collar, Senebtisi, beads | Broad Collar, Wah, beads",85.1
+glass cane,24,23,100.0,Glass Cane fragments (8) | Glass Cane fragments (9) | Glass Cane fragments (7),85.2
+mallet,24,20,0.0,"Mallet, surveyor, Hatshepsut | Mallet",85.3
+linen cloth,23,7,0.0,"Linen Cloth | Linen cloth | Linen Cloth, plain weave",85.4
+broad collar terminal,23,16,0.0,"Broad collar terminal | Broad collar terminal, necklace clasp, lotus | Broad collar terminal, falcon",85.4
+shabti box,23,23,0.0,"Shabti box, Yuya | Shabti box, Paramnekhu | Shabti box, Nakhtamun",85.5
+bust,23,19,0.0,"Bust, Iqer | Bust, Hatshepsut, colonnade | Bust, queen, seated, vulture",85.6
+magic wand,22,14,36.4,"Magic wand | Magic wand fragment | Magic wand, fragment",85.7
+situla,22,15,18.2,"Situla, Hathor emblem, felines | Situla | Situla, floral decoration",85.7
+boat,21,21,4.8,"Boat, fishing and fowling, Meketre | Boat, funerary, Meketre | Boat, kitchen, Meketre",85.8
+canopic jar lid,21,18,0.0,"Canopic jar lid, male head | Canopic jar lid, falcon head | Canopic jar lid, Ukhhotep",85.9
+weaving,21,21,0.0,"Weaving, bobbin | Weaving, bobbin, model | Weaving, spindle",86.0
+seal amulet,21,17,0.0,"Seal amulet, frog | Seal amulet, Apries | Seal amulet, Shabaqo",86.1
+pad,21,21,0.0,"Pad, shawl, tufted, slightly coarse, linen mark | Pad, sheet length, weaver's mark | Pad, complete sheet, hemmed, mark missing, fine weave, laundered",86.1
+arm,20,20,15.0,"Arm, Aten cartouches, belonging with 21.9.431 | Arm, Aten cartouches | Arm, outside shoulder, Aten cartouches",86.2
+overseer shabti,20,20,0.0,"Overseer Shabti, Henettawy C",86.3
+four sons of horus,20,20,0.0,"Four sons of Horus, Imseti, human-headed, Nesenaset | Four sons of Horus, Imseti, human-head, Tiye | Four sons of Horus, Gautsoshen",86.4
+throw stick,20,13,10.0,"Throw stick | Throw Stick | Model Throw Stick, Thutmose IV",86.5
+ball,20,19,5.0,"Ball, leather | Ball | Ball, stippled",86.5
+lamp,19,14,0.0,"Lamp | Lamp, Athena-Neit | Lamp, wick",86.6
+neck and rim,19,19,100.0,"neck and rim fragment, patterned glass",86.7
+pectoral,19,12,5.3,"Pectoral, Mutnefret | Pectoral, falcon | Pectoral, Isis, Horus, genii",86.7
+stamp,18,18,0.0,"Stamp ? | Stamp, for bricks, Shebitqo cartouche | Stamp, plaque",86.8
+needle,18,17,0.0,"Needle | needle, fish net | Needle, pierced, C-Group",86.9
+trial piece,17,17,0.0,"Trial piece (?), Relief head of the King | Trial piece, Akhenaten; reverse, horse's head | Trial piece (?), relief of a Nubian head, earring",87.0
+grinding stone,17,16,0.0,"Grinding stone | Grinding stone, grinder",87.0
+beaker,17,17,0.0,"Beaker, classic Kerma | Beaker, Kerma | Beaker, hippos",87.1
+amulet pendant,17,17,0.0,"Amulet pendant, genii | Amulet pendant, Bes | Amulet pendant",87.2
+bow,17,13,0.0,"Bow, Senebtisi | Bow | Bow, composite",87.2
+clasp,17,17,0.0,"Clasp, Senebtisi | Clasp, Sithathoryunet | Clasp, Sithathoryunet, double knot",87.3
+linen sheet or shawl,17,17,0.0,"Linen sheet or shawl, Wah",87.4
+dice,17,17,0.0,Dice,87.4
+foundation deposit material,16,16,0.0,Foundation Deposit Material,87.5
+ax head,16,12,0.0,Ax head | Model ax head | Model ax heads,87.6
+with applied element,16,16,100.0,Fragments with applied element,87.6
+mortar,15,13,46.7,"Mortar | Model mortar fragment (?), Amasis | Mortar, pestle",87.7
+string of beads,15,7,0.0,"String of Beads, Necklace | String of Beads | String of beads, pendants",87.7
+armor scale,15,15,6.7,"Armor scale | Armor scales, Apries | Armor scales, corslet (?)",87.8
+seal plaque,15,11,0.0,"Seal Plaque, duck, lotus and buds | Seal plaque, cartouche, ankhs, nefers | Seal plaque",87.8
+flask,15,12,26.7,"Flask, goose | Flask, Flower Decoration | Flask fragment, decorated, New Year's, ointment, chalice",87.9
+ape amulet,15,0,0.0,Ape amulet,87.9
+bucranium,15,15,0.0,"Bucranium, horns, antlers, pan grave, Medjayu | Bucranium, antlers, horns, pan grave, Medjayu",87.9
+tile inlay,14,14,7.1,"Tile inlay, palace of Ramesses II, foreigner, Naharin | Tile inlay, palace of Ramesses II, foreigner | Tile inlay fragment",88.0
+cosmetic jar,14,11,0.0,"Cosmetic jar | Cosmetic jar, Dwarf | Cosmetic jar, stopper",88.0
+razor,14,14,0.0,"Razor, Sithathoryunet | Razor, Nubian with lute | Razor",88.1
+cartonnage,14,9,64.3,"Cartonnage, Kharushere | Cartonnage, woman | Cartonnage fragment, goddess with spread wings",88.1
+hippopotamus head amulet,14,0,0.0,Hippopotamus head amulet,88.1
+relief drawing,14,0,0.0,"Relief drawing, Sebeknakhte | Relief drawing, head, foot, Sebeknakhte",88.1
+whetstone,14,13,0.0,"Whetstones (4), in bag | Whetstone (?) | Whetstone",88.2
+nail,14,13,7.1,Nail | Nail fragment,88.3
+stamp seal,14,12,0.0,"stamp seal, rosette, lion | Stamp seal, Ibex | Stamp Seal, human head scaraboid, hieroglyphs",88.3
+spoon,14,13,0.0,"Spoon | Spoon, bird | spoon, Ruiu",88.4
+shabti coffin,14,7,7.1,"Shabti coffin, Wahneferhotep | Shabti coffin | Shabti coffin (?)",88.4
+seal impression,13,11,0.0,"Seal impression, Tutankhamun, beloved of Ptah | Seal Impression, Arsinoe II and sister Philotera | Seal Impression",88.4
+scepter,13,13,0.0,"Scepter, Senebtisi | Scepter, Djam, Senebtisi | scepter (?), terminal, Meketaten",88.5
+girdle,13,13,0.0,"Girdle, Sithathoryunet, leopard head | Girdle | Girdle, Sithathoryunet",88.6
+body with garment,13,13,0.0,"Body (thigh ?) with garment, pleating | Body with garment, pleats | Body with garment, pleating",88.6
+crucible,13,13,38.5,"Crucible | Crucible fragment, fired | Crucible, smelting",88.7
+bracelet spacer,13,13,0.0,"Bracelet spacer | Bracelet spacer, beads | Bracelet spacers",88.7
+polishing stone,13,11,0.0,"Polishing stone | Polishing stone, Perneb | Polishing Stone",88.8
+spatula,12,12,0.0,Spatula | Spatula (?),88.8
+inscribed stone,12,12,0.0,"Inscribed stone, Hatshepsut, Maatkare | Inscribed stone, Hatshepsut, Maatkare, hieratic",88.9
+writing board,12,11,16.7,"Writing Board | Writing board, stela, Nebseni | Writing board, architectural drawing",88.9
+ceiling painting,12,12,0.0,"Ceiling painting, palace of Amenhotep III | Ceiling painting, pigeons, Malqata | Ceiling Painting, Senenmut, TT 71",89.0
+paddle doll,12,9,0.0,"Paddle doll | Paddle doll, no hair | Paddle doll, fragment",89.0
+inscribed,12,12,91.7,"Inscribed fragment | Inscribed fragment, Aten cartouche | Inscribed fragment, pictorial relief (?), Aten cartouche",89.1
+design amulet,12,3,0.0,"Design Amulet,Dancing God, Hathor Symbol, Lion | Design amulet, two falcons, ankh(?) | Design Amulet, Child",89.1
+female sphinx amulet,12,0,0.0,Female sphinx amulet,89.1
+sandal,12,9,0.0,"Sandals, leather, Amenhotep | Sandals | Model sandal",89.1
+body,12,12,25.0,"Body, miscellaneous part, Aten cartouche | Body fragment (?), cartouche of Aten | Nefertiti body fragment, thigh (?)",89.2
+pestle,12,11,0.0,"Pestle | Pestle, pounder | Pestle, inscribed object",89.2
+key,12,12,0.0,Key,89.3
+pen,12,12,0.0,Pen,89.3
+name stone,11,11,0.0,"Name stone, tally, Wadjetrenput | Name stone, tally, Senenmut | Name stone",89.4
+cosmetic spoon,11,10,0.0,"Cosmetic spoon, tilapia, water lilies | Cosmetic spoon, handle, feline, leopard | Cosmetic spoon, dog",89.4
+arrow tip,11,11,0.0,Arrow tip,89.4
+basketry,11,11,0.0,"basketry, model, Senenmut",89.5
+bracelet or armlet,11,3,36.4,"Bracelet or armlet, Baki | Bracelet or armlet, uraei | Bracelet or armlet fragment, uraei",89.5
+block statue,11,9,0.0,"Block statue, Iuitef called Tjekred | Block statue, Minhotep | Block statue, Tjaenwaset",89.5
+ax blade,11,6,0.0,"Ax blade | Ax blade, model, tool, Senenmut | Ax Blade",89.6
+cylinder seal inscribed,11,1,0.0,Cylinder seal inscribed Sobekhotep III | Cylinder seal inscribed with Amenemhat III | Cylinder seal inscribed Senwosret II,89.6
+gold,11,10,100.0,Gold fragments (from shabti) (check name) | Gold fragments (dish) | Gold fragments (25),89.6
+menat counterpoise,11,9,0.0,"Menat Counterpoise, aegis of Sakhmet | Menat Counterpoise, Queen Tiye | Menat Counterpoise",89.7
+string of disc beads,11,0,0.0,String of disc beads,89.7
+tally stone,11,11,0.0,"Tally stone, Thutmose III, Menkheperre | Tally stone, Hatshepsut | Tally stone, Hatshepsut cartouche",89.7
+roman mosaic glass vessel,10,10,100.0,Roman mosaic glass vessel fragment,89.7
+libation vessel,10,10,0.0,"Libation vessel | Libation Vessel (Heset Vase), Thutmose IV | Libation Vessel, hes vase, Thutmose IV",89.8
+foundation deposit tablet,10,10,0.0,"Foundation Deposit Tablet, Mentuhotep II | Foundation deposit tablet, Mentuhotep III | Foundation deposit tablet, Mentuhotep II",89.8
+juglet,10,10,0.0,"Juglet, Cypriot, ring based | Juglet, Tell el-Yahudiya | Juglet",89.9
+floral plaque,10,0,0.0,"Floral plaque, fragment | Floral plaque",89.9
+headdress attachment,10,4,0.0,"Headdress attachment, Uraeus | Headdress attachment, Uraeus, double | Headdress attachment, feather, uraeus, Osiris",89.9
+shrine,10,7,50.0,"Shrine, Amenemhat, Neferu | Shrine fragment, Sobekemsaf | Shrine, Anubis",89.9
+statuette group,10,4,0.0,"Statuette group, two women, child | Statuette group, standing | Statuette group, man and woman",89.9
+attachment,10,2,0.0,"Attachment, Duck's head | Attachment, lotus flower | Attachment, Nubian with dowel",89.9
+food offering,10,10,0.0,"Model food offering, cake | Model food offering, loaf of bread | Food offering, conical loaf of bread",90.0
+door jamb,10,10,20.0,"Door jamb, temple of Amenemhat I | Door jamb, temple of Ramesses II | Door jamb, painting, Djehutynefer",90.0
+disk,10,6,0.0,"Disk | Disk, Bes | Disk, formerly reconstructed as headpiece of a wig cover",90.1
+cosmetic box,10,9,0.0,"Cosmetic box, cartouche shaped | Cosmetic box | Cosmetic Box, compartmented",90.1
+sphinx,10,9,0.0,"Sphinx, Senwosret III; 12th-Dyn-King | Sphinx, Hatshepsut; Hatshepsut-sculpture | Sphinx, Thutmose III",90.1
+mat,10,10,10.0,Mat | Mat fragment | Mat (?),90.2
+mummy case,10,0,0.0,"Mummy case, lizard | Mummy case, Falcon, 138-glass-case | Mummy Case, falcon, double crown",90.2
+door,9,9,77.8,"Door, lower part | Door, chapel, Thutmose I | Door fragment",90.2
+panel painting,9,9,0.0,"Panel painting, male with surgical cut | Panel painting, thin-faced, bearded man | Panel painting, man with a mole on his nose",90.2
+hoe,9,9,0.0,"Hoe | hoe, model",90.3
+sistrum,9,9,11.1,"Sistrum fragment, Female | Model Sistrum, miniature | Sistrum, Amasis",90.3
+macehead,9,9,0.0,"Macehead, disc | Macehead, biconical | Macehead, piriform",90.4
+mirror handle,9,8,0.0,"Mirror handle, cat head | Mirror handle, Bes | Mirror handle, papyrus umbel",90.4
+spindle whorl,9,9,0.0,Spindle whorl,90.4
+column,9,6,22.2,"Column, Sahure, palm capital | Column fragment, octagonal, Horus | Column, Bes, antelope",90.5
+chest,9,9,22.2,"Chest, Akhenaten | Chest, Aten cartouches | Chest (?) of Akhenaten",90.5
+rubbing stone,9,9,0.0,"Rubbing stone, tool, Senenmut",90.5
+lentoid bottle,9,9,0.0,"Lentoid Bottle, ""New Year's Bottle"" | Lentoid Bottle, ""New Year's Bottle"", adoratress, adoratrice",90.6
+cippus,9,6,0.0,"Cippus, Bes head | Cippus, Horus | Cippus, Cippus of Horus; Metternich",90.6
+spacer from bracelet,9,0,0.0,Spacer from bracelet,90.6
+weighing down device,9,9,0.0,Weighing down device (net sinker?) | Weighing down device (fish net sinker?),90.6
+mast fitting from model boat,9,0,0.0,Mast fitting from model boat,90.6
+furniture leg,8,7,12.5,"Furniture Leg | Furniture leg, Bull's leg | Furniture leg, lion feet, frustum",90.7
+builder's cramp,8,8,0.0,"Builder's cramp | Builder's Cramp | Builder's Cramp, Seti I",90.7
+adze blade,8,6,0.0,Model adze blade | Adze blade | Model Adze blade,90.7
+pick,8,8,0.0,"Pick, model | Pick, model, tool, Senenmut | Pick",90.8
+die,8,5,0.0,"Die, goldsmith's | Die | Die, icosohedron",90.8
+polisher,8,8,0.0,Polisher,90.8
+armlet,8,8,0.0,"Armlet, goose head terminal | Armlet, goose terminals missing | Armlet",90.9
+shield,8,8,0.0,"Model shield | Shield | Model shield, spear, case",90.9
+household ring,8,8,0.0,Household ring,90.9
+jar labe,8,8,0.0,"Jar labe, untyped",91.0
+dagger,8,5,0.0,"Dagger | Model dagger, Ukhhotep | Dagger, Senebtisi",91.0
+beetle amulet,8,0,0.0,Beetle amulet,91.0
+wedge,8,8,0.0,"Wedge, hand | Wedge | Wedge, shim (?)",91.0
+vessel stand,8,7,0.0,"Vessel stand, Hepy | Vessel stand, Scribe Iui | Vessel stand, ring",91.0
+headdress,8,7,0.0,"Headdress, wig rosettes section | Headdress, wig rosette | Headdress, feathers and disk, Amun-type",91.1
+crown with discs,8,8,0.0,"Crown with discs | Crown with discs, uraeus coils, frontlet",91.1
+pall tie,8,8,0.0,"Pall tie, Wah",91.1
+bead spacer,8,8,0.0,"Bead Spacers, barrel group | Bead spacer | Bead Spacers, Barrel group",91.2
+knife blade,7,5,0.0,"Knife blade, fishtail | Knife blade,dagger | Knife blade",91.2
+mirror disk,7,5,0.0,Mirror disk,91.2
+donkey bag,7,7,0.0,Donkey bag (broken) | Model donkey bag,91.2
+wall revetment,7,0,14.3,Wall revetment | Wall revetment fragment | wall revetment,91.2
+statue base,7,5,0.0,"Statue base, Hatshepsut | Statue Base; nine bows; royal | Statue base, feet of Musician of Amun, Tasheritkhonsu",91.3
+strainer,7,6,28.6,Strainer | Strainer fragment,91.3
+ladle,7,6,0.0,Ladle | Ladle; spouted bowl | Ladle (?),91.3
+string,7,6,0.0,"String, barrel beads, Hathor-head pendants | String, Wedjat eye amulets, beads | String, shell discs",91.3
+ball bead,7,0,0.0,Ball bead,91.3
+rope,7,7,0.0,"Rope | rope, fishing | Rope, fiber coil",91.4
+finial,7,7,0.0,"Finial, Osiris probably, nemes | Finial | Finial, staff, scepter, whip",91.4
+spearpoint,7,7,0.0,"Spearpoint, socketed javelin head | Spearpoint | Spearpoint, Projectile point",91.4
+dress ornament,7,7,0.0,"Dress ornament, daisy | Dress ornament, trefoil | Dress ornament",91.5
+razor-knife,7,6,0.0,"Razor-knife, dega | Razor-knife, dega, Amenemhat | Razor-knife, dega, Baki",91.5
+rod,7,7,0.0,Rod,91.5
+drill cap,7,7,0.0,Drill cap | Drill cap (?),91.5
+hair ring,7,4,0.0,Hair ring,91.6
+apron,7,7,0.0,"Apron, leather fragment | Apron, beadwork, Senebtisi | Apron, beadwork, Senebtisi, buckle (replica)",91.6
+hand,7,7,0.0,"Hand, right | Hand | Hand, tablet or stela",91.6
+obsidian,7,0,0.0,"obsidian, Debris | obsidian, debris | Obsidian, Debris",91.6
+harpoon point,7,7,0.0,Harpoon point,91.7
+cartouche,7,7,0.0,Cartouche of Akhenaten | Cartouche of Nefertiti,91.7
+foot,7,7,85.7,"Foot fragment, striding | Foot fragment | Foot, left",91.7
+bow handle,7,0,100.0,Bow handle fragment (?),91.7
+elbow,7,7,0.0,"Elbow, with garment | Elbow | Elbow (?)",91.7
+offering list stela,6,6,0.0,Offering list stela,91.8
+dish saucer,6,5,0.0,Dish Saucer | Dish saucer,91.8
+mummy board,6,6,0.0,"Mummy board, Henettawy F, singer of Amun-Re | Mummy Board, Henettawy C, daughter of Isetemkhab; Smendes; Menkheperre | Mummy board, Tabakmut; D21-Nested-Coffins",91.8
+cosmetic pin,6,6,0.0,"Cosmetic Pin | Cosmetic Pin, bird | Cosmetic Pin, bird top",91.8
+chain,6,6,0.0,"Chain, leaf motif, clasp ornament | Chain, braided, Bes pendant | Chain, pendant, emperor's profile",91.9
+statue group,6,6,0.0,"Statue group, King Sahure, Nome God | Statue group, Nikare, wife, daughter | Statue group, two men, boy",91.9
+denticulate,6,1,0.0,"denticulate, tool | denticulate, backed, bi-truncated, blade, tool | denticulate, blade, tool",91.9
+retouched blade,6,0,0.0,"Retouched blade | Retouched blade, blade | Retouched blade, blade, tool",91.9
+flower-shaped pendant,6,6,0.0,Flower-shaped pendant,91.9
+tall cylindrical jar,6,0,0.0,Tall cylindrical jar,91.9
+drill,6,5,0.0,"Drill, Tool | Drill | Drill, perforator",91.9
+flake,6,2,0.0,"Flake | Flake, thinning flake | flake",92.0
+tablet,6,6,0.0,"Tablet, Amarna letter | Tablet; chariot; grape arbor; tile; TW-STOP7 | Tablet, Foundation deposit, brick",92.0
+coffin lock,6,6,0.0,"Coffin lock, Senebtisi",92.0
+stool,6,5,0.0,"Stool, folding | Stool | Stool, low, woven seat",92.0
+false door,6,4,0.0,"False door, Neferiu, Wedjebet | False door, tomb of Metjetji | False Door, niche of Inpuemhat",92.0
+offering stand,6,4,0.0,"Offering stand, king Khafre | Offering stand, fragment | Offering stand",92.1
+cosmetic dish,6,6,16.7,"Cosmetic dish, lotus flower, lotus buds | Cosmetic dish, bound antelope | Cosmetic dish, trussed duck",92.1
+gold sheet from a royal burial,6,6,0.0,Gold sheet from a royal burial,92.1
+rosette,6,6,0.0,"Rosette, inlaid, KV 42, Senetnay | Rosettes | Rosette",92.1
+wedjat eye amulet,6,1,0.0,Wedjat eye amulet | wedjat eye amulet,92.1
+vase handle,6,2,0.0,Vase handle (?) | Vase handle,92.1
+hammer,6,6,0.0,"Hammer | Hammer, bivalve, Hatshepsut | Hammer, clam-shaped, Senenmut",92.2
+hairpin,6,5,0.0,"Hairpin, comb | hairpin, hippopotamus,Taweret | Hairpin",92.2
+tweezer-razor,6,6,0.0,"tweezer-razor, razor, tweezer, hair curler, knife, jackal | tweezer-razor, Amenemhat, razor, tweezer, hair curler, knife | tweezer-razor, razor, tweezer, hair curler, knife",92.2
+siphon nozzle,6,6,0.0,Siphon nozzle,92.2
+spindle,6,6,0.0,Spindle,92.3
+prostrate,6,6,0.0,"Akhenaten prostrate, right chest, Aten cartouches | Akhenaten prostrate, left chest, Aten cartouches | Akhenaten prostrate (?), belt, Aten cartouche",92.3
+bead pendant,6,6,0.0,Bead pendant,92.3
+part of an ear stud,6,6,0.0,Part of an ear stud,92.4
+bead amulet,6,0,0.0,"Bead amulet, Harpokrates | Bead amulet | Bead amulet, Aphrodite",92.4
+paint grinder,6,2,0.0,"Paint grinder | Paint grinder, pestle | Paint grinder (?), Perneb",92.4
+balustrade,6,6,16.7,"Balustrade | Balustrade, Akhenaten and Aten cartouches | Balustrade fragment, cartouche of Nefertiti",92.4
+tooth amulet,6,0,0.0,Tooth amulet,92.4
+weaving tool,6,5,0.0,"Weaving tool | Weaving tool, loom beater (?) | Weaving tool, warp spacer (?)",92.4
+harpoon,6,6,0.0,Model harpoon | Harpoon,92.4
+awl,6,5,0.0,"Awl | Awl, leatherwork | Awl, borer",92.5
+weight: 1 kedet,6,6,0.0,Weight: 1 kedet | Weight: 1 kedet ?,92.5
+see 21.9.431,6,6,0.0,See 21.9.431 | see 21.9.431,92.5
+kohl jar lid,6,6,0.0,"Kohl jar lid (?) | Kohl jar lid | Kohl jar lid, floral design",92.5
+ax handle,5,4,0.0,ax handle | Ax handle | Model Ax handle,92.5
+diadem,5,4,0.0,"Diadem, gazelles, stag | Diadem, Senebtisi | Diadem",92.6
+coffin peg,5,5,0.0,"Coffin pegs (2), Ibsen | Coffin peg | Coffin peg, Wah",92.6
+maul,5,5,0.0,Maul,92.6
+plants,5,4,0.0,"Plants, persea, water lily, palm, linen, garland, Nauny | Plants, food, wheat heads | plants, wreath, garland, Prince Amenemhat",92.6
+wood,5,5,100.0,"Wood fragment, aromatic",92.6
+linen sample,5,5,0.0,"Linen sample, Unis, mummy cloth | Linen sample, pink dye, Nesitanebtasheru, mummy cloth | Linen sample, Adoratrice of Hathor Henettawy, mummy cloth",92.7
+core,5,5,0.0,"Core, Levallois, Nubian A | Core, discoidal, opposite-platform, opposed-platform | core, blade core, acute-angled blade core",92.7
+pin beater,5,5,0.0,Pin beater | Pin beaters,92.7
+wire,5,5,0.0,"Wire | Wire, duck heads | Wire, for jewelry (?)",92.7
+beadwork strip,5,3,0.0,"Beadwork Strip | Beadwork strip | Beadwork strip, applique",92.7
+beadwork shroud,5,3,20.0,"Beadwork shroud | Beadwork shroud, Tabakenkhonsu | Beadwork shroud fragments (beads)",92.8
+bead with applied mosaic strips,5,5,0.0,bead with applied mosaic strips | Bead with applied mosaic strips,92.8
+menat disk,5,5,20.0,"Menat disk, votive | Menat disk, rosette (?), votive | Menat Disk fragment, votive",92.8
+lid,5,4,20.0,"lid, canopic, human, Senenmut | Lid fragment, falcon head | Lid, Canopic jar",92.8
+amulet group,5,1,0.0,"Amulet group, Nephthys, Horus, Isis | Amulet group, Isis, Horus, Nephthys | Amulet group, Ptah, Sakhmet, Nefertum",92.8
+jar stopper,5,4,0.0,"jar stopper | Jar Stopper | Jar stopper, papyrus",92.8
+jar stand,5,2,0.0,"Model jar stand, Ahmose-Tumerisi | Jar stand | Jar stand, red ware",92.8
+necklace spacer,5,5,0.0,Necklace spacer,92.9
+linen cloth rolls,5,0,0.0,Linen cloth rolls,92.9
+basin,5,5,0.0,"Basin | Basin, handle | Model basin",92.9
+cowroid seal,5,5,0.0,Cowroid Seal | Cowroid seal,92.9
+jar sealing,5,5,0.0,"Jar sealing | Jar sealing, Amenhotep III | Jar sealing, Perneb",92.9
+shirt,5,4,20.0,"Shirt | Shirt fragment, Prince Amenemhat",92.9
+sacred eye amulet,5,0,0.0,Sacred eye amulet,92.9
+necklace element,5,5,0.0,"Necklace elements, shell pendant group | Necklace elements (53 approx.) | Necklace element, lotus",93.0
+human remains,5,4,0.0,"Human remains, arrow | Human remains, skull, arrow | Human remains, right femur child?, human remains",93.0
+from a vessel,5,5,100.0,Fragment from a vessel,93.0
+forearm,5,5,0.0,"Forearm, Aten cartouche | Forearm, right, Aten cartouches",93.0
+chair,5,5,20.0,"Chair, Hatnefer | Chair, Arm Panel | Chair, Reniseneb",93.0
+mace,5,5,0.0,"Model Mace | Model mace | Mace, Senebtisi",93.1
+bracelet or anklet,5,4,0.0,"Bracelet or anklet | Bracelet or Anklet, Amenhotep III | Bracelet or anklet, pair",93.1
+staff finial,5,4,0.0,"Staff finial, seated woman, head modern | Staff finial, Tutankhamun cartouche | Staff finial (?), eagle head",93.1
+brick mold,5,5,0.0,"Model brick mold | Brick mold | Brick mold, model, tool, Senenmut",93.1
+broad collar piece,5,5,0.0,Broad Collar piece (?),93.1
+toilet vase,5,5,0.0,Toilet vase,93.2
+handle,5,5,20.0,"Handle (?) | Handle, falcon, disk | Handle fragment (?)",93.2
+sphinx amulet,5,0,0.0,Sphinx amulet,93.2
+garment,5,5,100.0,"Garment fragment , probably male, gathers | Garment fragment , gathers | Garment fragment, kilt, knee",93.2
+toe,5,5,20.0,"Toe fragment | Toes, left foot | Toe",93.2
+or prostrate,5,5,0.0,"Akhenaten or Nefertiti prostrate, right foot and leg | Akhenaten or Nefertiti prostrate, foot/leg | Akhenaten or Nefertiti prostrate, foot, leg",93.3
+offering table with hand,5,5,0.0,"Offering table with hand, Akhenaten names | Offering table with hand | Offering table with hand, titulary of king",93.3
+inscribed element,4,4,0.0,"Inscribed Element, possibly back pillar, Aten cartouche | Inscribed Element, possibly back pillar | Inscribed Element, Aten epithets",93.3
+cylinder seal with cartouche,4,1,0.0,Cylinder seal with cartouche of Senwosret | Cylinder seal with cartouches of Nubkaure (Amenemhat II) and Nimaatre (Amenemhat | Cylinder seal with cartouche of Nimaatre (Amenemhat III),93.3
+pear-shaped fruit,4,4,0.0,Model pear-shaped fruit,93.3
+canopic coffin,4,4,0.0,"Canopic coffin, Qebehsenuef | Canopic coffin, Hapy | Canopic coffin, Duamutef",93.3
+coffin knob,4,2,25.0,"Coffin knob | Coffin knob, Wah | Coffin knob fragment, Wah",93.3
+inkwell,4,3,0.0,Inkwell | inkwell; inkstand,93.4
+inlay from toilet box,4,4,0.0,Inlay from toilet box (?),93.4
+baboon,4,3,0.0,"baboon, amulet, loop, squatting | baboon, figure, figurine, amulet, Thoth | baboon, squatting, shebet, basket",93.4
+reference sealing,4,4,0.0,Reference sealing,93.4
+arrow head,4,4,0.0,Arrow head,93.4
+elongated bead,4,4,0.0,Elongated bead (1 of 4),93.4
+bangle,4,4,0.0,"Bangle, bracelet",93.5
+barrel bead,4,1,0.0,Barrel Bead | Barrel bead,93.5
+miniature ointment jar,4,4,0.0,Miniature Ointment jar,93.5
+lever,4,4,0.0,"Lever, model | Lever, model, tool, Senenmut | Model lever",93.5
+pot stand,4,4,0.0,Pot stand,93.5
+drop pendant,4,0,0.0,Drop pendant,93.5
+cap,4,4,0.0,"Cap | Cap, cylindrical pendant?",93.5
+pitcher,4,2,0.0,"Pitcher, Yahudiya ware, duck | Pitcher, ibex handle | Pitcher, Neferkhawet",93.5
+funerary figurine,4,4,0.0,"Funerary figurine, Queen Neferu | Funerary figurine, Saiah",93.5
+door lintel,4,4,0.0,"Door Lintel, Senwosretankh | Door lintel, temple relief, Amenemhat IV | Door Lintel, Perneb",93.6
+roundel,4,4,0.0,Roundel,93.6
+knob,4,4,0.0,"Knob (?), throne name of Aya | Knob (?), Aya | Knob",93.6
+knife handle,4,2,0.0,"Knife handle, carved | Knife handle | Knife handle (?); Humped bull",93.6
+censer,4,4,25.0,"Censer, black-topped red ware | Censer, figurine | Censer fragment (?), hand",93.6
+plumb bob,4,4,0.0,"Plumb bob | Plumb bob, Hatshepsut | Plumb bob (or weight ?)",93.6
+adze handle,4,4,0.0,Adze handle | Model Adze handle,93.7
+whip handle,4,4,0.0,"Whip handle, horse | Whip handle, Nebiry | Whip handle",93.7
+knee,4,4,0.0,"Knee, probably male | Knee, pleating | Knee, royal male kilt",93.7
+monochrome inlay strip,4,0,0.0,monochrome inlay strip,93.7
+jewelry,4,4,100.0,Jewelry fragment,93.7
+game counter,4,4,0.0,"Game counters, knuckle bones | Game counter, knuckle bone | Game counter",93.7
+arm at wrist,4,4,0.0,"Arm at wrist, Aten cartouches | Arm at wrist, leg at knee (?)",93.7
+roller,4,4,0.0,Roller | Roller (?),93.8
+shabti leg,4,2,0.0,Shabti leg | Shabti legs,93.8
+bundle of hair extensions,4,4,0.0,Bundle of Hair Extensions,93.8
+string of ball beads,4,2,0.0,"String of ball beads | string of ball beads | String of ball beads, 6 drop, 4 cornflower, 1 disk pendant, 2 rings",93.8
+girdle pendant,4,0,0.0,Girdle pendant,93.8
+minoan body sherd,4,4,0.0,"Minoan body sherd | Minoan body sherd, bowl",93.8
+spool,4,2,0.0,"Spool, openwork, earring? | Spool",93.8
+bed,4,4,0.0,"bed, woman | Bed (bier) | Bed, embalmer's",93.8
+statuette head,4,4,0.0,"Statuette head | Statuette head, dwarf? | Statuette Head, woman",93.9
+painter's implements,4,4,0.0,"Painter's implements, 2 bowls | Painter's implements, saucers | Painter's implements, grinders",93.9
+sons of horus,4,4,0.0,"Sons of Horus, Imseti, human-headed, Henettawy C | Sons of Horus, Hapy, baboon-headed, Henettawy C | Sons of Horus, Duamutef, jackal-headed, Henettawy C",93.9
+lion,4,1,0.0,"lion, head, maneless, amulet | lion, head, rhyton, Persian, Achaemenid | Lion, head",93.9
+column capital,4,4,0.0,"Column Capital | Column capital, Bes-image | Column Capital, papyrus",93.9
+boatman,4,4,0.0,Model boatman,93.9
+boat figure,4,4,0.0,"Model boat figure | Model boat figures, Imhotep",93.9
+obelisk,4,4,0.0,"Obelisk | Obelisk, Nebsen",94.0
+block,4,4,0.0,"Block, wood | Block, model, tool, Senenmut | Block, cartouche of Alexander or his son",94.0
+saw,4,4,0.0,"Saw, carpenter, Hatshepsut | saw, model, tool, Senenmut | Saw, model, tool, Senenmut",94.0
+cosmetic,4,4,0.0,"Cosmetic, spoon, duck, goose, bird | Cosmetic, spoon, woman | Cosmetic, spoon",94.0
+bifacial knife,4,3,0.0,"Bifacial Knife, knife | Bifacial Knife",94.0
+bes,4,3,0.0,"Bes, statuette | Bes, female | Bes, rattle",94.0
+figs,4,4,0.0,Model figs,94.1
+braided straw on stick,4,4,0.0,Braided straw on stick,94.1
+votive tile,4,4,0.0,Votive tile,94.1
+splash-decorated bead,4,4,0.0,Splash-decorated bead,94.1
+brush,4,4,0.0,"Brush, paint | Brush | Brush, Meketre",94.1
+broad collar spacer,4,4,0.0,Broad Collar spacer | Broad collar spacer,94.1
+shrine element,4,1,0.0,"Shrine element, Anubis/Imiut Fetish | Shrine elements (4) | Shrine elements, door latches",94.1
+ribbed bowl,4,0,0.0,"ribbed bowl, mosaic | Ribbed bowl, mosaic glass",94.1
+linen mummy cloth,4,1,0.0,Linen Mummy cloth,94.1
+ibis,3,1,0.0,"Ibis, striding, Thoth, amulet | Ibis, wooden base",94.2
+kerchief,3,3,0.0,"Kerchief, indigotin | Kerchief, Tutankhamun",94.2
+game board,3,3,0.0,"Game Board | Game board, hounds & jackals | Game board",94.2
+head of a king with a nemes headdress,3,2,0.0,Head of a King with a Nemes Headdress,94.2
+small block,3,3,0.0,"Small block, name of Nefertiti | Small block, names of Akhenaten, Aten | Small block, names of Akhenaten, Nefertiti, Aten",94.2
+fire-making apparatus,3,3,0.0,Fire-making apparatus,94.2
+fish amulet,3,1,0.0,Fish amulet,94.2
+fish net,3,3,0.0,"Fish net, on roll | Fish net | Fish net (with weights)",94.2
+scaraboid plaque,3,3,0.0,"Scaraboid plaque | Scaraboid plaque, hedgehog | Scaraboid Plaque",94.2
+jewelry element,3,3,0.0,"Jewelry element, cowrie | Jewelry element; inlaid bee | Jewelry element; falcon; double crown",94.3
+saw handle,3,3,0.0,Model saw handle,94.3
+game ball,3,3,0.0,Game ball,94.3
+magic rod,3,3,0.0,Magic rod,94.3
+miniature coffin,3,3,0.0,"Miniature coffin, Queen Neferu",94.3
+donkey pack holder,3,3,0.0,Donkey pack holder,94.3
+furniture,3,3,100.0,"Furniture fragment, burned | Furniture fragment (?)",94.3
+spear head,3,3,0.0,Spear head,94.3
+spear case,3,3,0.0,Model spear case | Spear case,94.4
+hathor emblem,3,3,0.0,"Hathor emblem | Hathor emblem, Bat",94.4
+limb,3,3,0.0,"Limb (?) | Limb | Limb, garment",94.4
+ewer,3,3,0.0,Ewer | Ewer (part of set of 71 objects),94.4
+female figure,3,0,33.3,Female figure | Fragment of a female figure,94.4
+eccentric,3,0,0.0,eccentric,94.4
+scribal palette,3,2,33.3,Scribal palette | Scribal Palette fragment,94.4
+hedgehog seal,3,3,0.0,Hedgehog seal | Hedgehog Seal,94.4
+heddle jack,3,0,0.0,Heddle jack | Heddle Jack,94.4
+funerary cone,3,3,0.0,Funerary cone,94.4
+statue attachment,3,3,0.0,"Statue attachment, ram head | Statue attachment, Ramesses II cartouche | Statue attachment, beard",94.4
+game peg,3,2,0.0,"Game peg, jackal | Game peg",94.5
+statue arm,3,3,66.7,"Statue arm fragment, life size | Statue Arm Fragment, Perneb | Statue arm, Khety",94.5
+statue foot,3,3,66.7,"Statue Foot, Perneb | Statue foot fragment",94.5
+sickle insert,3,3,0.0,"Sickle Insert, sickle blade, denticulate",94.5
+scarab amulet,3,2,0.0,Scarab Amulet | Scarab amulet,94.5
+linen ritual cloth,3,3,0.0,Linen Ritual Cloth,94.5
+magic knife,3,3,100.0,Magic knife fragment | Magic knife fragments (2) | Magic knife fragments (3),94.5
+sash or band,3,3,0.0,"Sash or band, pleated, queen Neferu",94.5
+shield handle,3,0,0.0,Shield handle,94.5
+jar and lid,3,3,0.0,"Jar and lid, Bes head | Jar and lid, calf | Jar and lid, frog",94.6
+meat offering,3,3,0.0,"Model meat offering, thigh bone | Model meat offering, head of calf | Model meat offering, ribs",94.6
+figurine group,3,2,0.0,"Figurine group, Bes, Musicians | Figurine group, cat with kittens | Figurine group, animals",94.6
+game box,3,2,0.0,"Game box, hounds and jackals, Reniseneb | Game box, senet, gazelles, hounds, lions; TW-STOP7",94.6
+curved surface,3,3,0.0,"Curved surface | Curved surface, flat surface",94.6
+coffin rope handle,3,3,0.0,Coffin rope handle,94.6
+bread loaf,3,3,0.0,Model bread loaf,94.6
+thueris amulet,3,0,0.0,Thueris amulet,94.6
+priest,3,0,0.0,"priest, Pediese, libation, kneeling | priest, jar, kneeling, Pediuser | priest, jar, libation",94.6
+oval plaque,3,1,0.0,"Oval plaque, Isis, papyrus, kheper beetle, nub, monkey | Oval plaque, hieroglyphs, solar barque, eye, blessing | Oval plaque, solar barque, hieroglyps",94.6
+club,3,2,0.0,Club,94.6
+cubit rod,3,3,33.3,"cubit rod, ceremonial | Cubit rod fragment | cubit rod, measuring",94.6
+pendant amulet,3,3,0.0,"Pendant amulet | Pendant amulet, two heads",94.7
+weight: 2 kedets,3,3,0.0,Weight: 2 kedets | Weight: 2 kedets ?,94.7
+was scepter,3,3,0.0,Was scepter,94.7
+crown,3,3,33.3,"Crown, composite | Crown fragment, disks | Crown, disks, part of right ear",94.7
+archer's wrist guard,3,3,66.7,Archer's wrist guard | Archer's wrist guard fragment,94.7
+box or chest,3,3,100.0,"Box or chest fragment, Akhenaten",94.7
+box lid,3,3,0.0,"Box lid?, Menat?, Isis in marshes, Horus | Box lid, palm | Box lid, unguent dish, Amenhotep III",94.7
+ptah,3,2,0.0,"Ptah, relief, Khonsuhotep, Tamennefer, Amenemopet, Smen, Mutemwia | Ptah | Ptah,Sokar, Osiris",94.7
+peg,3,2,0.0,"Peg, ritual | Peg, possibly to hold end beams of loom",94.8
+body covering,3,3,0.0,"Body covering, openwork, head of a woman | Body covering, Openwork, Head of a priest | Body covering, openwork, winged goddess fragment",94.8
+necklace terminal,3,3,0.0,"necklace terminal, lotus collar",94.8
+base,3,3,0.0,"Base, kohl pot | Base, offering stand | Base, round bottomed Cypriot juglet",94.8
+pair of funerary sandals,3,3,0.0,Pair of funerary sandals,94.8
+aten cartouche,3,3,0.0,"Akhenaten, Nefertiti, Aten cartouches | Aten cartouche",94.8
+pavement,3,3,100.0,Pavement Fragment,94.8
+wedjat eye,3,3,0.0,"Wedjat eye, Thutmose IV | Wedjat eye, pectoral element",94.8
+cosmetic tool,3,3,0.0,"Cosmetic tool, hand | Cosmetic tool (?) | Cosmetic tool",94.9
+quiver,3,3,33.3,Quiver fragment (?) | Quiver,94.9
+charcoal,3,3,0.0,"Charcoal, Senenmut | charcoal, 3 fragments | Charcoal",94.9
+chip,3,3,0.0,Chip,94.9
+bolt,3,3,0.0,"Bolt, box, Sithathoryunet | Bolt, door (?)",94.9
+uraeus amulet,3,2,0.0,Uraeus amulet | Uraeus Amulet,94.9
+weight: 5 debens,3,3,0.0,Weight: 5 debens,94.9
+cucumber,3,3,0.0,Model cucumber,94.9
+offering tray,3,3,0.0,Offering tray,95.0
+plumb-bob,3,3,0.0,Plumb-bob,95.0
+torque,3,3,0.0,"Torque?, Sweret bead | Torque?, mellon beads | Torque?, mellon-shaped beads",95.0
+torso,3,3,0.0,"Akhenaten torso, Aten cartouches | Nefertiti torso, Aten cartouches | Torso, god (part of 19.2.15)",95.0
+rope jar sling,3,3,0.0,"Rope Jar sling, Ipy",95.0
+papyrus burnisher,3,3,0.0,"Papyrus burnisher | Papyrus burnisher, Scribe, Merymaat | papyrus burnisher",95.0
+disc bead,3,1,0.0,Disc bead,95.0
+mummy brace,3,3,0.0,"Mummy brace | Mummy braces, Painedjem, Menkheperre?",95.0
+broad collar section,3,1,0.0,"Broad collar section | Broad collar section, ring beads, pendants",95.0
+coffin foot,3,3,0.0,"Coffin foot, Pakherenkhonsu | Coffin foot, bull, Heribsenes, Heresenes | Coffin foot",95.0
+tray,3,2,0.0,"Tray, basketry | Model tray, four ewers | Tray, model",95.1
+pictorial relief,3,3,0.0,"Pictorial relief, Aten rays | Pictorial relief, Aten hand | Pictorial relief, Aten rays over offering",95.1
+wig rings,3,3,0.0,"Wig rings, Sithathoryunet",95.1
+coffin box,3,1,0.0,"Coffin box, Ibis | Coffin Box, anonymous | Coffin box, cats on box",95.1
+plow,3,2,0.0,Plow (?) | Plow,95.1
+turban,3,3,0.0,"Turban, Mummy of a Child | Turban, Mummy of a Woman",95.1
+collar terminal,3,3,0.0,"Collar terminal, falcon head | Collar terminal | collar terminal, falcon head",95.1
+amulet seal,3,3,0.0,"Amulet seal, Hatshepsut, eye | Amulet seal",95.1
+perforated disk,3,3,0.0,Perforated disk,95.1
+cobra,3,3,0.0,"Cobra, hood, Aten cartouche | Cobra, Hood (?), Aten cartouche | Cobra, head, uraeus (?), architectural (?)",95.2
+amulet bead,3,3,0.0,"Amulet bead, Wedjat eye | Amulet bead, oblong, beetle",95.2
+chisel handle,3,3,0.0,Model chisel handle,95.2
+carpenter's levelling rod,3,3,0.0,Carpenter's levelling rod,95.2
+head of a man,2,2,0.0,Head of a Man,95.2
+pall,2,2,0.0,"Pall, sheet, Wah, rather coarse, light weight, weft fringe, torn ends, very worn | Pall, sheet, Wah, rather coarse, light weight, loom end, weft fringe, much worn",95.2
+palette and brushes,2,2,0.0,"Palette and brushes, scribe | Palette and brushes, scribe, Princess Meketaten",95.2
+bifacial,2,1,0.0,"Bifacial, tool, knife | bifacial, knife, sickle",95.2
+snake's head amulet,2,0,0.0,Snake's head amulet,95.2
+painting,2,2,0.0,"Painting, calf in the marshes | Painting, erotic",95.2
+lion amulet,2,0,0.0,Lion amulet,95.2
+head of a woman,2,2,0.0,Head of a woman | Head of a Woman,95.2
+vase core,2,0,0.0,"Vase core | Vase core, obsidian",95.2
+pulley,2,2,0.0,Pulley,95.3
+painting palette,2,2,0.0,"Painting Palette, Vizier Amenemopet | Painting palette, scribe's (?), Khety Nebkau",95.3
+head of a man with a shaved head,2,2,0.0,Head of a Man with a Shaved Head,95.3
+bifacial tool,2,2,0.0,Bifacial Tool,95.3
+vessel neck,2,2,0.0,"Vessel neck, part of 26.8.60a, b | Vessel neck, female head",95.3
+linen shroud,2,1,0.0,"Linen Shroud, Isis | Linen shroud",95.3
+head/wig,2,2,50.0,"Nefertiti head/wig | Nefertiti head/wig fragment, inscribed",95.3
+spindle whorl? loom weight,2,2,0.0,Spindle whorl? Loom weight? | Spindle Whorl? Loom weight?,95.3
+sow amulet,2,0,0.0,Sow Amulet,95.3
+bones,2,2,0.0,"Bones, pigeon | Bones, vertebrae",95.3
+burial chamber,2,2,0.0,"Burial chamber, User",95.3
+glass cane waste,2,2,100.0,Glass Cane waste fragment,95.3
+torso/belt,2,2,100.0,"Torso/Belt of Akhenaten fragment, cartouches | Torso/Belt fragment of Akhenaten, with cartouche",95.3
+brushes,2,2,0.0,Brushes (3) | Brushes (2),95.4
+bronze,2,1,0.0,"bronze, lioness, lion-headed, wadjet, sakhmet | bronze, non-royal, private, flutist",95.4
+spinning bowl,2,2,0.0,Spinning bowl,95.4
+ornament from wig,2,2,0.0,Ornament from wig,95.4
+gold leaf,2,2,50.0,Gold leaf fragments (from shabti) | Gold leaf,95.4
+turtle amulet,2,0,0.0,Turtle amulet | Turtle (?) amulet,95.4
+grape bunch,2,2,0.0,Model grape bunch | Model Grape bunch,95.4
+grinder,2,2,0.0,Grinder,95.4
+grinding slab,2,2,0.0,"Grinding slab, paint | Grinding slab",95.4
+grindstone,2,2,0.0,Model grindstone | Grindstone,95.4
+bracelet strip,2,2,0.0,Bracelet strip,95.4
+unknown part,2,2,0.0,"Unknown part, wig (?) | Unknown part",95.4
+upper half of a woman from a pair or group statue,2,2,0.0,Upper half of a woman from a pair or group statue,95.4
+hammer head,2,2,0.0,"Hammer head, Hes sign | Hammer head",95.5
+upper part of a figure depicting isis nursing horus,2,2,0.0,Upper part of a figure depicting Isis nursing Horus,95.5
+ox,2,2,0.0,"Model ox, trussed | Model ox, bound",95.5
+harpoon head,2,2,0.0,Harpoon head,95.5
+ox-head amulet from a foundation deposit,2,2,0.0,Ox-head amulet from a foundation deposit of Apries,95.5
+bowl sherd,2,2,0.0,"Bowl sherd, Aegean",95.5
+rake head,2,2,0.0,Rake head,95.5
+loom weight,2,2,0.0,Loom weight,95.5
+boning rod,2,2,0.0,Boning rod | Boning rods,95.5
+box knob,2,2,0.0,"Box knob, Haremhab | Box knob, Tutankhamun",95.5
+hoe blade,2,2,0.0,"Hoe blade | Hoe blade, owner's mark",95.5
+votive bed,2,2,0.0,Votive bed,95.5
+shabti base,2,2,0.0,Shabti base,95.6
+amulet representing a leg of beef,2,2,0.0,"Amulet representing a leg of beef, from a foundation deposit of Apries",95.6
+amulet string,2,2,0.0,"Amulet string, wedjat eyes | Amulet string",95.6
+see 57.180.79,2,2,0.0,See 57.180.79,95.6
+scribe's thread,2,2,0.0,"Scribe's thread, ball | Scribe's thread",95.6
+jewelry chest knob,2,2,0.0,"Jewelry chest knob, Sithathoryunet",95.6
+anchor,2,2,0.0,Anchor,95.6
+pot hook,2,2,0.0,Pot hook,95.6
+scribe's knife,2,2,0.0,"Scribe's knife, Djehutyhotep | Scribe's knife",95.6
+ankle,2,2,0.0,"Ankle, selvage | Ankle, with garment, sandal strap",95.6
+weight: 2 debens,2,2,0.0,Weight: 2 debens,95.6
+shabti coffin lid,2,0,0.0,"Shabti coffin lid, Nena, Tetiky | Shabti coffin lid, Tetiky",95.6
+weight: 120 deben,2,2,0.0,Weight: 120 deben ? | Weight: 120 debens,95.6
+weight: 1/4 deben,2,2,0.0,Weight: 1/4 deben ?,95.7
+arm or leg,2,2,0.0,Arm or leg (?),95.7
+amulet depicting isis,2,0,0.0,"Amulet depicting Isis, Horus, and Nephthys",95.7
+kilt,2,2,0.0,"Kilt, shawl, loose weave, weaver's mark, rolled hem, selvage, beam end, repairs | Kilt, gathers",95.7
+knee with garment,2,2,0.0,"Knee (?) with garment, pleats",95.7
+amphora,2,2,0.0,"Amphora, ibex, blue-painted ware | Amphora, two handled",95.7
+amarna,2,2,100.0,"Amarna Fragment, Foot | Amarna Fragment, crown with discs, two adjoining surfaces",95.7
+wig ornament,2,2,0.0,"Wig Ornaments (14), Hapiankhtifi | Wig ornament (?)",95.7
+pillar,2,2,50.0,"pillar fragment (?), Aten and Akhenaten named | Pillar, Nefertiti cartouche",95.7
+pin,2,1,0.0,"Pin, hair | Pin",95.7
+see 21.9.502,2,2,0.0,See 21.9.502,95.7
+kohl pot,2,2,0.0,"Kohl pot | Kohl pot, missing ring and rim",95.7
+leather,2,1,100.0,"Leather fragment, foundation deposit | Leather fragment",95.7
+3 round beads,2,2,0.0,3 round beads,95.7
+leaf,2,2,0.0,"leaf, inlay",95.8
+woman,2,2,0.0,"woman, figurine, jewelry, nude, no legs | Model woman",95.8
+see 21.9.455,2,2,0.0,See 21.9.455,95.8
+2 drop pendants,2,0,0.0,2 drop pendants,95.8
+seal-amulet,2,1,0.0,"Seal-amulet, cartouche, hieroglyphs, Amenemhat III | seal-amulet, heads, linear, geometric, cross",95.8
+aryballos,2,2,0.0,Aryballos,95.8
+intaglio,2,2,0.0,"Intaglio, Serapis | Intaglio, Serapis (?)",95.8
+sieve model,2,2,0.0,Sieve model,95.8
+wall painting,2,2,0.0,"Wall painting, Tomb of Sebekhotep | Wall painting, man, ducks, yoke",95.8
+bastet,2,0,0.0,"Bastet, standing, aegis, basket; 138-jewelry-case | Bastet, Nefertum",95.8
+warp spacer,2,2,0.0,Warp spacer | Warp spacer ?,95.8
+hook,2,2,0.0,"Hook | Hook, rope",95.8
+bead disk,2,2,0.0,"Bead disk, encrusted | Bead disk",95.8
+button seal,2,2,0.0,"button seal, openwork, falcons, cartouche Senwosret III | Button Seal",95.8
+bead with trailed decoration,2,0,0.0,bead with trailed decoration,95.8
+walking stick,2,0,0.0,Walking stick,95.8
+weight: 1 deben,2,2,0.0,Weight: 1 deben ?,95.9
+hinge,2,2,0.0,Hinge,95.9
+high-shouldered jar,2,2,0.0,"high-shouldered jar, unpierced lugs | high-shouldered jar, deposts, eye makeup",95.9
+hieroglyph,2,2,0.0,"hieroglyph, owl, incised | Hieroglyph, inscription",95.9
+hes jar,2,2,0.0,Model hes jar,95.9
+papyrus roll,2,2,0.0,"Model Papyrus Roll, Thutmose IV",95.9
+papyrus plant,2,2,0.0,Papyrus plant; right facing; pectoral element | Papyrus plant; left facing; pectoral element,95.9
+water lily,2,2,0.0,Model Water Lily,95.9
+linen bag,2,2,0.0,"Linen Bag, stones, amulets | Linen bag",95.9
+barrel-shaped bead,2,0,0.0,Barrel-shaped bead,95.9
+hypocephalus biscuit,2,2,0.0,"Hypocephalus biscuit | Hypocephalus biscuit, resin",95.9
+ibis amulet,2,0,0.0,Ibis amulet,95.9
+imitation cowry shell pendant,2,0,0.0,Imitation cowry shell pendant,95.9
+part of linen shawl from wah's mummy,2,2,0.0,Part of Linen Shawl from Wah's Mummy (see 40.3.21) | Part of Linen Shawl from Wah's Mummy,95.9
+prenomen,2,2,0.0,"Akhenaten prenomen, basin or vessel rim (?) | Prenomen of Akhenaten",95.9
+sherd with a hole,2,2,0.0,Sherd with a hole (instrument or weighing down device?),96.0
+bag,2,2,0.0,"Bag | Bag, woven, with rope",96.0
+weaving shuttle,2,2,0.0,Weaving shuttle,96.0
+back pillar of torso,2,2,0.0,"Back pillar of Torso, with Aten cartouches | Back pillar of Torso, with cartouches",96.0
+weaving tool: beater,2,2,0.0,Weaving tool: beater,96.0
+ba bird,2,2,0.0,Ba bird,96.0
+shawl,2,2,0.0,Shawl,96.0
+shabti of the overseer of the fleet,2,2,0.0,"Shabti (Ushabti) of the Overseer of the Fleet, Hekaemsaf",96.0
+pottery ostracon,2,0,0.0,Pottery ostracon,96.0
+burnishing tool,2,2,0.0,"Burnishing tool, goldsmith's",96.0
+fishing tool,2,2,0.0,Fishing tool (?),96.0
+cylinder bead group,2,0,0.0,Cylinder bead group,96.0
+cylinder pot,2,0,0.0,Model cylinder pot,96.0
+flake tool,2,2,0.0,Flake tool,96.0
+statuette attachment,2,2,0.0,"Statuette attachment, head of a goddess, double crown | Statuette attachment, headress",96.1
+flesh,2,2,0.0,"Flesh (?) | Flesh, garment (?)",96.1
+string of cornflowers,2,0,0.0,String of Cornflowers,96.1
+cloth,2,1,0.0,"Cloth, Prince Amenemhat | Cloth, linen, blue and red dye, fringed, Djedptahefankh, mummy cloth",96.1
+clepsydra,2,1,0.0,"Clepsydra, water clock model, baboon | Clepsydra, water clock model",96.1
+statue wig,2,2,100.0,"Statue wig fragment | Statue wig fragment, inlays missing",96.1
+manuscript,2,1,0.0,"Manuscript, marriage contract | Manuscript, Tutankhamun",96.1
+clam shell,2,1,0.0,"Clam shell | Clam shell, ink",96.1
+fly amulet,2,0,0.0,Fly amulet,96.1
+ring element,2,2,0.0,"Ring element | Ring element, Taweret (?)",96.1
+cornflower amulet,2,0,0.0,Cornflower amulet,96.1
+restored copy,2,2,0.0,"Restored copy, Rekhmire (TT 100)",96.1
+ear plug,2,2,0.0,Ear plug,96.1
+rocker,2,2,0.0,"Rocker, model | Model rocker",96.1
+temple,2,1,0.0,"Temple, Dendur | Temple of Hatshepsut, Deir el-Bahri, modern, model",96.1
+chisel blade,2,2,0.0,Chisel blade,96.1
+temple relief,2,2,0.0,"Temple relief, Khufu's Building Inscription | Temple relief, Names of Khufu",96.1
+terminal,2,2,0.0,"Terminal, lotus flower | Terminal, broad collar",96.1
+relief with part of inscription,2,2,100.0,Relief fragment with part of inscription,96.2
+string of 28 barrel beads,2,0,0.0,String of 28 barrel beads,96.2
+measuring rod,2,2,0.0,"Measuring rod, fragment | Measuring rod",96.2
+stick of papyrus,2,2,0.0,Stick of papyrus,96.2
+stick,2,1,0.0,"Stick | Stick, paint mixing",96.2
+coffin foot painting,2,0,0.0,"Coffin foot painting, Apis bull",96.2
+medium ring beads,2,2,0.0,Medium ring beads (part of 26.8.61a) | Medium ring beads,96.2
+cone of kanakht,2,2,0.0,"Cone of Kanakht, scribe, Montu, circular impression | Cone of Kanakht, scribe, circular impression",96.2
+statuette sandal,2,2,100.0,Statuette Sandal fragments,96.2
+obelisk support,2,2,0.0,"Obelisk support, crab",96.2
+figure of bes,2,0,0.0,"Figure of Bes, papyriform capital, Beset (Besis) | Figure of Bes",96.2
+embalming tool,2,0,0.0,Embalming tool,96.2
+embalmer's swab,2,1,0.0,Embalmer's Swab,96.2
+oars,2,2,0.0,Model oars (12) | Model oars (9),96.2
+coloring matter,2,2,0.0,Coloring matter (2) | Coloring matter,96.2
+fire-stick,2,2,0.0,Model fire-stick,96.2
+fish,2,1,0.0,"Fish | Fish, appliqué",96.2
+object,2,2,0.0,"Object, unknown use, Perneb",96.3
+statuette of isis with the horus child,2,1,0.0,"Statuette of Isis with the Horus child, Ankhhor | Statuette of Isis with the Horus child",96.3
+collar,2,2,0.0,"Model collar, Hapiankhtifi | Collar; pectoral element",96.3
+crown with disks,2,2,0.0,"Crown with disks | Crown with disks, uraeus coils",96.3
+string of cylinder beads,2,2,0.0,String of cylinder beads,96.3
+table,2,1,0.0,"Table | Table, low",96.3
+coffin set,2,2,0.0,"Coffin set, Tabakenkhonsu, anthropoid",96.3
+sa-sign amulet,2,1,0.0,Sa-sign amulet,96.3
+elbow or shoulder,2,2,0.0,Elbow or shoulder,96.3
+core tablet,2,2,0.0,"Core tablet, Core trimming element | Core tablet",96.3
+coffin panel painting,2,2,0.0,"Coffin panel painting, funerary bier | Coffin panel painting, funerary ritual, offerings",96.3
+neck,2,2,50.0,Neck fragment | Neck,96.3
+conical bead,2,1,0.0,conical bead | Conical bead,96.3
+miniature offering table,2,1,0.0,Miniature offering table,96.3
+disc,2,2,0.0,Disc,96.4
+funerary statuette,2,2,0.0,"Funerary statuette, Qenamun | Funerary statuette",96.4
+door drum section,2,0,0.0,"Door drum section, tomb of Mereri | Door drum section, Intef",96.4
+carpenter's planer,2,2,0.0,Carpenter's Planer,96.4
+stake,2,2,0.0,"Stake, surveyor, Hatshepsut | Stake (?)",96.4
+furniture ornament,2,2,0.0,"Furniture ornament, Cobra head | Furniture ornament, cobra head",96.4
+furniture part,2,0,0.0,Furniture parts (?) | Furniture part,96.4
+false door niche block,2,2,0.0,"False Door Niche block, Akhtihotep, corner | False Door Niche block, Merykhufu",96.4
+toggle,2,2,0.0,Toggle,96.4
+donkey rig,2,2,0.0,Donkey rig,96.4
+cosmetic stick,2,1,0.0,"Cosmetic stick (?), stylus (?) | Cosmetic stick",96.4
+disk bead,2,2,0.0,Disk bead,96.4
+carpenter's bow-drill,2,2,0.0,Model Carpenter's bow-drill,96.4
+toilet cup,2,2,0.0,Toilet cup,96.4
+toilet dish,2,2,50.0,Toilet dish | Toilet Dish Fragment,96.5
+toilet jar,2,2,0.0,Toilet jar,96.5
+dom nuts,2,2,0.0,Dom Nuts,96.5
+or,2,2,0.0,"Akhenaten or Nefertiti, shoulder, Aten cartouches | Akhenaten or Nefertiti, mouth",96.5
+game throw stick,2,2,0.0,Game Throw Stick,96.5
+cosmetic tube,2,2,0.0,Cosmetic Tube,96.5
+gaming pieces,2,2,0.0,Gaming pieces (7) | Gaming pieces (8),96.5
+staff ferrule,2,2,0.0,"Staff (stave) ferrule, Neferkhawet",96.5
+menat pendant,2,1,0.0,"Menat pendant | Menat pendant, Sakhmet",96.5
+cameo,2,2,0.0,"Cameo, Satyr | Cameo, Egyptianizing Scene (from cup)",96.5
+throne,2,2,100.0,"Throne fragment, inscription | Throne fragment",96.5
+cartonnage panel,2,2,0.0,"Cartonnage panel, Isis | Cartonnage panel, Imseti",96.5
+cosmetic spatula,2,2,0.0,Cosmetic spatula,96.6
+names and meketaten,2,2,0.0,Names of Akhenaten and Meketaten,96.6
+foundation plaque,2,2,0.0,"Foundation Plaque, Psusennes I",96.6
+digit,2,2,100.0,Digit fragment,96.6
+strainer handle,2,2,0.0,Strainer handle,96.6
+offering slab,2,1,0.0,"Offering slab, seven oils | Offering slab, Hapdjefa, 7 sacred oils, Djefaihapi",96.6
+mummified duck case,2,2,0.0,Mummified duck case,96.6
+double bird amulet,2,0,0.0,Double bird amulet,96.6
+string of offering-table amulets,2,0,0.0,String of offering-table amulets,96.6
+cosmetic vessel,2,2,50.0,Cosmetic vessel fragment | Cosmetic vessel,96.6
+throne block,2,2,0.0,"Throne block, Nefertiti titulary, border pattern | Throne block, inscription, border pattern",96.6
+necklet,2,2,0.0,"Necklet, sweret bead",96.6
+frog amulet,2,0,0.0,Frog amulet,96.6
+string of 33 ball beads,2,1,0.0,String of 33 ball beads,96.6
+cartouche stamp,2,2,0.0,"Cartouche stamp, Amun-Re | Cartouche stamp, Amasis",96.6
+cosmetic shell,2,0,0.0,Cosmetic shell | Cosmetic Shell,96.6
+cartouche plaque with the name,2,2,0.0,Cartouche plaque with the name Menkheperre,96.6
+scarab of khaneferre,2,1,0.0,Scarab of Khaneferre Sebekhotep (IV) | Scarab of Khaneferre (Sebekhotep IV),96.6
+string of shells,2,2,0.0,"String of shells, 1 cylinderical bead, and 1 wedjat eye amulet | String of shells",96.7
+scribe's strings,1,1,0.0,Scribe's strings,96.7
+pottery,1,1,0.0,"Pottery, amphora, sealed, Hatnefer",96.7
+scribe's cloth,1,1,0.0,Scribe's cloth,96.7
+ring seal,1,0,0.0,"Ring seal, cartouche",96.7
+ring plaque,1,1,0.0,"Ring plaque, fish",96.7
+scribe's tablet,1,1,0.0,"Scribe's Tablet, writing board",96.7
+sandal peg,1,1,0.0,"Sandal peg, wood, Hapiankhtifi",96.7
+scribe's paint dish,1,1,0.0,Scribe's paint dish,96.7
+recumbent lions or hippos,1,1,0.0,"Recumbent lions or hippos, animals, rdi ra formula, May Re give, hieroglyphs",96.7
+ring stamp,1,1,0.0,Ring stamp,96.7
+pot sling,1,0,0.0,Pot sling,96.7
+plate from scarab used as bezel of ring,1,1,0.0,Plate from scarab used as bezel of ring,96.7
+pleats,1,1,0.0,Pleats,96.7
+round bottomed jar,1,1,0.0,Round bottomed jar,96.7
+seal stamp,1,1,0.0,Seal stamp,96.7
+round button-shaped bead,1,0,0.0,round button-shaped bead,96.7
+round object,1,1,0.0,Round object,96.7
+rounded sherd with hole,1,1,0.0,Rounded sherd with hole (spindle whorl?),96.7
+seal pendant,1,1,0.0,"Seal pendant, bell shaped",96.7
+seal mold,1,1,0.0,"Ramesses II, seal mold",96.7
+plum-bob amulet,1,0,0.0,Plum-bob amulet,96.7
+rope from hoe,1,1,0.0,Rope from hoe,96.7
+rope attachment,1,0,0.0,Rope attachment (?),96.7
+rod of glass,1,1,0.0,Rod of glass,96.7
+rocker model,1,1,0.0,"Rocker model, Hatshepsut",96.7
+sea impression from scarab with scroll design,1,1,0.0,Sea impression from scarab with scroll design,96.7
+royal female body with garment,1,1,0.0,"Royal female body with garment, pleating, female",96.8
+sculptor's modeland/or votive,1,0,0.0,"Sculptor's Modeland/or votive, goddess or queen, king on other side",96.8
+robe,1,1,0.0,"Robe, Harnedj-?",96.8
+ring with oval bezel,1,1,0.0,Ring with oval bezel,96.8
+sculptor's model,1,0,0.0,"Sculptor's Model, Goddess, King on reverse",96.8
+pottery jar label,1,1,0.0,"Pottery jar label (wine), hieratic",96.8
+sealing nebmaatre,1,1,0.0,"Sealing Nebmaatre, Amenhotep III, Lower Egypt",96.8
+polishing tool,1,0,0.0,Polishing tool,96.8
+sa sign amulet,1,0,0.0,Sa sign amulet,96.8
+polishing tool rubber,1,0,0.0,Polishing tool Rubber,96.8
+ring with a scarab inscribed with an ankh,1,1,0.0,Ring with a scarab inscribed with an ankh,96.8
+ring with a bezel in the form of a uraeus,1,1,0.0,Ring with a bezel in the form of a uraeus,96.8
+scribe's box,1,1,0.0,"Scribe's box, cylindrical",96.8
+saw blade,1,1,0.0,"Saw blade, model, tool, Senenmut",96.8
+scribe,1,1,0.0,"scribe, Paunena, luxor, offering table",96.8
+ram-headed figure of the god amun-re,1,1,0.0,Ram-headed figure of the god Amun-Re,96.8
+relief with two wild felines,1,1,100.0,Relief Fragment with Two Wild Felines,96.8
+scarab inscribed with name of apepa,1,1,0.0,Scarab inscribed with name of Apepa,96.8
+queen tiye,1,1,0.0,Queen Tiye,96.8
+relief with feather pattern,1,0,100.0,Relief fragment with feather pattern,96.8
+raised relief with a male figure grasping an object,1,1,100.0,Raised Relief Fragment with a Male Figure Grasping an Object,96.8
+raised relief with part of a file of soldiers,1,1,100.0,Raised Relief Fragment with Part of a File of Soldiers,96.8
+relief plaque,1,0,0.0,"Relief plaque, unfinished, smiting king",96.8
+relief from the temple of nebhepetre,1,1,0.0,"Relief from the temple of Nebhepetre Mentuhotep II, cartouche",96.8
+scarab inscribed with name of y-keb,1,1,0.0,Scarab inscribed with name of Y-Keb,96.8
+scarabm hieroglyphs,1,1,0.0,"Scarabm hieroglyphs, wedjat, nefer, red crown",96.8
+scarab: maatkare,1,1,0.0,"Scarab: Maatkare, red crown; notched back",96.8
+scarab with two fecundity figures,1,1,0.0,"Scarab with two fecundity figures, hieroglyphs, nefer, ankh, Hapi, Nile God",96.8
+scarab with two cartouches flanking nefer signs,1,1,0.0,Scarab with two cartouches flanking nefer signs,96.8
+relief from the enclosure wall,1,1,100.0,"Relief Fragment from the enclosure wall of King Senwosret I, Lisht",96.8
+scarab inscribed with s-kheper-ta-ra,1,1,0.0,"Scarab inscribed with s-kheper-ta-ra, Sekhepertare",96.8
+scarab inscribed khyan,1,1,0.0,"Scarab inscribed Khyan, son of Re",96.9
+razor handle,1,1,0.0,"Razor handle, Amenemhat",96.9
+scarab khonsu,1,1,0.0,"Scarab Khonsu, was",96.9
+re-harakhty,1,1,0.0,Re-Harakhty,96.9
+scarab with remains of ring wire,1,1,0.0,Scarab with remains of ring wire,96.9
+relief from side of platform of dais,1,1,0.0,Relief from side of platform of Dais,96.9
+relief from battle scene,1,1,100.0,Relief fragment from battle scene,96.9
+scarab of pimay,1,1,0.0,Scarab of Pimay,96.9
+round bead,1,1,0.0,Round bead,96.9
+reclining lion,1,0,0.0,Reclining Lion,96.9
+scarab with prenomen,1,0,0.0,Scarab with prenomen of Senwosret III,96.9
+relief chest of king with aten cartouches,1,1,0.0,Relief chest of king with Aten cartouches,96.9
+relief block,1,1,0.0,"Relief block, Shrine, Henhenet",96.9
+scarab with nebdjedre,1,1,0.0,Scarab with Nebdjedre,96.9
+rectangular plaque,1,1,0.0,"Rectangular plaque, jackal, hieroglyphs, uraei, cartouche",96.9
+scaraboid inscribed,1,0,0.0,Scaraboid inscribed with Amenemhat II,96.9
+quail chick amulet,1,0,0.0,Quail chick amulet,96.9
+sarcophagus lid,1,1,0.0,Sarcophagus lid,96.9
+right elbow,1,1,0.0,Right elbow,96.9
+pouch,1,1,0.0,"pouch, cosmetic",96.9
+sarcophagus lid of takhonsuiiua,1,1,0.0,Sarcophagus lid of Takhonsuiiua,96.9
+right upper arm,1,1,0.0,"Right upper arm (?), Aten cartouches",96.9
+scoop,1,1,0.0,"Scoop, winnowing",96.9
+right toe,1,1,0.0,Right toe,96.9
+right shoulder area,1,1,0.0,"Right shoulder area, garment, pleating, cartouche",96.9
+right hand of the king,1,1,0.0,"Right hand of the king, border, orientation?",96.9
+right hand,1,1,0.0,"Right hand, Aten cartouches",96.9
+scissors,1,1,0.0,Scissors,97.0
+saucer,1,1,0.0,Saucer,97.0
+princess torso,1,1,0.0,Princess torso,97.0
+scepter flail cylinders,1,1,0.0,Scepter flail cylinders (3),97.0
+right forearm,1,1,0.0,"Right forearm, bent, garment",97.0
+scarab with khakaure,1,1,0.0,Scarab with Khakaure (Senwosret III),97.0
+projectile point,1,1,0.0,"Projectile point, arrowhead",97.0
+scarab cap,1,1,0.0,"Scarab cap (no longer on ring), base plate cover, scrolls, official private name",97.0
+protome,1,1,0.0,"Protome, whip handle, lion, Nubian",97.0
+scepter finial,1,0,0.0,"Scepter finial, Was",97.0
+scepter case,1,1,0.0,Scepter case (?),97.0
+proximal,1,1,0.0,"Proximal, blade, fragment",97.0
+right chest of queen,1,1,0.0,"Right chest of queen, collar, Aten cartouches",97.0
+scepter attachment,1,0,0.0,"Scepter attachment, flail",97.0
+scale,1,1,0.0,"Scale, beam",97.0
+ptah figure,1,1,0.0,Ptah figure,97.0
+right chest and shoulder,1,1,0.0,"Right chest and shoulder, Aten cartouches",97.0
+scale pan,1,1,0.0,Scale pan,97.0
+right arm,1,1,0.0,"Right arm, Aten cartouches",97.0
+pyramidion,1,1,0.0,"Pyramidion, Iufaa",97.0
+scarabs strung together,1,1,0.0,Scarabs strung together,97.0
+scaraboid with hathor emblem,1,1,0.0,Scaraboid with Hathor emblem,97.0
+rosette pendant,1,1,0.0,Rosette pendant,97.0
+"""new year's bottle"" with cow goddess nebethetepet",1,1,0.0,"""New Year's Bottle"" with cow goddess Nebethetepet",97.0
+seated,1,0,0.0,"Seated, Amun",97.0
+toilet box lid,1,0,0.0,Toilet box lid,97.0
+tit amulet,1,1,0.0,tit amulet,97.0
+tile of lion and captive,1,1,100.0,Tile fragment of lion and captive,97.0
+tile brick,1,1,0.0,"Tile brick, grooved edge",97.1
+tie or streamer ribbing,1,1,0.0,Tie or streamer ribbing,97.1
+tie or streamer,1,1,0.0,Tie or streamer,97.1
+thumb,1,1,0.0,"Thumb, composite statue",97.1
+throwstick,1,1,100.0,"Throwstick fragment, ceremonial",97.1
+throw-stick,1,1,0.0,Throw-stick,97.1
+throne for god,1,1,0.0,Throne for god,97.1
+throne foot,1,1,0.0,"Throne foot, bound prisoner",97.1
+throne back,1,1,0.0,Throne back,97.1
+thimble,1,1,0.0,Thimble,97.1
+terminal post,1,1,0.0,Terminal post,97.1
+terminal from collar,1,0,0.0,Terminal from collar,97.1
+teardrop shape,1,1,0.0,"teardrop shape, pectoral element",97.1
+toilet box,1,1,0.0,"Toilet box, cosmetic box, Kemeni",97.1
+toilet spoon,1,0,0.0,Toilet spoon,97.1
+string of ball and disk beads,1,0,0.0,String of ball and disk beads,97.1
+toilet stick,1,1,0.0,Toilet stick,97.1
+upper left arm and elbow,1,1,0.0,"Upper left arm and elbow, Aten cartouches",97.1
+unifinished workshop piece with drawing of osiris,1,1,0.0,Unifinished workshop piece with drawing of Osiris (or Khentamentiu),97.1
+unidentified,1,1,0.0,"Unidentified, relief (?), inlay (?)",97.1
+two-sided element,1,1,0.0,"Two-sided element, names of Akhenaten and Nefertiti",97.1
+two princesses,1,1,0.0,"Two princesses, daughters of Akhenaten",97.1
+tweezers ending in hands,1,1,0.0,Tweezers ending in hands,97.1
+tube,1,0,0.0,"Tube, linen",97.1
+trowel,1,0,0.0,Trowel,97.1
+travelling boat,1,1,0.0,"Travelling boat, Meketre, music, harp",97.1
+towel,1,0,0.0,Towel (?),97.1
+torch-holder,1,1,0.0,Torch-holder,97.1
+top of papyrus scepter amulet with falcon head,1,0,0.0,Top of papyrus scepter amulet with falcon head,97.1
+tooth-shaped pendant,1,0,0.0,Tooth-shaped pendant,97.1
+tool sharpener,1,1,0.0,Tool sharpener,97.1
+tool or ornament,1,1,0.0,Tool or ornament,97.2
+taweret amulet,1,1,0.0,Taweret amulet,97.2
+taweret,1,1,0.0,Taweret,97.2
+tanged,1,0,0.0,"Tanged, tool, projectile, point",97.2
+tags,1,1,0.0,"Tags, Mummy braces, Osorkon I",97.2
+string of horus amulets,1,0,0.0,String of Horus amulets,97.2
+string of fly,1,1,0.0,"String of fly, star and dragonfly amulets",97.2
+string of eye beads,1,0,0.0,String of Eye Beads,97.2
+string of disk beads,1,1,0.0,"String of disk beads, Senebtisi, falcon",97.2
+string of disk and ball beads,1,0,0.0,String of disk and ball beads,97.2
+string of disc and cylindrical beads,1,0,0.0,String of disc and cylindrical beads,97.2
+string of disc and ball beads,1,0,0.0,String of disc and ball beads,97.2
+string of cylindrical beads alternating with dragon fly and star amulets,1,0,0.0,String of cylindrical beads alternating with dragon fly and star amulets,97.2
+string of collar pendant,1,1,0.0,"String of collar pendant, cylinder bead, and ball bead",97.2
+string of beads with scarab,1,1,0.0,String of beads with scarab,97.2
+string of beads with 1 lion and 1 horus amulet,1,0,0.0,String of beads with 1 lion and 1 Horus amulet,97.2
+string of beads and pendants,1,0,0.0,String of beads and pendants,97.2
+string of barrel-shaped beads,1,0,0.0,String of barrel-shaped beads,97.2
+string of barrel beads with 3 lion amulets and 4 scarabs,1,0,0.0,String of barrel beads with 3 lion amulets and 4 scarabs,97.2
+string of barrel beads and one acacia,1,1,0.0,String of barrel beads and one acacia,97.2
+string of nefertum head amulets,1,0,0.0,String of Nefertum head amulets,97.2
+string of numerous barrel beads with one large lentoid bead,1,0,0.0,String of numerous barrel beads with one large lentoid bead,97.2
+string of one bead,1,1,0.0,String of one bead,97.2
+striped,1,1,100.0,Striped fragment,97.2
+tablet with hand,1,1,0.0,Tablet with hand,97.2
+tablet with aten cartouche and epithets,1,1,0.0,Tablet with Aten cartouche and epithets,97.2
+sword,1,1,0.0,Sword,97.2
+supports,1,0,0.0,"Supports, faience production",97.2
+sunk relief with the place name semenu,1,1,100.0,Sunk Relief Fragment with the Place Name Semenu,97.2
+sun dial,1,1,0.0,Sun Dial; sundial; shadow clock,97.2
+string of tiny disk beads,1,0,0.0,"String of tiny disk beads, barrels, and 13 Taweret amulets",97.2
+string of pendants and beads,1,0,0.0,String of pendants and beads,97.2
+string of spheriod beads,1,0,0.0,String of spheriod beads,97.2
+string of spherical beads,1,0,0.0,String of spherical beads,97.2
+string of small long barrel-shaped beads,1,0,0.0,String of small long barrel-shaped beads,97.2
+string of small disc and ring beads,1,1,0.0,String of small disc and ring beads,97.2
+string of small barrel-shaped beads,1,0,0.0,String of small barrel-shaped beads,97.2
+string of ring beads and scarab,1,1,0.0,String of ring beads and scarab,97.2
+upper part of a figure of a seated official,1,1,0.0,Upper part of a figure of a seated official,97.2
+upper part of a male seated figure,1,1,0.0,Upper part of a male seated figure,97.2
+upper part of a male statue,1,1,0.0,Upper part of a male statue,97.2
+weaving tool:comb beater,1,1,0.0,Weaving tool:comb beater,97.2
+weight: 40 kedets,1,1,0.0,Weight: 40 kedets ?,97.2
+weight: 40 deben,1,1,0.0,Weight: 40 deben ?,97.2
+weight: 4 deben,1,1,0.0,Weight: 4 deben,97.3
+weight: 23 1/4 debens,1,1,0.0,"Weight: 23 1/4 debens, Senwosret",97.3
+weight: 20 debens,1,1,0.0,Weight: 20 debens,97.3
+weight: 18 deben,1,1,0.0,Weight: 18 deben,97.3
+weight: 15 kedets,1,1,0.0,Weight: 15 kedets ?,97.3
+weight: 100 deben,1,1,0.0,Weight: 100 deben ?,97.3
+weight: 1/3 kedet,1,1,0.0,Weight: 1/3 kedet,97.3
+weight: 1/2 deben,1,1,0.0,Weight: 1/2 deben,97.3
+weight: 1 1/4 deben,1,1,0.0,Weight: 1 1/4 deben,97.3
+weight. 1/2 kedet,1,0,0.0,Weight. 1/2 kedet,97.3
+weight or tag,1,1,0.0,Weight or tag?,97.3
+weight or ring,1,0,0.0,Weight or Ring (?),97.3
+wedjat eye bead,1,1,0.0,Wedjat eye bead,97.3
+weight: 7 debens,1,1,0.0,Weight: 7 debens,97.3
+weight: 70 debens,1,1,0.0,Weight: 70 debens,97.3
+wepwawet,1,0,0.0,Wepwawet,97.3
+with the head of a man,1,1,100.0,Fragment with the head of a man,97.3
+wrist guard,1,1,0.0,"wrist guard, archer",97.3
+wrist,1,1,0.0,Wrist,97.3
+wreath leaves,1,1,0.0,"Wreath leaves, gilded",97.3
+wood chips,1,1,0.0,"Wood chips, aromatic",97.3
+wood and twigs,1,1,0.0,Wood and twigs,97.3
+with working traces,1,1,100.0,Fragment with working traces,97.3
+with aten cartouche,1,1,100.0,Fragment with Aten cartouche,97.3
+wheel,1,1,0.0,Wheel,97.3
+winged goddess,1,0,0.0,Winged Goddess,97.3
+window grill,1,1,0.0,"Window grill, palace of Ramesses III",97.3
+wig weight,1,1,0.0,"Wig weight, box shaped",97.4
+wig and nemes tail,1,1,0.0,wig and nemes tail,97.4
+wig,1,1,0.0,"Wig, Nauny",97.4
+whip,1,0,0.0,"Whip, Charioteer's, Itamun-label",97.4
+wedjat amulet,1,1,0.0,wedjat amulet,97.4
+weaving needle,1,1,0.0,Weaving Needle,97.4
+upper part of a seated figure in a long kilt,1,1,0.0,Upper Part of a Seated Figure in a Long Kilt,97.4
+weaving loom part,1,1,0.0,Weaving loom part,97.4
+vase spout,1,1,0.0,"Vase spout, Tell el-Yahudiya ware",97.4
+vase rim,1,1,0.0,Vase rim,97.4
+uraeus plaque amulet,1,1,0.0,uraeus plaque amulet,97.4
+uraeus in white crown,1,1,0.0,Uraeus in white crown,97.4
+uraeus frieze,1,1,0.0,"Uraeus frieze, curved element above, queen's crown (?)",97.4
+uraeus decoration from shrine,1,0,0.0,Uraeus decoration from shrine,97.4
+uraeus,1,0,0.0,"Uraeus, red crown",97.4
+upraised arm,1,1,0.0,"Upraised arm, Aten cartouches, from offering scene",97.4
+upper right arm possibly,1,1,0.0,"Upper right arm possibly, Aten cartouches",97.4
+upper part of the head of a man,1,1,0.0,Upper Part of the Head of a Man,97.4
+upper part of the figure of a seated cat,1,0,0.0,Upper Part of the Figure of a Seated Cat,97.4
+upper part of isis,1,1,0.0,"Upper part of Isis, from a figure of the goddess nursing Horus",97.4
+upper part of a statue probably depicting a man,1,1,0.0,Upper Part of a Statue Probably Depicting a Man,97.4
+upper part of a statue,1,1,0.0,"Upper part of a statue, scribal (?)",97.4
+upper part of a seated statue of pharaoh,1,1,0.0,Upper Part of a Seated Statue of Pharaoh Senwosret III or Amenemhat III,97.4
+vase with shallow interior,1,1,0.0,Vase with shallow interior,97.4
+vessel attachment,1,1,0.0,"Vessel attachment, satyr head",97.4
+vessel handle/support,1,0,0.0,"Vessel handle/support, Herakles, lion's foot",97.4
+wadjet eye back,1,1,0.0,"Wadjet eye back; Maatkare, mery Amun",97.4
+weapon attachment,1,0,0.0,Weapon attachment (?),97.4
+water lily bud,1,1,0.0,"Model Water Lily bud, Thutmose IV",97.4
+wallet beads,1,1,0.0,Wallet beads (8),97.5
+waist of king,1,1,0.0,"Waist of king, bending forward, Aten cartouches on belt",97.5
+waist area,1,1,0.0,"Waist area, royal kilt",97.5
+waist,1,1,0.0,"Waist, royal kilt, Aten cartouches",97.5
+wadjet eye,1,1,0.0,"Wadjet eye, Hatshepsut FD, Maatkare, mery Amun",97.5
+vessel lid,1,0,0.0,"Vessel lid, turtle-shaped",97.5
+wadj amulet,1,1,0.0,wadj amulet,97.5
+vulture and falcon amulet,1,0,0.0,Vulture and falcon amulet,97.5
+vulture amulet,1,0,0.0,Vulture amulet,97.5
+vial,1,0,0.0,Vial,97.5
+vessel tube,1,1,0.0,"Vessel tube, for gold leaf",97.5
+vessel spout,1,1,0.0,Vessel spout,97.5
+string of barrel beads and 1 bes,1,0,0.0,"String of barrel beads and 1 Bes, 2 djed, 3 heart, and 2 cornflower amulets",97.5
+string of amulets and ring beads,1,1,0.0,String of amulets and ring beads,97.5
+seated statue of kay,1,1,0.0,Seated statue of Kay,97.5
+spacer spacer,1,0,0.0,Spacer Spacer,97.5
+small heddle jack from a loom,1,0,0.0,Small heddle jack from a loom (?),97.5
+small figure of lion,1,0,0.0,small figure of lion,97.5
+small bottle in the shape of a hes-vase,1,1,0.0,"Small bottle in the shape of a hes-vase, figure of princess on lotus",97.5
+slippers,1,1,0.0,"Slippers, leather, child",97.5
+slender bottle,1,1,0.0,Slender bottle,97.5
+sledge,1,1,0.0,Sledge,97.5
+slag,1,1,0.0,Slag,97.5
+skull,1,1,0.0,"Skull, ox",97.5
+six various bead,1,1,100.0,Six various bead fragments,97.5
+situla neck,1,1,100.0,Situla neck fragment,97.5
+siphon,1,1,0.0,Siphon (?),97.5
+silica,1,1,100.0,Silica fragment,97.5
+sieve,1,1,0.0,Model sieve,97.5
+sickel,1,0,0.0,"sickel, insert, denticulate, truncaiton, backed, tool",97.5
+shu,1,1,0.0,Shu,97.5
+small stela with ptah figure incised,1,0,0.0,Small stela with Ptah figure incised,97.5
+spacer with hathor head,1,1,0.0,"Spacer with Hathor head, cobras and cats on marsh plants in openwork",97.5
+string of 8 kidney-shaped seeds,1,0,0.0,String of 8 kidney-shaped seeds,97.5
+spear shaft,1,1,0.0,Spear shaft,97.5
+stand for toilet jar,1,1,0.0,Stand for toilet jar,97.6
+stand,1,0,0.0,"Model stand, Ahmose-Tumerisi",97.6
+staff of spindle,1,1,0.0,Staff of spindle,97.6
+staff foot end,1,0,0.0,Staff foot end,97.6
+squatting figure,1,1,0.0,Squatting figure,97.6
+spoon section,1,1,0.0,Spoon section (bowl),97.6
+spool shaped game piece,1,0,0.0,Spool shaped game piece,97.6
+spindle with whorl,1,1,0.0,Spindle with whorl,97.6
+spindle with 2 whorls,1,1,0.0,Spindle with 2 whorls,97.6
+sphinx figurine,1,1,0.0,Sphinx figurine,97.6
+sphinx body,1,1,100.0,Sphinx body fragment,97.6
+spheroid bead,1,0,0.0,Spheroid bead,97.6
+spherical pendant,1,1,0.0,Spherical pendant,97.6
+spear-point,1,1,0.0,Spear-point,97.6
+spear shaft end,1,1,0.0,Spear shaft end,97.6
+shrine box,1,0,0.0,"Shrine box, lizard",97.6
+shrine attachment,1,1,0.0,"Shrine attachment, Falcon head",97.6
+shrine amulet,1,0,0.0,"Shrine amulet, Khonsu",97.6
+shouldered jar,1,1,0.0,"shouldered jar, unpierced lugs",97.6
+segmented ball,1,1,0.0,Segmented ball,97.6
+see 57.180.42,1,1,0.0,see 57.180.42,97.6
+see 57.180.39,1,1,0.0,see 57.180.39,97.6
+see 57.180.2,1,1,0.0,See 57.180.2,97.6
+see 57.180.158,1,1,0.0,see 57.180.158,97.6
+see 21.9.608,1,1,0.0,See 21.9.608,97.6
+see 21.9.585,1,1,0.0,See 21.9.585,97.6
+see 21.9.584,1,1,0.0,See 21.9.584,97.6
+see 21.9.570,1,1,0.0,See 21.9.570,97.6
+see 21.9.553,1,1,0.0,See 21.9.553,97.6
+see 21.9.509,1,1,0.0,see 21.9.509,97.7
+see 21.9.499,1,1,0.0,See 21.9.499,97.7
+see 21.9.487,1,1,0.0,See 21.9.487,97.7
+see 21.9.466,1,1,0.0,See 21.9.466,97.7
+see 09.180.18,1,1,0.0,See 09.180.18,97.7
+senet board,1,1,0.0,"Senet board, Taia",97.7
+shabti head,1,1,0.0,Shabti head,97.7
+shabti of djedkhonsufefankh,1,1,0.0,Shabti of Djedkhonsufefankh,97.7
+shabti of tenetshedkhonsu,1,1,0.0,Shabti of Tenetshedkhonsu,97.7
+shoulder with garment and wig,1,1,0.0,Shoulder with garment and wig,97.7
+shoulder piece of a collar: falcon head,1,0,0.0,Shoulder piece of a collar: falcon head,97.7
+shoulder,1,1,0.0,Akhenaten shoulder,97.7
+shell amulet inscribed,1,0,0.0,Shell amulet inscribed with Amenemhat III,97.7
+shell amulet,1,0,0.0,Shell amulet,97.7
+shallow strainer,1,1,100.0,Shallow strainer fragment,97.7
+shabti of sherinefer,1,1,0.0,Shabti of Sherinefer,97.7
+shabti of djedkhonsuiuefankh,1,1,0.0,Shabti of Djedkhonsuiuefankh,97.7
+shabti of shedsuhori,1,1,0.0,Shabti of Shedsuhori,97.7
+shabti of queen tia,1,1,0.0,Shabti of Queen Tia,97.7
+shabti of nesinebtasheru,1,1,0.0,Shabti of Nesinebtasheru,97.7
+shabti of nesbanebdjedet,1,1,0.0,Shabti of Nesbanebdjedet,97.7
+shabti of nebneheh,1,1,0.0,Shabti of Nebneheh,97.7
+shabti of hor,1,1,0.0,Shabti of Hor,97.7
+stand for vessel or table top,1,1,0.0,Stand for vessel or table top,97.7
+standard,1,0,0.0,"Standard, barque fragment",97.7
+standing man,1,0,0.0,"Standing man, Nebethetepet or Nehemetaui figurine",97.7
+string of 19 small barrel beads,1,0,0.0,String of 19 small barrel beads,97.7
+string of 37 small spheroid beads,1,0,0.0,String of 37 small spheroid beads,97.7
+string of 36 barrel beads,1,0,0.0,String of 36 barrel beads,97.7
+string of 33 spherical and 1 cylindrical beads,1,1,0.0,String of 33 spherical and 1 cylindrical beads,97.7
+string of 33 scarab beads,1,0,0.0,String of 33 scarab beads,97.7
+string of 31 flattened pear-shaped beads,1,0,0.0,String of 31 flattened pear-shaped beads,97.7
+string of 31 barrel beads,1,0,0.0,String of 31 barrel beads,97.7
+string of 3 hippopotamus head amulets,1,1,0.0,String of 3 hippopotamus head amulets,97.7
+string of 3 disk and 2 spherical beads,1,1,0.0,String of 3 disk and 2 spherical beads,97.7
+string of 3 barrel and 3 ovoid beads,1,0,0.0,String of 3 barrel and 3 ovoid beads,97.7
+string of 27 barrel beads and 1 ball,1,0,0.0,String of 27 barrel beads and 1 ball,97.7
+string of 26 spherical beads,1,1,0.0,"String of 26 spherical beads, 9 barrel beads and 2 cylinder beads",97.8
+string of 26 lentoid beads,1,0,0.0,String of 26 lentoid beads,97.8
+string of 23 ovoid beads and one uninscribed scarab,1,0,0.0,String of 23 ovoid beads and one uninscribed scarab,97.8
+string of 22 spheroid beads,1,0,0.0,String of 22 spheroid beads,97.8
+string of 21 periwinkle shells,1,1,0.0,String of 21 periwinkle shells,97.8
+string of 38 small barrel beads,1,0,0.0,String of 38 small barrel beads,97.8
+string of 39 ball beads,1,0,0.0,String of 39 ball beads,97.8
+string of 4 ball beads,1,0,0.0,String of 4 ball beads,97.8
+string of 57 ball beads,1,0,0.0,String of 57 ball beads,97.8
+string of 8 beads,1,0,0.0,String of 8 beads,97.8
+string of 7 ring,1,1,0.0,"String of 7 ring, 18 spheroid, 6 cylinder and 4 barrel beads",97.8
+string of 7 cowrie shells,1,1,0.0,String of 7 cowrie shells,97.8
+string of 64 cylinder beads,1,0,0.0,String of 64 cylinder beads,97.8
+string of 62 spherical and 2 barrel beads,1,0,0.0,String of 62 spherical and 2 barrel beads,97.8
+string of 6 bivalve shells,1,1,0.0,String of 6 bivalve shells,97.8
+string of 5 beads,1,0,0.0,string of 5 beads,97.8
+string of 41 spheroid beads,1,0,0.0,String of 41 spheroid beads,97.8
+string of 49 barrel beads,1,0,0.0,String of 49 barrel beads,97.8
+string of 46 spherical beads,1,1,0.0,String of 46 spherical beads,97.8
+string of 46 round beads in graded sizes,1,0,0.0,String of 46 round beads in graded sizes,97.8
+string of 44 spheroid beads,1,0,0.0,String of 44 spheroid beads,97.8
+string of 43 beads,1,1,0.0,string of 43 beads,97.8
+string of 42 barrel beads,1,0,0.0,String of 42 barrel beads,97.8
+string of 2 sweret,1,0,0.0,"String of 2 sweret, 2 barrel, and 1 lenticular beads",97.8
+string of 19 barrel beads,1,0,0.0,String of 19 barrel beads,97.8
+statue hand,1,1,100.0,Statue hand fragment,97.8
+string of 17 leaf pendants,1,0,0.0,"String of 17 leaf pendants, 24 cylinder beads, and two terminals",97.8
+statuette of taweret,1,1,0.0,Statuette of Taweret,97.8
+statuette of reniseneb,1,1,0.0,Statuette of Reniseneb,97.8
+statuette of man kneeling holding bowl,1,1,0.0,Statuette of man kneeling holding bowl,97.8
+statuette of a striding man in a kilt,1,1,0.0,Statuette of a Striding Man in a Kilt,97.8
+statuette of a standing woman,1,0,0.0,Statuette of a standing woman,97.8
+statuette of a nude woman,1,1,0.0,Statuette of a Nude Woman,97.8
+plaque inscribed with cartouche,1,1,0.0,"Plaque inscribed with cartouche of Apries, foundation deposit",97.8
+statuette feet,1,1,0.0,Statuette feet,97.8
+statuette couple,1,0,0.0,"Statuette couple, Osiris",97.8
+statuette base,1,1,0.0,Statuette base,97.8
+statuette arm,1,1,0.0,"Statuette arm, Aten and Akhenaten cartouches",97.8
+statue throne,1,1,100.0,"Statue throne fragment, Thutmose III",97.8
+statue pedestal,1,1,0.0,"Statue Pedestal, miniature",97.8
+statue or equipment attachment,1,0,0.0,"Statue or Equipment Attachment, lotus",97.8
+statue of a king in the nemes headdress,1,1,0.0,Statue of a king in the nemes headdress,97.8
+statuette torso,1,0,0.0,"Statuette torso, woman",97.8
+stela of a polymorphic god,1,1,0.0,"Stela of a polymorphic god, Bes Pantheos",97.8
+stela with a seated figure of re-harakhty,1,1,0.0,Stela with a seated figure of Re-Harakhty,97.8
+string of 10 hexagonal beads,1,0,0.0,String of 10 hexagonal beads,97.8
+string of 16 spherical,1,1,0.0,"String of 16 spherical, 1 barrel and 1 cylindrical beads and 2 hippo head amulet",97.8
+string of 16 interlocked cross-shaped beads,1,0,0.0,String of 16 interlocked cross-shaped beads,97.8
+string of 15 spheroid beads and one barrel bead,1,1,0.0,String of 15 spheroid beads and one barrel bead,97.9
+string of 12 small spheroid beads,1,0,0.0,String of 12 small spheroid beads,97.9
+string of 12 beads,1,0,0.0,String of 12 beads,97.9
+string of 11 large spheroid beads,1,0,0.0,String of 11 large spheroid beads,97.9
+string of 1 squatting ape,1,1,0.0,"String of 1 squatting ape, 5 Ba birds, and 2 Horus amulets",97.9
+stone lamp,1,1,0.0,Stone lamp,97.9
+string of 1 carnelian and 2 amethyst amulets and 3 faience cylinder beads,1,0,0.0,String of 1 carnelian and 2 amethyst amulets and 3 faience cylinder beads,97.9
+string of 1 barrel,1,0,0.0,"String of 1 barrel, 3 cylindrical, 1 nasturtium seed, and 25 ball beads",97.9
+string of 1 amulet,1,0,0.0,"String of 1 amulet, 12 spheroid and 1 barrel beads",97.9
+string for papyrus charm,1,1,0.0,String for papyrus charm,97.9
+strap chain,1,1,0.0,Strap chain,97.9
+stonemason's maul,1,1,0.0,"Stonemason's maul, handle and leather string modern",97.9
+plaque with no visible inscription,1,1,0.0,"Plaque with no visible inscription, from a foundation deposit of Apries",97.9
+linen pad,1,1,0.0,"Linen pad, loose, stiff, hem, inscription",97.9
+plaque inscribed nema'atre,1,1,0.0,Plaque inscribed Nema'atre (Amenemhat III),97.9
+cosmetic cup,1,1,0.0,Cosmetic cup,97.9
+cowrie shell amulet,1,0,0.0,Cowrie shell amulet,97.9
+cow,1,1,0.0,Model cow,97.9
+cover for eye or belly button,1,1,0.0,Cover for eye or belly button,97.9
+counterpoise,1,1,0.0,"Counterpoise, lotus",97.9
+cosmetic spoon handle,1,1,0.0,"Cosmetic spoon handle, swimming girl",97.9
+cosmetic jar lid,1,1,0.0,Cosmetic jar lid,97.9
+cosmetic handle,1,1,0.0,"Cosmetic handle, duck head",97.9
+cosmetic box lid,1,1,0.0,Cosmetic box lid,97.9
+cowrie-shaped bead from girdle,1,0,0.0,Cowrie-shaped bead from girdle,97.9
+cornflower,1,1,0.0,Model cornflower,97.9
+corner of a block with cartouche,1,1,0.0,Corner of a block with cartouche of Akhenaten,97.9
+cord from bow,1,1,0.0,"Cord from bow, three pieces",97.9
+container,1,1,0.0,"Container, Bes-image",97.9
+cone shaped game piece,1,0,0.0,Cone shaped game piece,97.9
+concave disk bead,1,1,0.0,Concave disk bead of Amenemhat III,97.9
+column drum element,1,1,0.0,Column drum element,97.9
+cowrie shells,1,1,0.0,Cowrie shells,97.9
+cowroid seal amulet,1,1,0.0,"Cowroid seal amulet, falcon headed deity",98.0
+cylinder vase,1,1,0.0,Cylinder vase; wavy handle,98.0
+cylinder seal inscribed khakaure,1,0,0.0,"Cylinder seal inscribed Khakaure, prenomen of Senwosret III",98.0
+cylinder seal with sekhemre-khutawi,1,0,0.0,Cylinder Seal with Sekhemre-khutawi (Sebekhotep I),98.0
+cylinder seal with name and that of princess khenemetneferhedjet,1,1,0.0,Cylinder seal with name of Amenemhat II and that of princess Khenemetneferhedjet,98.0
+cylinder seal with cartouches of nebkaure,1,0,0.0,"Cylinder seal with cartouches of Nebkaure, Amenemhat II",98.0
+cylinder seal with cartouche of khakaure,1,0,0.0,"Cylinder seal with cartouche of Khakaure, Senwosret III",98.0
+cylinder seal with 2 cartouches,1,0,0.0,Cylinder seal with 2 cartouches of Senwosret III,98.0
+cylinder seal or bead,1,0,0.0,"Cylinder seal or bead, unfinished or reused",98.0
+cylinder seal inscribed nemaatre,1,0,0.0,Cylinder seal inscribed Nemaatre,98.0
+cylinder jar,1,1,0.0,Cylinder jar,98.0
+cowroid with hathor emblem,1,1,0.0,Cowroid with Hathor emblem,98.0
+cylinder,1,1,0.0,"Cylinder, perhaps from a ceremonial whip",98.0
+crowned falcon amulet,1,0,0.0,Crowned falcon amulet,98.0
+crown with discs section,1,1,0.0,"Crown with discs section, frontlet or rear edging",98.0
+crown edge,1,1,0.0,"Crown edge, discs, 2 adjoining surfaces",98.0
+crocodile head,1,0,0.0,"Crocodile head, mummy mask",98.0
+crocodile figure,1,1,0.0,Crocodile figure,98.0
+crocodile,1,1,0.0,"Crocodile, shrine-shaped base",98.0
+collar pendant,1,1,0.0,Collar pendant,98.0
+coffin wig ornaments,1,1,0.0,"Coffin Wig Ornaments, Hapiankhtifi",98.0
+coffin wig,1,1,100.0,Coffin Wig fragment,98.0
+cartouche plaque inscribed with the name of amenehat iii,1,1,0.0,Cartouche plaque inscribed with the name of Amenehat III,98.0
+ceiling,1,1,0.0,"Ceiling, Tomb of Bakenrenef",98.0
+cattle,1,1,0.0,"Cattle, Inspection Scene, Qenamun (TT 93)",98.0
+cat amulet inscribed kheperkare,1,1,0.0,Cat amulet inscribed Kheperkare (Senwosret I),98.0
+cat,1,1,0.0,cat,98.0
+cartouche-shaped toilet dish,1,1,0.0,Cartouche-shaped toilet dish,98.0
+cartouche with prenomen,1,1,0.0,Cartouche with prenomen of Senwosret II,98.0
+cartouche plaque of nubkare,1,1,0.0,Cartouche plaque of Nubkare (Amenemhat II),98.0
+cartouche ending,1,1,0.0,"Cartouche ending, epithets",98.0
+coffin lid,1,1,0.0,"Coffin lid, Tawaher",98.0
+cartouche amulet flanked by uraei,1,0,0.0,Cartouche amulet flanked by uraei,98.0
+cartonnage painting,1,1,100.0,Cartonnage painting fragments,98.1
+cartonnage mask from mummy or coffin,1,0,0.0,Cartonnage mask from mummy or coffin,98.1
+cartonnage footboard,1,1,0.0,Cartonnage footboard,98.1
+cartonnage foot panel,1,0,0.0,Cartonnage foot panel,98.1
+carpenter's square,1,1,0.0,Carpenter's square,98.1
+carpenter's saw,1,1,0.0,Model Carpenter's saw,98.1
+censer attachment,1,1,0.0,"Censer attachment, handle (?)",98.1
+censer handle,1,1,0.0,"Censer handle, falcon head",98.1
+chair or bed leg,1,1,0.0,Chair or bed leg,98.1
+chair seat,1,0,100.0,"Chair seat fragment, woven",98.1
+coffin head,1,1,0.0,"Coffin head, fish drawing",98.1
+coffin hand,1,0,100.0,Coffin hand fragment,98.1
+coffin foot panel,1,0,0.0,Coffin foot panel,98.1
+coffin end,1,1,0.0,"Coffin end, Pakherenkhonsu",98.1
+coffin box part,1,1,0.0,Coffin box part,98.1
+cobra hood,1,1,0.0,"Cobra hood, Aten inscription",98.1
+cloth sample,1,1,0.0,"Cloth sample, Djedptahefankh, pink dye",98.1
+clappers,1,0,0.0,"Clappers, pair",98.1
+cippus of horus,1,1,0.0,Cippus of Horus,98.1
+cippus base,1,1,0.0,Cippus base,98.1
+churn,1,1,0.0,Churn,98.1
+chisel or awl,1,1,0.0,Chisel or Awl,98.1
+chest with garment,1,1,0.0,"Chest with garment, Aten cartouches",98.1
+chest or abdomen,1,1,0.0,"Akhenaten chest or abdomen, Aten cartouches",98.1
+chariot,1,0,0.0,"Model chariot, Yuya and Tjuyu",98.1
+cylinder seal with the horus name,1,1,0.0,Cylinder seal with the Horus name of Amenemhat VII,98.1
+cylindrical bag of sawdust,1,1,0.0,Cylindrical bag of sawdust,98.1
+carpenter's chisel,1,1,0.0,Model Carpenter's chisel,98.1
+fan finial,1,1,0.0,Fan finial,98.1
+ferrule,1,1,0.0,"Ferrule, stick",98.1
+female statuette with cartouches on her arms,1,1,0.0,Female statuette with cartouches of Necho II on her arms,98.1
+female head,1,0,0.0,Female head,98.1
+female body,1,1,100.0,Nefertiti / female body fragment,98.2
+female,1,1,0.0,"female, woman, pair statue, Hathor, Re-Harakhty, wab-priest",98.2
+feline-headed girdle,1,1,0.0,"Feline-Headed Girdle, Anklets, Bracelets, Sithathoryunet-view-jewelry",98.2
+fan palm,1,1,0.0,Fan palm,98.2
+fan,1,1,100.0,Fan fragment,98.2
+figure of a goddess,1,1,0.0,Figure of a goddess,98.2
+falcon-headed stopper,1,1,0.0,falcon-headed stopper (Qebehsenuef),98.2
+falcon,1,0,0.0,"falcon, mummy, chest",98.2
+faience plaque with inscription,1,1,100.0,Fragment of a faience plaque with inscription,98.2
+facsimile of a painting in the tomb of nefertari : nefertari led by isis,1,1,0.0,Facsimile of a painting in the tomb of Nefertari (QV 66): Nefertari led by Isis,98.2
+face of a man with part of a short echeloned wig,1,1,0.0,Face of a Man with Part of a Short Echeloned Wig,98.2
+face,1,0,0.0,"Face, Hathor",98.2
+eye plaque with prenomen khakare,1,1,0.0,"Eye plaque with prenomen Khakare, of possibly Senwosret III",98.2
+figure of a brewer,1,0,0.0,Figure of a brewer,98.2
+figure of a rearing cobra with feline head,1,0,0.0,Figure of a rearing cobra with feline head; 138-glass-case,98.2
+cylindrical unguent vase with a lid,1,1,0.0,Cylindrical unguent vase with a lid,98.2
+figurine of foreigner,1,1,0.0,"Figurine of foreigner, magical",98.2
+fishtail knife,1,1,0.0,"Fishtail Knife, knife, bifacial knife",98.2
+fishtail,1,1,0.0,"Fishtail, Knife, Bifacial knife",98.2
+fishing and fowling,1,1,0.0,"fishing and fowling, Facsimile, Ipuy (TT 217)",98.2
+fish net needle,1,1,0.0,Fish net needle,98.2
+fish net floater,1,1,0.0,Fish net floater,98.2
+fish bead,1,1,0.0,"Fish bead, part of 26.8.61a",98.2
+finger-shaped cosmetic scoop,1,1,0.0,Finger-shaped Cosmetic Scoop,98.2
+figure of the goddess maat,1,1,0.0,Figure of the goddess Maat,98.2
+figure of a seated cat,1,0,0.0,Figure of a seated cat,98.2
+figure of captive,1,1,0.0,Figure of captive,98.2
+figure of an ibis wearing an atef crown,1,0,0.0,"Figure of an ibis wearing an atef crown, with a suspension loop, pendant",98.2
+figure of an apis bull,1,0,0.0,"Figure of an Apis Bull, sacred",98.2
+figure of a striding man in a long kilt,1,1,0.0,Figure of a Striding Man in a Long Kilt,98.2
+figure of a striding man,1,1,0.0,Figure of a Striding Man,98.3
+figure of a standing man with a long kilt,1,1,0.0,Figure of a Standing Man with a Long Kilt,98.3
+figure of a snake-headed deity,1,1,0.0,Figure of a snake-headed deity,98.3
+embalmer's sticks,1,1,0.0,Embalmer's Sticks (2),98.3
+embalmer's needle,1,1,0.0,Embalmer's Needle,98.3
+elements from a pectoral,1,1,0.0,Elements from a pectoral,98.3
+denticulated tool,1,1,0.0,Denticulated Tool,98.3
+distal blade,1,1,100.0,Distal blade fragment,98.3
+disk inscribed with five-pointed star,1,1,0.0,Disk inscribed with five-pointed star,98.3
+dish with ball,1,1,0.0,"Dish with ball, broken cage, and eye inlay",98.3
+dish handle,1,1,0.0,Dish Handle,98.3
+dipper juglet,1,1,0.0,"Dipper juglet, Levantine painted ware",98.3
+design amuletl,1,0,0.0,"Design Amuletl, cow and calf, falcons, ankh, lion",98.3
+design amulet with fish back,1,1,0.0,Design amulet with fish back.,98.3
+decoration,1,1,0.0,"Decoration, rosette",98.3
+element from a piece of jewelry,1,1,0.0,Element from a piece of jewelry,98.3
+decorated spoon,1,0,0.0,Decorated spoon,98.3
+decorated jar,1,1,100.0,Decorated jar fragment,98.3
+dagger sheath,1,1,0.0,Model dagger sheath,98.3
+dagger handle,1,1,0.0,Dagger handle,98.3
+dagger blade,1,1,0.0,Model dagger blade,98.3
+dagger and sheath,1,1,0.0,Model Dagger and Sheath,98.3
+cynocephalus ape amulet,1,0,0.0,Cynocephalus ape amulet,98.3
+djed pillar amulet,1,0,0.0,Djed Pillar Amulet,98.3
+dog,1,1,0.0,Dog,98.3
+domestic figure,1,1,0.0,Model Domestic figure,98.3
+door drum,1,1,100.0,"Door drum fragment, tomb of Meni",98.3
+element,1,1,0.0,"Model element, food",98.3
+egg,1,1,0.0,"Egg, ostrich",98.4
+edge of a block with cartouche,1,1,0.0,Edge of a block with cartouche of Nefertiti,98.4
+edge of a block,1,1,0.0,"Edge of a block, epithets of king",98.4
+earring or hair ornament,1,1,0.0,Earring or hair ornament,98.4
+dwarf,1,0,0.0,"Dwarf?, youth?",98.4
+duck seal amulet,1,1,0.0,"Duck seal amulet, Ahmose-Nefertari, God's Wife",98.4
+duck,1,1,0.0,"Model duck, trussed",98.4
+double-hippopotamus seal,1,1,0.0,Double-hippopotamus seal,98.4
+double uraeus,1,1,0.0,"Double uraeus (?), disk and horns (?)",98.4
+double string of beads and amulets,1,0,0.0,Double string of beads and amulets,98.4
+double kohl tube,1,1,0.0,double kohl tube,98.4
+double hedgehog plaque,1,1,0.0,Double hedgehog plaque,98.4
+double cartouche plaque,1,1,0.0,Double cartouche plaque of Amenemhat II,98.4
+door socket,1,1,0.0,Door socket,98.4
+carpenter's reamer,1,1,0.0,"Carpenter's reamer, mortising chisel (?)",98.4
+carpenter's chest,1,1,0.0,"Carpenter's chest, Ankhef",98.4
+plaque flanked by double uraeus,1,1,0.0,"Plaque flanked by double uraeus, name of Amenhotep III",98.4
+awl with handle,1,1,0.0,"Awl with handle, leatherwork",98.4
+axe,1,1,0.0,Axe,98.4
+ax-head,1,1,0.0,Model ax-head,98.4
+ax head with two bulls,1,0,0.0,Ax head with two bulls,98.4
+ax head with monkey figure,1,1,0.0,Ax head with monkey figure,98.4
+ax head with design of deity shu,1,0,0.0,Ax head with design of deity Shu,98.4
+ax head with cynocephalus,1,0,0.0,Ax head with cynocephalus,98.4
+ax head with 2 cynocephali apes and papyrus column,1,0,0.0,Ax head with 2 cynocephali apes and papyrus column,98.4
+attribute signs,1,0,0.0,"Model attribute signs, royal (4)",98.4
+axe-head,1,1,0.0,Model axe-head,98.4
+asiatic captive,1,1,0.0,"Asiatic captive, furniture decoration",98.4
+aryballos with the name,1,1,0.0,Aryballos with the name Wahibre,98.4
+arm with garment fringe,1,1,0.0,"Arm with garment fringe, pleating, Aten cartouche",98.4
+arm with garment,1,1,100.0,"Arm with garment fragment, cartouche",98.5
+arm or wrist,1,1,0.0,"Arm or wrist, Aten cartouche",98.5
+arm or hand holding stela,1,1,0.0,"Arm or hand holding stela, Aten cartouche",98.5
+arm at shoulder,1,1,0.0,"Arm at shoulder, Aten cartouches",98.5
+axe handle,1,1,0.0,Axe Handle,98.5
+back,1,1,0.0,"Back, shoulder, garment, pleating",98.5
+bee,1,1,0.0,Bee; facing right; pectoral element,98.5
+bay,1,1,0.0,"Bay, stela, stelephorous",98.5
+beaker sherd,1,1,0.0,"Beaker sherd, elephant",98.5
+beadt,1,1,0.0,"Beadt, mandrake fruit",98.5
+beads that include a scarab,1,0,0.0,"Beads that include a scarab, ball beads, and cowrie-styled beads",98.5
+beads ring,1,1,0.0,"Beads ring, Baki",98.5
+beads and pendants,1,1,0.0,Beads and pendants,98.5
+bead or amulet,1,0,0.0,Bead or amulet,98.5
+bead attachment and loose beads,1,1,0.0,Bead attachment and loose beads (see notes),98.5
+bat amulet,1,1,0.0,Bat Amulet,98.5
+back pillar,1,1,0.0,"Back pillar (?), Aten cartouches",98.5
+basket lid,1,1,0.0,Basket lid,98.5
+barque sphinx,1,1,0.0,barque sphinx,98.5
+bandage inscribed with a wedjat eye,1,1,0.0,"Bandage inscribed with a wedjat eye, Henettawy F",98.5
+balustrade section,1,1,0.0,"Balustrade section, Aten cartouches",98.5
+balustrade newel post,1,1,0.0,Balustrade newel post,98.5
+bag-shaped jar,1,1,0.0,Bag-shaped Jar,98.5
+backed blade,1,0,0.0,"Backed Blade, Tool, blade",98.5
+archery,1,0,0.0,"archery, wrist guard",98.5
+archer's ring,1,0,0.0,archer's ring,98.5
+apis figure,1,1,0.0,Apis figure,98.5
+26 large carnelian barrel beads,1,1,0.0,26 large carnelian barrel beads,98.5
+6 round half beads,1,1,0.0,6 round half beads,98.6
+6 round beads,1,1,0.0,6 round beads,98.6
+6 partial round beads,1,1,0.0,6 partial round beads,98.6
+6 from a bracelet,1,0,100.0,6 Fragments from a bracelet,98.6
+39 tiny lentoid beads,1,0,0.0,"39 tiny lentoid beads, 2 pendants, an ovoid bead, and a star-shaped be",98.6
+30 gold beads,1,0,0.0,"30 gold beads, 2 silver beads, 2 amethyst; gold sistrum amulet",98.6
+3 striped beads,1,1,100.0,3 striped beads and fragments,98.6
+2 lotus flower pendants,1,0,0.0,2 Lotus flower pendants,98.6
+anubis amulet,1,0,0.0,Anubis Amulet,98.6
+2 cylindrical beads,1,0,0.0,2 cylindrical beads,98.6
+2 cowrie shells,1,0,0.0,2 cowrie shells,98.6
+2 barrel-shaped beads,1,0,0.0,2 Barrel-shaped beads,98.6
+2 ball beads,1,0,0.0,2 Ball beads,98.6
+13 bead,1,1,100.0,13 bead fragments,98.6
+11 spacers,1,0,0.0,11 spacers,98.6
+10 beads,1,1,0.0,10 beads,98.6
+7 beads of various shapes,1,1,0.0,7 beads of various shapes,98.6
+9-13 shell beads between 2 carnelian beads,1,1,0.0,9-13 shell beads between 2 carnelian beads,98.6
+abdominal prop,1,1,0.0,Abdominal Prop,98.6
+abstracted human figure,1,1,0.0,Abstracted human figure,98.6
+anubis,1,1,0.0,"Anubis, jackal-headed",98.6
+animal mummy case,1,0,0.0,"Animal Mummy case, shrine-shaped, lizard; 138-glass-case",98.6
+animal figure,1,1,0.0,animal figure,98.6
+animal amulet,1,0,0.0,Animal amulet,98.6
+amun,1,1,0.0,Amun,98.6
+amulett,1,1,0.0,"Amulett, crocodile",98.6
+amulet with crocodiles,1,0,0.0,Amulet with crocodiles,98.6
+amulet taweret,1,1,0.0,amulet Taweret,98.6
+amulet of isis nursing horus,1,1,0.0,"Amulet of Isis nursing Horus, figure",98.6
+amulet of a goddess,1,0,0.0,"Amulet of a goddess, possibly Nephthys",98.6
+amulet from a foundation deposit,1,1,100.0,Amulet fragment from a foundation deposit of Apries,98.6
+amphoriskos,1,1,0.0,"Amphoriskos, three handles",98.6
+altar,1,1,0.0,"Altar, dedicated to Ptah and Sakhmet",98.6
+alabaster plaque,1,1,0.0,alabaster plaque,98.6
+abydos fetish,1,0,0.0,Abydos Fetish,98.6
+beam,1,1,0.0,"Beam, acacia, step pyramid",98.6
+bee facing left,1,1,0.0,Bee facing left; element from pectoral,98.6
+carpenter's ax,1,1,0.0,Carpenter's ax,98.6
+bracelet with knots and wedjat eye,1,1,0.0,"Bracelet with knots and wedjat eye, Henettawy F",98.6
+breast garment fringe,1,1,0.0,"Breast (?) garment fringe, pleating (relief?)",98.7
+breast and shoulder,1,1,0.0,"Nefertiti, breast and shoulder, cartouche",98.7
+breast,1,1,0.0,"Breast, garment, Aten cartouche",98.7
+bread molds,1,1,0.0,"Model bread molds, heaped on fire",98.7
+brazier,1,1,0.0,"Brazier, marl, Amenhotep",98.7
+braid of hair and linen,1,1,0.0,Braid of Hair and Linen,98.7
+bracelet with small figures of cats,1,1,0.0,Bracelet with small figures of cats,98.7
+bracelet with knots and barrel beads,1,1,0.0,"Bracelet with knots and barrel beads, Henettawy F",98.7
+broad collar elements,1,0,0.0,"Broad Collar elements, shield-shaped backs",98.7
+bracelet with 4 wedjat eyes,1,1,0.0,"Bracelet with 4 wedjat eyes, 2 barrel beads, and 1 acacia bead, Henettawy F",98.7
+bracelet with 24 plaques,1,0,0.0,Bracelet with 24 plaques,98.7
+bracelet plaque,1,1,0.0,"Bracelet plaque, female sphinx, Nebmaatre, Amenhotep III, Tiye",98.7
+bracelet of knots and barrel beads,1,1,0.0,"Bracelet of knots and barrel beads, Henettawy F",98.7
+bracelet of barrel,1,0,0.0,"Bracelet of barrel, ring, and cylinder beads",98.7
+bracelet of 7 scarabs and 1 faience cowroid,1,0,0.0,Bracelet of 7 scarabs and 1 faience cowroid,98.7
+bracelet of 4 spherical beads,1,1,0.0,Bracelet of 4 spherical beads,98.7
+brewer's vat,1,1,0.0,Brewer's Vat,98.7
+broad collar pendants,1,0,0.0,"Broad collar pendants, string, lotus petals",98.7
+beer vat,1,1,0.0,Model beer vat,98.7
+canopic chest. lid,1,1,0.0,"Canopic chest. lid , Siptah",98.7
+carpenter's adze,1,1,0.0,Model Carpenter's adze,98.7
+cap for beads of a menat necklace,1,1,0.0,Cap for beads of a menat necklace,98.7
+canopic jar with human head,1,1,0.0,Canopic jar with human head (Imseti),98.7
+canopic jar with head of jackal,1,1,0.0,Canopic jar with head of jackal (Duamutef),98.7
+canopic jar with head of baboon,1,1,0.0,Canopic jar with head of baboon (Hapy),98.7
+canopic jar with falcon head,1,1,0.0,Canopic jar with falcon head (Qebehsenuef),98.7
+canopic jar lid to the jar 07.226.1 of kiya,1,1,0.0,"Canopic Jar Lid to the jar 07.226.1 of Kiya, secondary queen of Akhenaten",98.7
+canopic,1,1,0.0,"Canopic, Lid, Hapy, human",98.7
+builder's reel,1,0,0.0,"Builder's reel, cord",98.7
+canid,1,0,0.0,"canid, jackal, Wepwawet, Anugis, seated, tail, quiver, bow, feathered throne",98.7
+cane,1,0,0.0,cane,98.7
+button-shaped seal,1,1,0.0,Button-shaped seal,98.8
+butt end of arrow,1,1,0.0,Butt end of arrow,98.8
+burnisher,1,0,0.0,"burnisher, polishing tool",98.8
+burin,1,0,0.0,"Burin, spall, burin spall",98.8
+bulla amulet,1,0,0.0,Bulla amulet,98.8
+bracelet of 22 plaques,1,0,0.0,Bracelet of 22 plaques,98.8
+bracelet of 18 barrel beads,1,0,0.0,Bracelet of 18 barrel beads,98.8
+boy or monkey,1,1,0.0,"Model boy or monkey, dog",98.8
+biface,1,0,0.0,"Biface, Hand Ax",98.8
+blue-painted jar,1,1,100.0,"Blue-painted jar fragment, bull leaping",98.8
+blue crown,1,1,0.0,"Akhenaten, Blue Crown",98.8
+block statue of pameniuwedja,1,0,0.0,Block Statue of Pameniuwedja; 138-West-Case,98.8
+block statue head,1,0,0.0,"Block Statue Head, Mentuhotep, Chief of Scribes",98.8
+block edge,1,1,0.0,"Block edge, cartouche of Nefertiti",98.8
+bivavle,1,1,0.0,"Bivavle, clam, mussel, unionid, foundation deposit, Thutmose III",98.8
+big toe,1,1,0.0,Big toe,98.8
+bier,1,1,0.0,Bier,98.8
+bowl with spout,1,1,0.0,Bowl with spout,98.8
+bezel of a ring,1,1,0.0,"Bezel of a ring, Nefertari",98.8
+belt tail,1,1,0.0,"Belt tail, girdle, Senebtisi (from 08.200.29)",98.8
+belt buckle,1,1,0.0,"Belt buckle, girdle, Senebtisi (from 08.200.29*)",98.8
+belt,1,1,0.0,Belt,98.8
+bell,1,1,0.0,Bell,98.8
+beer vat with spout,1,1,0.0,Model beer vat with spout,98.8
+beer vat on stand with sieve on top,1,1,0.0,Model beer vat on stand with sieve on top,98.8
+boat masts,1,1,0.0,Model boat masts (2),98.8
+boat mummy,1,1,0.0,Model boat mummy,98.8
+boat oar rest,1,0,0.0,Boat oar rest,98.8
+body jar,1,1,100.0,body jar fragments,98.8
+bowl with fish and lotuses,1,1,0.0,Bowl with fish and lotuses,98.8
+bowl boss,1,1,0.0,"Bowl boss, conical",98.8
+bow tip with plaited cord,1,1,0.0,Bow tip with plaited cord,98.8
+bow tip,1,1,0.0,Bow tip,98.8
+bow end,1,0,0.0,Bow end,98.8
+bound ox amulet,1,1,0.0,Bound ox amulet,98.9
+bottle with ribbed neck,1,1,0.0,Bottle with ribbed neck,98.9
+bottle in the shape of a trussed goose,1,0,0.0,Bottle in the shape of a trussed goose,98.9
+boomerang,1,1,0.0,Boomerang,98.9
+body with garment gathers,1,1,0.0,Body (thigh ?) with garment gathers,98.9
+body with garment and shawl fringe,1,1,0.0,"Body with garment and shawl fringe, pleating",98.9
+body with garment and belt,1,1,0.0,"Body with garment and belt (?), pleating",98.9
+body with fringe,1,1,0.0,Body with fringe,98.9
+body surface,1,1,0.0,Body surface,98.9
+body sherd,1,1,0.0,"Body sherd, Aegean",98.9
+flail,1,1,0.0,Model flail,98.9
+flail attachment,1,0,0.0,Flail attachment,98.9
+flake of stone,1,1,0.0,Flake of stone,98.9
+melon and ring beads,1,0,0.0,Melon and ring beads,98.9
+miscellany,1,1,0.0,"Miscellany, Aten cartouche",98.9
+mirror with a handle in the shape of the hathor emblem,1,1,0.0,"Mirror with a handle in the shape of the Hathor emblem (Bat), Thutmose III",98.9
+mirror handle top,1,1,0.0,Mirror handle top,98.9
+miniature vessel,1,1,0.0,Miniature Vessel,98.9
+miniature spinning bowl,1,1,0.0,Miniature spinning bowl,98.9
+miniature coffin and funerary figurine of queen neferu,1,1,0.0,Miniature coffin and funerary figurine of Queen Neferu,98.9
+menat counterpoise for aegis of a goddess,1,0,0.0,Menat counterpoise for aegis of a goddess(Nebethetepet?),98.9
+mekes staff,1,1,0.0,Mekes Staff,98.9
+monkey,1,1,0.0,"Monkey, lyre, ointment dish",98.9
+medium ring beads strung together,1,1,0.0,Medium ring beads strung together,98.9
+medallion,1,1,0.0,"Medallion (?), face",98.9
+maul perhaps from destruction of tomb,1,0,0.0,Maul perhaps from destruction of tomb,98.9
+mastaba relief,1,1,0.0,Mastaba relief,98.9
+mastaba,1,1,0.0,"Mastaba, Perneb",98.9
+mass of silver objects clumped together,1,1,0.0,Mass of silver objects clumped together,99.0
+mason's float,1,1,0.0,Model mason's float,99.0
+mode,1,1,0.0,"Mode,l granary",99.0
+mud pat,1,1,0.0,Mud pat,99.0
+necklace of 1 amulet,1,1,0.0,"Necklace of 1 amulet, 1 cylinder, 6 spherical beads, and 1 drop pendant",99.0
+mummy plaques,1,1,0.0,"Mummy plaques, Pateamunet",99.0
+neck of jar,1,1,0.0,Neck of jar,99.0
+natron bag,1,1,0.0,Natron bag,99.0
+nasturtium seed bead,1,0,0.0,Nasturtium seed bead,99.0
+names and titulary of a princess,1,1,0.0,Names of Akhenaten and titulary of a princess,99.0
+names and ankhesenpaaten,1,1,0.0,Names of Nefertiti and Ankhesenpaaten,99.0
+name and part of titulary,1,1,0.0,Name and part of titulary of Akhenaten,99.0
+name and a princess,1,1,0.0,Name of Nefertiti and a princess,99.0
+mummy of tasheriteniset,1,1,0.0,"Mummy of Tasheriteniset, human remains",99.0
+mummified goose case,1,1,0.0,Mummified goose case,99.0
+mummy board of djedmutesankh,1,1,0.0,Mummy board of Djedmutesankh; D21-Nested-Coffins,99.0
+mummy and mask,1,1,0.0,"Mummy and mask, Khnumhotep, human remains",99.0
+mummified shrewmouse,1,1,0.0,"Mummified shrewmouse, coffin",99.0
+mummified organ,1,1,0.0,"Mummified organ (liver?), funerary figure, human remains",99.0
+mummified leg of beef case,1,1,0.0,Mummified leg of beef case,99.0
+mummified hand,1,0,0.0,"Mummified hand, ring, human remains",99.0
+mummified goose or duck case,1,1,0.0,Mummified Goose or Duck Case,99.0
+marble,1,1,0.0,"Marble, mosaic fragment",99.0
+man with a shaved head,1,0,0.0,Man with a Shaved Head,99.0
+man,1,1,0.0,"Man, standing, raising sail",99.0
+lid of vessel,1,1,0.0,"Lid of vessel, grotesque head (Bes?)",99.0
+linen rag,1,1,0.0,Linen rag,99.0
+linen painted,1,1,0.0,linen painted,99.1
+1 round half bead,1,1,0.0,1 round half bead,99.1
+limb with garment selvage,1,1,0.0,Limb with garment selvage,99.1
+limb with garment fringe,1,1,0.0,"Limb with garment fringe, pleating",99.1
+limb with garment edge,1,1,0.0,Limb with garment edge,99.1
+limb with garment,1,1,0.0,"Limb with garment, pleating",99.1
+lid of amulet holder,1,0,0.0,Lid of amulet holder,99.1
+male head with a short wig,1,1,0.0,"Male Head with a Short Wig, Possibly Pehenptah",99.1
+libation vessel stopper,1,1,0.0,"Libation Vessel stopper (Heset Vase), Thutmose IV",99.1
+libation jar with lid,1,1,0.0,Libation jar with lid,99.1
+libation,1,1,0.0,"Libation, hes, Amenemhat",99.1
+leopard's head unit from girdle,1,0,0.0,Leopard's head unit from girdle,99.1
+leopard's head from priest's robe,1,1,0.0,Leopard's Head from Priest's Robe,99.1
+lentoid flask,1,1,0.0,Lentoid flask,99.1
+lentoid bead,1,1,0.0,Lentoid Bead,99.1
+linen tape,1,0,0.0,"Linen tape, patterned",99.1
+linen thread ball,1,1,0.0,Linen thread ball,99.1
+linen with ink mark,1,1,0.0,Linen with ink mark,99.1
+lion figure,1,1,0.0,Lion figure,99.1
+male head,1,1,0.0,"Male Head, Probably from a Serving Statue",99.1
+malachite from 25.3.95a,1,1,0.0,malachite from 25.3.95a,99.1
+malachite,1,1,100.0,Malachite fragments (3),99.1
+magic rod segment: lion,1,0,0.0,Magic rod segment: lion,99.1
+magic rod segment,1,1,0.0,"Magic rod segment, fragmentary",99.1
+magic object,1,1,0.0,"Magic object, lotus",99.1
+magic,1,1,0.0,"Magic, knife",99.1
+macehead probably,1,1,0.0,Macehead probably; model?,99.1
+mace-head,1,1,0.0,Mace-head,99.2
+maat,1,0,0.0,Maat,99.2
+lower part of a shabti,1,1,0.0,"Lower part of a shabti, Merseneb",99.2
+lower left arm,1,1,0.0,"Lower left arm, Aten cartouches",99.2
+lotus flower amulet from a foundation deposit,1,1,0.0,Lotus flower amulet from a foundation deposit of Apries,99.2
+long-bladed axe,1,0,0.0,Long-bladed axe,99.2
+lion-headed goddess suckling the king,1,1,0.0,Lion-headed goddess suckling the king,99.2
+necklace inlay,1,1,0.0,Necklace inlay,99.2
+necklace of 1 carnelian disk and 6 shell beads,1,1,0.0,Necklace of 1 carnelian disk and 6 shell beads,99.2
+flask in the shape of two trussed geese,1,1,0.0,Flask in the shape of two trussed geese,99.2
+pair of sandals,1,0,0.0,Pair of Sandals,99.2
+part of a sistrum,1,0,0.0,Part of a sistrum,99.2
+part of a doorjamb,1,1,0.0,part of a doorjamb,99.2
+papyrus scepter amulet with falcon head,1,0,0.0,Papyrus scepter amulet with falcon head,99.2
+papyrus funerary,1,1,0.0,"Papyrus funerary, Book of the Dead, Scribe Roy",99.2
+panel from a hathor column,1,1,0.0,Panel from a Hathor Column,99.2
+panel,1,1,0.0,"Panel, crouching figure, key",99.2
+palette and tablet,1,1,0.0,"Palette and tablet, scribe",99.2
+painting on mud plaster,1,1,0.0,Painting on mud plaster,99.2
+part of necklace,1,1,0.0,Part of necklace,99.2
+paint pot,1,1,0.0,"Paint pot, blue paint",99.2
+paint pigment,1,0,0.0,"Paint pigment, red ochre cake",99.2
+paint dish,1,1,100.0,Paint dish fragment,99.2
+paint,1,1,0.0,"Paint, grinding slab",99.2
+p polisher,1,1,0.0,P Polisher,99.2
+owl amulet,1,0,0.0,Owl (?) amulet,99.2
+ovoid plaque,1,1,0.0,Ovoid plaque,99.2
+part of hoe or plow,1,1,0.0,Part of hoe or plow?,99.2
+part of striped bead,1,1,0.0,Part of striped bead,99.2
+necklace of 46 spherical,1,1,0.0,"Necklace of 46 spherical, 1 barrel, and 2 cylindrical beads",99.2
+pendant section,1,1,0.0,"Pendant section, Hathor head (?)",99.2
+plaque amulet,1,1,0.0,plaque amulet,99.3
+pillar or stela,1,1,0.0,"(Back?) pillar or stela, first cartouche of the Aten",99.3
+pick model,1,1,0.0,Pick model,99.3
+pick handle,1,1,0.0,Pick handle,99.3
+photograph,1,0,0.0,photograph; Deir el Bahri; excavations,99.3
+periwinkle shells,1,1,0.0,Periwinkle shells,99.3
+pendants: nefer,1,1,0.0,"Pendants: nefer, flies, crocodile, cornflower",99.3
+pendant petal,1,1,0.0,Pendant petal,99.3
+partial shu amulet,1,1,0.0,Partial Shu Amulet,99.3
+pendant medallion,1,1,0.0,"Pendant medallion, Horus",99.3
+pendant disk,1,1,0.0,"Pendant disk, pierced",99.3
+pen case,1,1,0.0,Pen case (?),99.3
+pectoral with scarab,1,0,0.0,pectoral with scarab,99.3
+pebbles,1,1,0.0,Pebbles,99.3
+pear-shaped pendant,1,0,0.0,Pear-shaped pendant,99.3
+pataikos amulet,1,1,0.0,Pataikos Amulet,99.3
+overseer shabti of the chantress of amun,1,1,0.0,Overseer Shabti of the Chantress of Amun Hatshepsut,99.3
+outer coffin,1,1,0.0,"Outer coffin, Singer of Amun-Re, Henettawy F; D21-Nested-Coffins",99.3
+osiris,1,1,0.0,Osiris,99.3
+nephthys,1,0,0.0,"Nephthys, inscribed for Mereskhonsu",99.3
+of iron from a foundation deposit,1,1,100.0,Fragment of iron from a foundation deposit of Apries,99.3
+octodrachm,1,1,0.0,"Octodrachm, Arsinoe II",99.3
+objects from theban tomb mma 840,1,1,0.0,Objects from Theban Tomb MMA 840,99.3
+obje,1,0,0.0,Obje,99.3
+notched piece of bone,1,1,0.0,Notched piece of bone,99.3
+nose and lips,1,1,0.0,Akhenaten nose and lips,99.3
+net,1,1,100.0,Net fragment,99.3
+nemes,1,1,0.0,"Nemes, 3 surfaces",99.3
+or prostrate foot,1,1,0.0,Akhenaten or Nefertiti prostrate foot,99.4
+nefertum amulet,1,1,0.0,"Nefertum amulet, string",99.4
+nefer pendants,1,1,0.0,nefer pendants,99.4
+necklace pendants,1,0,0.0,"Necklace pendants, ram's heads",99.4
+necklace ornament,1,1,0.0,Necklace ornament,99.4
+necklace of spheroid beads,1,0,0.0,Necklace of spheroid beads,99.4
+necklace of ring beads,1,0,0.0,Necklace of ring beads,99.4
+necklace of cornflower beads found with jewelry,1,1,0.0,Necklace of cornflower beads found with jewelry of Queen Tawosret,99.4
+of magic knife,1,1,100.0,Fragment of magic knife,99.4
+of metal from a foundation deposit,1,1,100.0,Fragment of metal from a foundation deposit of Apries,99.4
+of pendant,1,0,100.0,Fragment of pendant,99.4
+of relief with part of inscription,1,1,100.0,Fragment of relief with part of inscription,99.4
+or exposed sole of foot,1,1,0.0,Akhenaten or Nefertiti exposed sole of foot,99.4
+or big toe of prostrate foot,1,1,0.0,Akhenaten or Nefertiti big toe of prostrate foot (?),99.4
+openwork shawl,1,1,0.0,Openwork shawl,99.4
+onuris,1,1,0.0,Onuris,99.4
+one of string,1,1,100.0,One fragments of string,99.4
+ointment jar lid,1,1,0.0,"Ointment jar lid, foundation deposit",99.4
+ointment bowl,1,0,0.0,"Ointment bowl, baboons",99.4
+ointment bottle,1,1,0.0,Ointment bottle,99.4
+oil jar,1,1,0.0,Oil jar,99.4
+offering table with arm,1,1,0.0,Offering table with arm,99.4
+offering pot,1,1,0.0,Model offering pot,99.4
+offering dish,1,1,0.0,"Offering Dish, Senebtisi",99.4
+of weight,1,1,100.0,"Fragment of weight, Neferu-sherit",99.4
+of shallow strainer,1,1,100.0,Fragment of shallow strainer,99.4
+of scribal palette with names,1,1,100.0,Fragment of scribal palette with names of Amenemhat II,99.4
+leg,1,1,0.0,"Leg (?), with pleated garment",99.4
+left upper arm,1,1,0.0,"Left upper arm, Aten cartouches",99.4
+left side of a statuette,1,1,0.0,"Left Side of a Statuette, Probably a Nude Male",99.5
+harness,1,1,100.0,"Harness fragments, Amenhotep III, and of other leather objects",99.5
+head and shoulder of a man from a group that showed him with his wife,1,1,0.0,Head and shoulder of a man from a group that showed him with his wife,99.5
+head and chest of a shabti figure,1,1,0.0,Head and chest of a shabti figure,99.5
+head amulet,1,1,0.0,"Head amulet, ram or Hathor ? check date and identification !!",99.5
+hathor head from a clapper,1,0,0.0,"Hathor head from a clapper, musician ""beloved by Mut , Lady of Isheru""",99.5
+hathor emblem from a sistrum,1,1,0.0,Hathor emblem from a sistrum,99.5
+hathor amulet,1,0,0.0,Hathor Amulet,99.5
+harpokrates amulet,1,0,0.0,Harpokrates Amulet,99.5
+hapy,1,1,0.0,"Hapy, son of Horus",99.5
+head from a figure of osiris,1,1,0.0,Head from a figure of Osiris,99.5
+hanging,1,1,0.0,"Hanging, Euthenia in a Garden",99.5
+hands offering,1,1,0.0,"Hands offering, Aten cartouches",99.5
+handle of aegis,1,0,0.0,Handle of Aegis?,99.5
+hand casting incense,1,1,0.0,"Hand casting incense (?), offering pile",99.5
+hair locks,1,1,0.0,Hair locks,99.5
+group of jewelry elements: 6 rosettes,1,1,0.0,Group of jewelry elements: 6 rosettes; 1 terminal; 5 trapezoids,99.5
+group of 9 monochrome rods,1,0,0.0,"Group of 9 monochrome rods, inlays, and strips",99.5
+head and upper torso of a seated official,1,1,0.0,Head and Upper Torso of a Seated Official,99.5
+head from an amulet of harpokrates,1,0,0.0,"Head from an amulet of Harpokrates, child god",99.5
+left side of a nude female with a tripartite wig,1,1,0.0,Left Side of a Nude Female with a Tripartite Wig,99.5
+head of a man of nubian descent,1,1,0.0,Head of a Man of Nubian Descent,99.5
+head of tiye,1,1,0.0,"Head of Tiye, human remains",99.5
+head of beared figure,1,1,0.0,Head of beared figure,99.5
+head of amun with inlaid eyes,1,1,0.0,Head of Amun with inlaid eyes,99.5
+head of akhenateni,1,1,0.0,"Head of Akhenateni, Eye Fragment",99.5
+head of a statue,1,1,0.0,Head of a statue of Arsinoe II,99.5
+head of a shabti,1,1,0.0,Head of a Shabti,99.5
+head of a ptolemaic queen,1,1,0.0,"Head of a Ptolemaic Queen, Possibly Berenike II",99.5
+head of a male figure,1,1,0.0,Head of a Male Figure,99.6
+head from the figure of an official,1,1,0.0,Head from the figure of an official,99.6
+head of a mace,1,1,0.0,Head of a mace,99.6
+head of a king,1,1,0.0,"Head of a King, Probably Khafre, Wearing the White Crown",99.6
+head of a harpokrates with a blue crown and sidelock,1,1,0.0,Head of a Harpokrates with a Blue Crown and Sidelock,99.6
+head of a goddess,1,0,0.0,Head of a goddess,99.6
+head of a fourth dynasty king in a white crown,1,1,0.0,Head of a Fourth Dynasty King in a White Crown,99.6
+head of a figure of amun-min,1,0,0.0,Head of a figure of Amun-Min,99.6
+head of a cow goddess,1,0,0.0,Head of a Cow Goddess (Hathor or Mehetweret),99.6
+graffito,1,1,0.0,Graffito,99.6
+gold foil on wrist,1,1,0.0,"gold foil on wrist, bracelet?",99.6
+goblet,1,1,100.0,"Goblet fragment, heb-sed",99.6
+forearm against support,1,1,0.0,"Forearm against support, Aten cartouche",99.6
+frame,1,1,0.0,Frame,99.6
+foundation deposit. plaque,1,1,0.0,"Foundation Deposit. plaque, Rectangular",99.6
+foundation deposit pit,1,1,0.0,"Foundation Deposit Pit, Hatshepsut",99.6
+foundation deposit element,1,1,0.0,Foundation Deposit element,99.6
+foundation deposit amulet,1,1,0.0,"Foundation Deposit amulet, grain of wheat or barley",99.6
+forepart of a reclining lion,1,0,0.0,Forepart of a reclining lion,99.6
+forearm of bent arm,1,1,0.0,"Forearm of bent arm, Aten cartouches, hand of Aten ray",99.6
+foot and leg? neck and chest,1,1,0.0,Foot and leg? neck and chest?,99.6
+globular jar,1,1,0.0,Globular Jar of King Merneferre Aya,99.6
+food case,1,1,0.0,"Food case, goose, preserved meat, mummy",99.6
+folding bed,1,1,0.0,Model folding bed,99.6
+fly or locust amulet,1,0,0.0,Fly or locust amulet,99.6
+flower bouquet,1,1,0.0,Flower bouquet,99.6
+flower,1,1,0.0,"Flower, boss, stud",99.6
+floral ornament,1,1,0.0,Floral ornament; rosettes,99.6
+float,1,1,0.0,Model float,99.7
+from the sarcophagus of usermaatre,1,0,100.0,"Fragment from the sarcophagus of Usermaatre, son of Djedkhonsuefankh",99.7
+funerary,1,1,100.0,"fragment. funerary, Coffin Texts",99.7
+funerary broad collar with falcon head terminals,1,1,0.0,Funerary broad collar with falcon head terminals,99.7
+funerary pectoral in the shape of a vulture,1,1,0.0,Funerary pectoral in the shape of a vulture,99.7
+glazing support,1,1,0.0,Glazing support,99.7
+glass strips,1,0,0.0,Glass strips (31),99.7
+glass plaque or wall tessera,1,0,0.0,Glass plaque or wall tessera,99.7
+glass cone,1,1,0.0,Glass Cone,99.7
+girl,1,1,0.0,"girl, nude, sidelock, short curled wig",99.7
+girdle elements,1,1,0.0,"Girdle elements, wallet beads, spacers",99.7
+geometric pendant,1,0,0.0,Geometric pendant,99.7
+gazelle,1,1,0.0,"Gazelle, Ankhshepenwepet",99.7
+garment pleats,1,1,0.0,Garment pleats,99.7
+garland,1,1,0.0,"Garland, Nauny",99.7
+game piece with lion head,1,0,0.0,Game piece with lion head,99.7
+galena,1,1,0.0,Galena,99.7
+furniture peg,1,1,0.0,Furniture peg,99.7
+furniture inlay,1,1,0.0,Furniture inlay (?),99.7
+furniture attachment,1,1,0.0,"Furniture attachment, papyrus column",99.7
+head probably of a man sitting cross-legged in long cloak,1,1,0.0,Head probably of a man sitting cross-legged in long cloak,99.7
+heart amulet,1,1,0.0,"Heart Amulet, Maatkare",99.7
+hedgehog,1,1,0.0,"hedgehog, Thutmose III",99.7
+kiln supports,1,1,0.0,Kiln supports (3),99.7
+kohl jar rim and lid,1,1,0.0,Kohl jar rim and lid,99.7
+kohl jar and lid,1,0,0.0,Kohl Jar and Lid,99.7
+kohl container,1,1,0.0,"Kohl container, Bes",99.7
+knot,1,1,0.0,Model Knot,99.7
+knife or razor handle,1,1,0.0,"Knife or razor handle, Herakles",99.7
+knife end,1,1,0.0,Knife end,99.7
+knee with male garment,1,1,0.0,Knee with male garment,99.8
+jug and lid,1,1,0.0,"Jug and lid, ox head",99.8
+jar rim,1,1,0.0,Jar rim,99.8
+joint,1,1,0.0,"Joint, knee?",99.8
+jewelry plaque,1,1,0.0,"Jewelry plaque, Aten cartouche",99.8
+jewelry element in the shape of a star,1,1,0.0,Jewelry element in the shape of a star,99.8
+jewelry element in the shape of a horn,1,1,0.0,Jewelry element in the shape of a horn,99.8
+javelin head,1,1,0.0,Javelin head,99.8
+javelin,1,1,0.0,"Javelin, but end",99.8
+jar with multiprofile neck,1,1,0.0,Jar with multiprofile neck,99.8
+kohl jar with a separate neck and lid,1,1,0.0,Kohl jar with a separate neck and lid,99.8
+kohl pot stand,1,1,0.0,Kohl pot stand,99.8
+kohl stick/cosmetic spoon combination,1,0,0.0,Kohl stick/cosmetic spoon combination,99.8
+kohl tube and stick,1,1,0.0,Kohl tube and stick,99.8
+left shoulder and chest,1,1,0.0,"Left shoulder and chest, cartouches of Aten",99.8
+left male breast from statue,1,1,0.0,"Left male breast from statue, Aten cartouches",99.8
+left hand and arm,1,1,0.0,"Left hand and arm, Aten cartouches, stela",99.8
+left arm,1,1,0.0,"Left arm, Aten cartouche traces",99.8
+left ankle,1,1,0.0,Left ankle,99.8
+leather bundle,1,1,0.0,Leather bundle,99.8
+large sealed storage jar,1,1,0.0,Large Sealed Storage Jar,99.8
+large architectural element,1,1,0.0,large architectural element,99.8
+lapis barrel bead,1,1,0.0,lapis barrel bead,99.8
+lamp wick holder,1,1,0.0,Lamp wick holder,99.8
+lamp or lid,1,1,0.0,Lamp or lid (?),99.9
+label,1,1,0.0,"Label, bundle of arrows",99.9
+kohl tube with the names and his daughter,1,1,0.0,Kohl Tube with the names of Amenhotep III and his daughter Sitamun,99.9
+kohl tube held by a dwarf,1,0,0.0,Kohl Tube Held by a Dwarf,99.9
+kohl tube bundle,1,1,0.0,Kohl tube bundle,99.9
+jar special exhibition,1,1,0.0,"Jar Special Exhibition, MMA, Jar",99.9
+jar and food contents,1,0,0.0,Jar and food contents,99.9
+hellenistic head,1,1,0.0,"Hellenistic head, boss",99.9
+human head seal,1,1,0.0,Human head seal,99.9
+implement,1,1,0.0,Implement,99.9
+imiut fetish,1,1,0.0,Imiut Fetish,99.9
+imhotep,1,0,0.0,"Imhotep, seated, pillar",99.9
+ib amulet,1,1,0.0,ib (heart) amulet,99.9
+human remains: right tibia? child,1,0,0.0,"Human remains: right tibia? child?, human remains",99.9
+human remains from the coffin,1,1,0.0,Human remains from the coffin of Ahmose,99.9
+human headed amulet,1,0,0.0,Human headed amulet (bird?),99.9
+horus amulet in the shape of a falcon with the double crown,1,1,0.0,Horus amulet in the shape of a falcon with the double crown,99.9
+ivory tag,1,1,0.0,"ivory tag, Den",99.9
+hollow-base,1,1,0.0,"Hollow-Base, Projectile Point",99.9
+hm scepter,1,1,0.0,Hm scepter,99.9
+hippopotamus seal,1,1,0.0,Hippopotamus Seal,99.9
+hippopotamus figurine,1,1,0.0,Hippopotamus figurine,99.9
+hinged cuff bracelet with name on the inside,1,1,0.0,Hinged cuff bracelet with name of Thutmose III on the inside,99.9
+herakles,1,0,0.0,"Herakles, head",99.9
+helmet,1,1,0.0,"Helmet, ceremonial",99.9
+incense burner,1,1,0.0,"Incense burner, chain",99.9
+indeterminate objects,1,1,0.0,Indeterminate objects (5),99.9
+ink saucer,1,1,0.0,Ink saucer,99.9
+ink well in box shape,1,1,0.0,Ink well in box shape,99.9
+ivory tab,1,1,0.0,"ivory tab, Den",99.9
+isis nursing horus,1,0,0.0,Isis nursing Horus,99.9
+isis amulet,1,1,0.0,Isis amulet,100.0
+iron plaque,1,1,0.0,Iron plaque,100.0
+insert,1,0,0.0,"Insert, man's head",100.0
+inscribed support,1,1,100.0,"Inscribed support fragments, Aten cartouches",100.0
+inscribed corner element,1,1,0.0,"Inscribed corner element, Aten cartouche",100.0
+inscribed balustrade or stela element,1,1,0.0,"Inscribed balustrade or stela element, Aten cartouches",100.0
+inscribed ball bead,1,1,0.0,Inscribed ball bead,100.0
+innermost lid,1,1,0.0,Innermost lid of Menkheperre,100.0
+inlay from coffin,1,1,0.0,Inlay from coffin,100.0
+inlay figure of crocodile headed god,1,0,0.0,Inlay figure of crocodile headed god,100.0
+inlay element,1,1,0.0,Inlay element,100.0
+inlaid rosette,1,1,0.0,Inlaid rosette,100.0
+inlaid pendant,1,1,0.0,inlaid pendant,100.0
+yoke,1,1,0.0,Yoke,100.0

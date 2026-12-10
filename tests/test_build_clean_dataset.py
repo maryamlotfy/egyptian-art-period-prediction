@@ -28,3 +28,18 @@ def test_add_normalized_text_adds_columns_and_keeps_originals():
     assert result["object_name_clean"].tolist()[0] == "Sealing"
     assert set(summary.index) == set(TEXT_COLUMNS)
     assert summary.loc["Object Name", "distinct_keys_after"] == 2  # sealing, amulet
+
+
+def test_add_object_types():
+    from build_clean_dataset import OBJECT_TYPE_COLUMNS, add_object_types
+    data = pd.DataFrame({
+        "object_name_clean": ["Beads", "bead", "Relief fragment", "Head of Akhenaten", None],
+        "Reign": ["reign of Akhenaten", None, None, None, None],
+        "record_role": ["train", "train", "train", "excluded", "train"],
+    })
+    result, summary = add_object_types(data)
+    assert all(column in result.columns for column in OBJECT_TYPE_COLUMNS)
+    assert result["object_type"].tolist() == ["bead", "bead", "relief", "head", "unknown"]
+    assert summary.loc["bead", "n_records"] == 2
+    assert summary.loc["head", "n_train"] == 0
+    assert summary["cum_pct_train"].iloc[-1] == 100.0

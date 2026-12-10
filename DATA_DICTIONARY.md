@@ -61,3 +61,14 @@ after `normalize_text()`: HTML removed, whitespace and line breaks collapsed,
 dangling end separators removed, empty → missing. Capitalisation and the `|`
 multi-value separator are kept. Type: text (missing where the original was
 missing or blank).
+
+### Task 3.2 — object type
+
+| Column | Type | Meaning | Example |
+|---|---|---|---|
+| `object_type` | text | Kind of object from Object Name (lower-case, singular, no fragment/model words, no royal names); `unknown` if Object Name is missing | "Relief fragments (47)" → `relief` |
+| `object_is_fragment` | bool | Object Name says it is a fragment | True |
+| `object_is_model` | bool | Object Name says it is a model ("Model boat") | False |
+| `object_name_had_royal_name` | bool | A royal name was removed from the type (audit column, **not a feature**) | "Head of Akhenaten" → True |
+
+Counts and examples per type: `outputs/object_types.csv`.

@@ -5,8 +5,11 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
         new cleaned columns added by the Phase 3 tasks:
 
         * Task 3.1: ``<column>_clean`` for each column in :data:`TEXT_COLUMNS`.
+        * Task 3.2: ``object_type``, ``object_is_fragment``,
+          ``object_is_model``, ``object_name_had_royal_name``.
 
         ``outputs/text_normalization_summary.csv``: what Task 3.1 changed.
+        ``outputs/object_types.csv``: every object type with record counts.
 
 The script stops without writing if validation fails.
 
@@ -21,11 +24,20 @@ import pandas as pd
 
 from build_labeled_dataset import validate_labeled_dataset
 from config import OUTPUT_DIR, PROCESSED_DIR
+from object_types import extract_object_types
 from text_cleaning import normalize_column, text_change_summary
 
 LABELED_PATH = PROCESSED_DIR / "egyptian_labeled.csv"
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
 TEXT_SUMMARY_PATH = OUTPUT_DIR / "text_normalization_summary.csv"
+OBJECT_TYPES_PATH = OUTPUT_DIR / "object_types.csv"
+
+OBJECT_TYPE_COLUMNS: tuple[str, ...] = (
+    "object_type",
+    "object_is_fragment",
+    "object_is_model",
+    "object_name_had_royal_name",
+)
 
 # Free-text columns that later features may be built from (Phase 4 groups:
 # object type, material, size, find context, acquisition, title text).
@@ -77,6 +89,36 @@ def add_normalized_text(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]
     return result, summary
 
 
+def add_object_types(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Task 3.2: add the object type and its flags (see object_types.py).
+
+    Args:
+        data: The dataset after Task 3.1 (needs ``object_name_clean``).
+
+    Returns:
+        ``(result, summary)``: a copy with :data:`OBJECT_TYPE_COLUMNS` added,
+        and one row per object type with total and training record counts and
+        up to three example Object Names.
+    """
+    result = data.copy()
+    types = extract_object_types(data["object_name_clean"], data["Reign"])
+    for column in OBJECT_TYPE_COLUMNS:
+        result[column] = types[column]
+
+    is_train = result["record_role"] == "train"
+    summary = result.groupby("object_type").agg(
+        n_records=("object_type", "size"),
+        n_train=("record_role", lambda roles: int((roles == "train").sum())),
+        pct_fragment=("object_is_fragment", lambda s: round(100 * s.mean(), 1)),
+        examples=("object_name_clean",
+                  lambda s: " | ".join(s.dropna().drop_duplicates().head(3))),
+    ).sort_values("n_records", ascending=False)
+    summary["cum_pct_train"] = (
+        100 * summary["n_train"].cumsum() / int(is_train.sum())
+    ).round(1)
+    return result, summary
+
+
 def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[str]:
     """Check the cleaned dataset; return a list of problems (empty = valid).
 
@@ -94,6 +136,12 @@ def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[s
         invented = clean[name].notna() & labeled[column].isna()
         if invented.any():
             problems.append(f"{name}: {int(invented.sum())} values where original was missing")
+
+    for column in OBJECT_TYPE_COLUMNS:
+        if column not in clean.columns:
+            problems.append(f"missing column: {column}")
+    if "object_type" in clean.columns and clean["object_type"].isna().any():
+        problems.append("object_type has missing values (expected 'unknown' instead)")
     return problems
 
 
@@ -104,6 +152,16 @@ def main() -> None:
 
     clean, text_summary = add_normalized_text(labeled)
     logger.info("Task 3.1 text normalization:\n%s", text_summary.to_string())
+
+    clean, type_summary = add_object_types(clean)
+    train_types = type_summary[type_summary["n_train"] > 0]
+    logger.info("Task 3.2: %d object types (%d occur in training records); "
+                "fragments %d, models %d, royal names removed from %d names",
+                len(type_summary), len(train_types),
+                int(clean["object_is_fragment"].sum()), int(clean["object_is_model"].sum()),
+                int(clean["object_name_had_royal_name"].sum()))
+    logger.info("Most common object types:\n%s",
+                type_summary.head(15)[["n_records", "n_train", "cum_pct_train"]].to_string())
 
     problems = validate_clean_dataset(clean, labeled)
     if problems:
@@ -116,9 +174,11 @@ def main() -> None:
     clean.to_csv(CLEAN_PATH, index=False)
     OUTPUT_DIR.mkdir(exist_ok=True)
     text_summary.to_csv(TEXT_SUMMARY_PATH)
-    logger.info("Saved %s and %s",
+    type_summary.to_csv(OBJECT_TYPES_PATH)
+    logger.info("Saved %s, %s and %s",
                 CLEAN_PATH.relative_to(PROCESSED_DIR.parent),
-                TEXT_SUMMARY_PATH.relative_to(OUTPUT_DIR.parent))
+                TEXT_SUMMARY_PATH.relative_to(OUTPUT_DIR.parent),
+                OBJECT_TYPES_PATH.relative_to(OUTPUT_DIR.parent))
 
 
 if __name__ == "__main__":
