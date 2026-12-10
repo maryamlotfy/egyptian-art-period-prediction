@@ -226,6 +226,85 @@ RANGE_CHECK_LABEL_GROUPS: tuple[str, ...] = (
 )
 
 
+# Decisions (Task 2.4, approved by the student on 2026-12-10), based on the
+# grouped-CV fold simulation in analyze_rare_classes.py:
+# * Paleolithic (45 records, 93% from one lot) and Neolithic (111) are merged
+#   into one "Prehistoric" class (156 records, 13 lots, present in every fold).
+# * Late Antique (6) and Islamic Period (26, 96% from one lot) are excluded:
+#   too few records and outside the main chronological scope.
+# * First Intermediate Period (61; as few as 7 test records per fold) is kept
+#   out of training and analysed separately: which period does the trained
+#   model assign these objects to?
+# * Parallel cultures (Nubian, Levantine) stay out (already not a training
+#   label group).
+CLASS_MERGES: dict[str, str] = {
+    "Paleolithic": "Prehistoric",
+    "Neolithic": "Prehistoric",
+}
+EXCLUDED_ERAS: tuple[str, ...] = ("Late Antique", "Islamic Period")
+SEPARATE_ANALYSIS_ERAS: tuple[str, ...] = ("First Intermediate Period",)
+
+# The final classification target, in chronological order (11 classes).
+CLASSES: tuple[str, ...] = (
+    "Prehistoric",
+    "Predynastic",
+    "Early Dynastic",
+    "Old Kingdom",
+    "Middle Kingdom",
+    "Second Intermediate Period",
+    "New Kingdom",
+    "Third Intermediate Period",
+    "Late Period",
+    "Ptolemaic Period",
+    "Roman Period",
+)
+
+# What each record is used for.
+RECORD_ROLES: tuple[str, ...] = ("train", "range_check", "separate_analysis", "excluded")
+
+
+def class_label(major_period: str | None) -> str | None:
+    """Return the classification class of an era, or None if it has none.
+
+    Applies :data:`CLASS_MERGES`; excluded and separately analysed eras get
+    no class.
+
+    Example:
+        >>> class_label("Neolithic")
+        'Prehistoric'
+        >>> class_label("Islamic Period") is None
+        True
+    """
+    if major_period is None:
+        return None
+    merged = CLASS_MERGES.get(major_period, major_period)
+    return merged if merged in CLASSES else None
+
+
+def assign_record_role(label_group: str, major_period: str | None) -> str:
+    """Decide how a record is used, combining the Task 2.3 and 2.4 decisions.
+
+    Args:
+        label_group: Output of :func:`assign_label_group`.
+        major_period: The record's era (None unless single era).
+
+    Returns:
+        One of :data:`RECORD_ROLES`:
+
+        * ``train``: certain single-era label in one of :data:`CLASSES`.
+        * ``range_check``: multi-era, uncertain or open-ended label.
+        * ``separate_analysis``: certain First Intermediate Period records.
+        * ``excluded``: copies, undated, parallel cultures, excluded eras.
+    """
+    if label_group in TRAINING_LABEL_GROUPS:
+        if major_period in SEPARATE_ANALYSIS_ERAS:
+            return "separate_analysis"
+        return "train" if class_label(major_period) is not None else "excluded"
+    if label_group in RANGE_CHECK_LABEL_GROUPS:
+        return "range_check"
+    return "excluded"
+
+
 def assign_label_group(mapping: dict) -> str:
     """Split records by how trustworthy their period label is.
 

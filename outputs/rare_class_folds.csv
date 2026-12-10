@@ -1,0 +1,41 @@
+class,n_records,n_lots,top_lot_share,test_min,test_median,test_max,folds_with_zero,scenario
+Paleolithic,45,3,0.93,0,1.0,42,6,as_mapped
+Neolithic,111,11,0.36,10,14.0,41,0,as_mapped
+Predynastic,652,57,0.13,130,130.0,131,0,as_mapped
+Early Dynastic,371,48,0.22,66,72.0,86,0,as_mapped
+Old Kingdom,555,94,0.24,99,100.0,156,0,as_mapped
+First Intermediate Period,61,19,0.48,7,8.0,31,0,as_mapped
+Middle Kingdom,4770,158,0.23,864,900.0,1202,0,as_mapped
+Second Intermediate Period,570,47,0.23,91,115.0,140,0,as_mapped
+New Kingdom,12031,392,0.13,2406,2406.0,2407,0,as_mapped
+Third Intermediate Period,1357,101,0.4,121,169.0,570,0,as_mapped
+Late Period,1747,172,0.14,349,349.0,350,0,as_mapped
+Ptolemaic Period,531,112,0.31,89,91.0,169,0,as_mapped
+Roman Period,711,95,0.37,106,112.0,271,0,as_mapped
+Late Antique,6,5,0.33,1,1.0,2,0,as_mapped
+Islamic Period,26,2,0.96,0,0.0,25,9,as_mapped
+Prehistoric,156,13,0.27,16,36.0,42,0,prehistoric_merged
+Predynastic,652,57,0.13,130,130.0,131,0,prehistoric_merged
+Early Dynastic,371,48,0.22,65,74.0,86,0,prehistoric_merged
+Old Kingdom,555,94,0.24,99,100.0,156,0,prehistoric_merged
+First Intermediate Period,61,19,0.48,7,8.0,31,0,prehistoric_merged
+Middle Kingdom,4770,158,0.23,868,899.0,1202,0,prehistoric_merged
+Second Intermediate Period,570,47,0.23,91,115.0,140,0,prehistoric_merged
+New Kingdom,12031,392,0.13,2406,2406.0,2407,0,prehistoric_merged
+Third Intermediate Period,1357,101,0.4,124,167.0,571,0,prehistoric_merged
+Late Period,1747,172,0.14,349,349.0,350,0,prehistoric_merged
+Ptolemaic Period,531,112,0.31,90,91.0,169,0,prehistoric_merged
+Roman Period,711,95,0.37,107,112.0,271,0,prehistoric_merged
+Late Antique,6,5,0.33,1,1.0,2,0,prehistoric_merged
+Islamic Period,26,2,0.96,0,0.0,25,9,prehistoric_merged
+Prehistoric,156,13,0.27,17,36.0,42,0,final_classes
+Predynastic,652,57,0.13,130,130.0,131,0,final_classes
+Early Dynastic,371,48,0.22,70,71.0,85,0,final_classes
+Old Kingdom,555,94,0.24,100,100.0,154,0,final_classes
+Middle Kingdom,4770,158,0.23,874,887.0,1197,0,final_classes
+Second Intermediate Period,570,47,0.23,92,114.0,141,0,final_classes
+New Kingdom,12031,392,0.13,2406,2406.0,2407,0,final_classes
+Third Intermediate Period,1357,101,0.4,134,158.0,568,0,final_classes
+Late Period,1747,172,0.14,349,349.0,350,0,final_classes
+Ptolemaic Period,531,112,0.31,91,92.0,165,0,final_classes
+Roman Period,711,95,0.37,109,112.0,267,0,final_classes

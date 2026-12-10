@@ -24,7 +24,14 @@ import logging
 import pandas as pd
 
 from config import OUTPUT_DIR, PROCESSED_DIR
-from period_mapping import ERA_INDEX, LABEL_GROUPS, assign_label_group, map_period
+from period_mapping import (
+    ERA_INDEX,
+    LABEL_GROUPS,
+    assign_label_group,
+    assign_record_role,
+    class_label,
+    map_period,
+)
 
 SUBSET_PATH = PROCESSED_DIR / "met_egyptian_raw_subset.csv"
 
@@ -60,12 +67,18 @@ def add_label_columns(met: pd.DataFrame) -> pd.DataFrame:
 
     Returns:
         A copy of ``met`` with the ``map_period`` columns, ``label_group``,
+        ``class_label`` (the classification target, Task 2.4),
+        ``record_role`` (train / range_check / separate_analysis / excluded),
         ``span_width`` (eras between start and end; 0 for a single era),
         ``date_span`` (End − Begin date, years) and ``object_type``.
     """
     mapped = {raw: map_period(raw) for raw in met["Period"].unique()}
     for row in mapped.values():
         row["label_group"] = assign_label_group(row)
+        row["record_role"] = assign_record_role(row["label_group"], row["major_period"])
+        row["class_label"] = (
+            class_label(row["major_period"]) if row["record_role"] == "train" else None
+        )
     labels = pd.DataFrame([mapped[raw] for raw in met["Period"]], index=met.index)
     result = pd.concat([met, labels], axis=1)
     has_eras = result["era_start"].notna()

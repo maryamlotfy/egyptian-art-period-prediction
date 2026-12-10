@@ -1,0 +1,5 @@
+era,n_records,top_object_types,top_media,top_lots
+Paleolithic,45,"{'tool': 39, 'core': 3, 'flake tool': 2, 'knife': 1}",{'flint': 45},"{'06.322': 42, '25.10': 2, '07.228': 1}"
+First Intermediate Period,61,"{'relief fragment': 18, 'relief': 11, 'design amulet': 9, 'stela': 7, 'seal': 4}","{'limestone': 34, 'limestone, paint': 4, 'steatite': 4, 'faience': 2, 'steatite, glazed': 2}","{'98.4': 29, '26.7': 6, '10.130': 4}"
+Late Antique,6,"{'ostracon': 2, 'relief': 1, 'bracelet': 1, 'vase fragment': 1, 'bottle': 1}","{'limestone, paint': 1, 'glass, palm fiber': 1, 'bone (?)': 1, 'pottery, ink': 1, 'limestone, ink': 1}","{'10.130': 2, '23.3': 1, '14.4': 1}"
+Islamic Period,26,"{'beads': 17, 'necklace': 7, 'string of beads': 1, 'vase': 1}","{'glass': 25, 'transparent green glass': 1}","{'10.130': 25, '98.4': 1}"

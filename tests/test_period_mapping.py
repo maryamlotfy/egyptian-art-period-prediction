@@ -189,3 +189,55 @@ def test_training_and_range_check_groups_do_not_overlap():
     )
     assert not set(TRAINING_LABEL_GROUPS) & set(RANGE_CHECK_LABEL_GROUPS)
     assert set(TRAINING_LABEL_GROUPS) | set(RANGE_CHECK_LABEL_GROUPS) <= set(LABEL_GROUPS)
+
+
+# --- Class decisions (Task 2.4) ---------------------------------------------------
+
+from period_mapping import (  # noqa: E402
+    CLASS_MERGES, CLASSES, EXCLUDED_ERAS, SEPARATE_ANALYSIS_ERAS,
+    assign_record_role, class_label,
+)
+
+
+def test_every_era_has_exactly_one_fate():
+    """Each era must become a class, be excluded, or be analysed separately."""
+    for era in ERAS:
+        fates = [
+            class_label(era) is not None,
+            era in EXCLUDED_ERAS,
+            era in SEPARATE_ANALYSIS_ERAS,
+        ]
+        assert sum(fates) == 1, era
+
+
+def test_classes_are_in_chronological_order():
+    first_era = [next(e for e in ERAS if class_label(e) == c) for c in CLASSES]
+    assert first_era == sorted(first_era, key=ERAS.index)
+
+
+@pytest.mark.parametrize(
+    "raw, role, cls",
+    [
+        ("New Kingdom, Ramesside", "train", "New Kingdom"),
+        ("Neolithic Period", "train", "Prehistoric"),
+        ("Lower Paleolithic Period", "train", "Prehistoric"),
+        ("First Intermediate Period", "separate_analysis", None),
+        ("Islamic Period", "excluded", None),
+        ("Coptic Period", "excluded", None),
+        ("Meroitic Period", "excluded", None),
+        ("Original: New Kingdom", "excluded", None),
+        ("Late Period–Ptolemaic Period", "range_check", None),
+        ("Third Intermediate Period or later", "range_check", None),
+        ("First Intermediate Period?", "range_check", None),
+    ],
+)
+def test_record_roles(raw, role, cls):
+    mapping = map_period(raw)
+    result_role = assign_record_role(assign_label_group(mapping), mapping["major_period"])
+    assert result_role == role
+    if role == "train":
+        assert class_label(mapping["major_period"]) == cls
+
+
+def test_merges_only_point_to_real_classes():
+    assert set(CLASS_MERGES.values()) <= set(CLASSES)
