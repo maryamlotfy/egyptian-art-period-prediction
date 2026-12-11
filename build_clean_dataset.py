@@ -14,6 +14,8 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
           training records are ``modeling_role == "train"``.
         * Task 3.6: ``date_doubt_reason``; training records whose Object Date
           contradicts their class get ``modeling_role`` ``label_doubt``.
+        * Task 3.8: ``cv_group``, the cross-validation group (accession lot
+          with part suffixes removed; see accession.py).
 
         ``outputs/text_normalization_summary.csv``: what Task 3.1 changed.
         ``outputs/object_types.csv``: every object type with record counts.
@@ -22,6 +24,7 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
         ``outputs/dimension_parse_summary.csv``: parse status and value ranges.
         ``outputs/facsimiles.csv``: every detected facsimile, for review.
         ``outputs/label_doubts.csv``: training labels contradicted by their date.
+        ``outputs/cv_group_merges.csv``: lots merged into one cv_group.
 
 The script stops without writing if validation fails.
 
@@ -34,6 +37,7 @@ import sys
 
 import pandas as pd
 
+from accession import cv_group
 from build_labeled_dataset import validate_labeled_dataset
 from config import OUTPUT_DIR, PROCESSED_DIR
 from dates import DOUBT_REASONS, LABEL_DOUBT_ROLE, date_doubts
@@ -53,6 +57,7 @@ UNMATCHED_MATERIALS_PATH = OUTPUT_DIR / "material_unmatched_parts.csv"
 DIMENSION_SUMMARY_PATH = OUTPUT_DIR / "dimension_parse_summary.csv"
 FACSIMILES_PATH = OUTPUT_DIR / "facsimiles.csv"
 LABEL_DOUBTS_PATH = OUTPUT_DIR / "label_doubts.csv"
+CV_GROUP_MERGES_PATH = OUTPUT_DIR / "cv_group_merges.csv"
 
 OBJECT_TYPE_COLUMNS: tuple[str, ...] = (
     "object_type",
@@ -290,6 +295,29 @@ def add_date_checks(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return result, result.loc[reasons.notna(), columns]
 
 
+def add_cv_groups(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Task 3.8: add ``cv_group``, the group for grouped cross-validation.
+
+    Args:
+        data: Needs ``accession_lot`` and ``modeling_role``.
+
+    Returns:
+        ``(result, merges)``: a copy with ``cv_group`` added, and one row per
+        cv_group formed from more than one accession lot (the merged lots,
+        number of records and of training records).
+    """
+    result = data.copy()
+    result["cv_group"] = cv_group(result["accession_lot"])
+    lots_per_group = result.groupby("cv_group")["accession_lot"].nunique()
+    merged = result[result["cv_group"].isin(lots_per_group[lots_per_group > 1].index)]
+    merges = merged.groupby("cv_group").agg(
+        accession_lots=("accession_lot", lambda s: " | ".join(sorted(s.astype(str).unique()))),
+        n_records=("accession_lot", "size"),
+        n_train=("modeling_role", lambda s: int((s == "train").sum())),
+    )
+    return result, merges
+
+
 def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[str]:
     """Check the cleaned dataset; return a list of problems (empty = valid).
 
@@ -353,6 +381,15 @@ def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[s
         if changed.any():
             problems.append(f"modeling_role differs from record_role for "
                             f"{int(changed.sum())} non-facsimile records")
+    if "cv_group" not in clean.columns:
+        problems.append("missing column: cv_group")
+    else:
+        if clean["cv_group"].isna().any():
+            problems.append("cv_group has missing values")
+        groups_per_lot = clean.groupby("accession_lot")["cv_group"].nunique()
+        if (groups_per_lot > 1).any():
+            problems.append(f"{int((groups_per_lot > 1).sum())} accession lots split "
+                            "across cv_groups (cv_group may only merge lots)")
     if "primary_material" in clean.columns:
         no_medium_but_material = (labeled["Medium"].isna()
                                   & (clean["primary_material"] != "unknown"))
@@ -409,6 +446,13 @@ def main() -> None:
     logger.info("Training records after Task 3.6: %d",
                 int((clean["modeling_role"] == "train").sum()))
 
+    clean, merges = add_cv_groups(clean)
+    train = clean["modeling_role"] == "train"
+    logger.info("Task 3.8: %d accession lots -> %d cv_groups in training records; "
+                "%d cv_groups merge several lots:\n%s",
+                clean.loc[train, "accession_lot"].nunique(),
+                clean.loc[train, "cv_group"].nunique(), len(merges), merges.to_string())
+
     problems = validate_clean_dataset(clean, labeled)
     if problems:
         for problem in problems:
@@ -426,9 +470,10 @@ def main() -> None:
     dimension_summary.to_csv(DIMENSION_SUMMARY_PATH)
     facsimiles.to_csv(FACSIMILES_PATH, index=False)
     doubts.to_csv(LABEL_DOUBTS_PATH, index=False)
+    merges.to_csv(CV_GROUP_MERGES_PATH)
     saved = [CLEAN_PATH, TEXT_SUMMARY_PATH, OBJECT_TYPES_PATH, MATERIALS_PATH,
              UNMATCHED_MATERIALS_PATH, DIMENSION_SUMMARY_PATH, FACSIMILES_PATH,
-             LABEL_DOUBTS_PATH]
+             LABEL_DOUBTS_PATH, CV_GROUP_MERGES_PATH]
     logger.info("Saved %s", ", ".join(str(path.relative_to(PROCESSED_DIR.parent))
                                       for path in saved))
 

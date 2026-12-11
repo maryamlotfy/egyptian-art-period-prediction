@@ -39,7 +39,7 @@ the target. `accession_lot` is used only to group cross-validation folds.
 | `label_group` | category | how trustworthy the label is: `certain_single`, `uncertain_single`, `open_bound_single`, `multi_era`, `modern_or_copy`, `parallel_culture`, `undated` | `certain_single` |
 | `record_role` | category | what the record is used for: `train`, `range_check`, `separate_analysis`, `excluded` | `train` (Phase 3 refines it as `modeling_role`) |
 | `class_label` | category / empty | **the classification target**, one of 11 classes; filled only when `record_role = train` | `Prehistoric` (for a Neolithic record) |
-| `accession_lot` | text | first two parts of `Object Number` (provisional rule; see `accession.py`) | `30.8` |
+| `accession_lot` | text | first two parts of `Object Number` (Phase 2 rule; for cross-validation use `cv_group`, Task 3.8) | `30.8` |
 
 ### The 11 classes (`class_label`)
 
@@ -122,3 +122,11 @@ the original painting (for Phase 7 analysis only). Review list:
 `modeling_role` gains the value `label_doubt` (6 records). Review list:
 `outputs/label_doubts.csv`. **`Object Begin Date` / `Object End Date` are
 unreliable** (they often disagree with `Object Date`); use the text.
+
+### Task 3.8 — cross-validation groups
+
+| Column | Type | Meaning | Example ("11.165a") |
+|---|---|---|---|
+| `cv_group` | text | Group for grouped cross-validation: `accession_lot` with a part suffix removed, so the parts of one object share a group. **Use this, not `accession_lot`, from Phase 6 on.** | 11.165 |
+
+Merged lots are listed in `outputs/cv_group_merges.csv`.
