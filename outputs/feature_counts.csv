@@ -1,0 +1,6 @@
+group,block,fold_1,fold_2,fold_3,fold_4,fold_5
+A_material,material,49,44,51,48,50
+A_material,material_family,11,10,11,11,11
+A_material,contains,60,57,61,62,60
+A_material,n_materials,1,1,1,1,1
+A_material,TOTAL,121,112,124,122,122

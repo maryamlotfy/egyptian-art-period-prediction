@@ -130,3 +130,21 @@ unreliable** (they often disagree with `Object Date`); use the text.
 | `cv_group` | text | Group for grouped cross-validation: `accession_lot` with a part suffix removed, so the parts of one object share a group. **Use this, not `accession_lot`, from Phase 6 on.** | 11.165 |
 
 Merged lots are listed in `outputs/cv_group_merges.csv`.
+
+## Model features (Phase 4)
+
+Features are not stored as columns of a dataset: they are produced inside
+each cross-validation fold by the transformers in `features.py`. Output
+feature names have the form `block__value`. Actual counts per fold:
+`outputs/feature_counts.csv`; fold-1 list: `outputs/feature_names_fold1.csv`.
+
+### Group A — material (Task 4.1, `material_transformer`)
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `material` | `primary_material` | 0/1 | the primary material is this value (rare → `..._infrequent_sklearn`) | `material__primary_material_faience` |
+| `material_family` | `primary_material_family` | 0/1 | the primary material's family | `material_family__primary_material_family_stone` |
+| `contains` | `materials` | 0/1 | Medium names this material (several may be 1) | `contains__paint` |
+| `n_materials` | `n_materials` | integer | number of materials named | `n_materials__n_materials` |
+
+112–124 features depending on the fold.

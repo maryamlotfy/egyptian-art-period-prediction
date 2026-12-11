@@ -49,3 +49,10 @@ def require_raw_csv() -> Path:
             f"or set the {RAW_CSV_ENV_VAR} environment variable to its path."
         )
     return RAW_CSV_PATH
+
+# --- Reproducibility and validation settings (from Phase 4) ---
+# One seed for everything random (fold shuffling, models), so every run gives
+# the same folds and the same results.
+RANDOM_SEED: int = 42
+# Number of StratifiedGroupKFold folds (groups = the ``cv_group`` column).
+N_FOLDS: int = 5
