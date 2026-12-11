@@ -1,0 +1,55 @@
+column,pct_nan,pct_hidden,pct_missing_total,n_unique
+Department,0.0,0.0,0.0,1
+Repository,0.0,0.0,0.0,1
+Is Highlight,0.0,0.0,0.0,2
+Is Timeline Work,0.0,0.0,0.0,2
+Is Public Domain,0.0,0.0,0.0,2
+Geography Type,0.0,0.0,0.0,32
+Period,0.0,0.0,0.0,96
+Metadata Date,0.0,0.0,0.0,215
+Object Begin Date,0.0,0.0,0.0,377
+Object End Date,0.0,0.0,0.0,406
+Object Date,0.0,0.0,0.0,773
+Medium,0.0,0.0,0.0,1956
+Title,0.0,0.0,0.0,8383
+Object Number,0.0,0.0,0.0,23208
+Object ID,0.0,0.0,0.0,23208
+Link Resource,0.0,0.0,0.0,23208
+Country,0.1,0.0,0.1,14
+Object Name,0.1,0.0,0.1,8239
+Credit Line,0.6,0.0,0.6,609
+AccessionYear,1.3,0.0,1.3,133
+Dynasty,11.8,0.0,11.8,295
+Dimensions,20.0,0.6,20.6,12481
+Gallery Number,24.0,0.0,24.0,43
+Region,24.6,0.0,24.6,44
+Subregion,28.1,0.0,28.1,209
+Object Wikidata URL,28.8,0.0,28.8,16522
+Excavation,35.8,0.0,35.8,343
+Locale,38.9,0.1,39.0,733
+Reign,52.6,0.0,52.6,370
+Locus,72.7,0.2,72.9,1189
+Tags,84.0,0.0,84.0,490
+Tags Wikidata URL,84.0,0.0,84.1,486
+Tags AAT URL,84.0,0.2,84.2,484
+Culture,100.0,0.0,100.0,0
+Portfolio,100.0,0.0,100.0,0
+Artist Prefix,100.0,0.0,100.0,0
+Artist Suffix,100.0,0.0,100.0,0
+Artist Nationality,100.0,0.0,100.0,0
+Artist Gender,100.0,0.0,100.0,0
+City,100.0,0.0,100.0,0
+State,95.3,4.7,100.0,0
+County,100.0,0.0,100.0,0
+River,100.0,0.0,100.0,0
+Classification,100.0,0.0,100.0,0
+Rights and Reproduction,100.0,0.0,100.0,0
+Constituent ID,100.0,0.0,100.0,1
+Artist Role,100.0,0.0,100.0,1
+Artist Display Name,100.0,0.0,100.0,1
+Artist Display Bio,100.0,0.0,100.0,1
+Artist Alpha Sort,100.0,0.0,100.0,1
+Artist Begin Date,100.0,0.0,100.0,1
+Artist End Date,100.0,0.0,100.0,1
+Artist ULAN URL,100.0,0.0,100.0,1
+Artist Wikidata URL,100.0,0.0,100.0,1
