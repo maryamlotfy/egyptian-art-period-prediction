@@ -107,8 +107,18 @@ Summary: `outputs/dimension_parse_summary.csv`.
 | Column | Type | Meaning | Example ("Facsimile, Nakht (TT 52)", "Tempera on paper") |
 |---|---|---|---|
 | `is_facsimile` | bool | Modern painted copy of an ancient wall (rule in METHODOLOGY.md §3.5) | True |
-| `modeling_role` | text | `record_role`, except facsimiles get `facsimile`. **Use `modeling_role == "train"` to select training records from Phase 4 on.** | facsimile |
+| `modeling_role` | text | `record_role`, except facsimiles get `facsimile` and date-contradicted labels get `label_doubt` (Task 3.6). **Use `modeling_role == "train"` to select training records from Phase 4 on.** | facsimile |
 
 `record_role` and `class_label` are unchanged; a facsimile keeps the class of
 the original painting (for Phase 7 analysis only). Review list:
 `outputs/facsimiles.csv`.
+
+### Task 3.6 — date checks
+
+| Column | Type | Meaning | Example |
+|---|---|---|---|
+| `date_doubt_reason` | text / empty | For former training records only: `outside_class` (Object Date outside the class's range, METHODOLOGY.md §3.6) or `modern_date`; empty otherwise | outside_class |
+
+`modeling_role` gains the value `label_doubt` (6 records). Review list:
+`outputs/label_doubts.csv`. **`Object Begin Date` / `Object End Date` are
+unreliable** (they often disagree with `Object Date`); use the text.

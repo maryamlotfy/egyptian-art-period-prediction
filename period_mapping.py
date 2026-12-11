@@ -60,9 +60,12 @@ ERA_INDEX: dict[str, int] = {era: i for i, era in enumerate(ERAS)}
 # test the alternative.
 DEFAULT_KUSHITE_ERA: str = "Third Intermediate Period"
 
-# Conventional dynasty -> era assignment used by Egyptologists and the Met.
-# (Dynasty 11 began in the First Intermediate Period; it is assigned to the
-# Middle Kingdom here. It does not occur in any Period string.)
+# A conventional dynasty -> era assignment. (Dynasty 11 began in the First
+# Intermediate Period; it is assigned to the Middle Kingdom here.) Note: the
+# Met places Dynasty 13 in the (late) Middle Kingdom, not the Second
+# Intermediate Period (288 training records have Period "Middle Kingdom" with
+# Dynasty 13; Task 3.6). This does not affect any label: Dynasty 13 does not
+# occur in any Period string, and the Dynasty column itself is never mapped.
 _DYNASTY_ERA_RANGES: tuple[tuple[int, int, str], ...] = (
     (1, 2, "Early Dynastic"),
     (3, 8, "Old Kingdom"),

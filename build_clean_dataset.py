@@ -12,6 +12,8 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
         * Task 3.5: ``is_facsimile`` and ``modeling_role`` (``record_role``
           with facsimiles moved to the role ``facsimile``). From Phase 4 on,
           training records are ``modeling_role == "train"``.
+        * Task 3.6: ``date_doubt_reason``; training records whose Object Date
+          contradicts their class get ``modeling_role`` ``label_doubt``.
 
         ``outputs/text_normalization_summary.csv``: what Task 3.1 changed.
         ``outputs/object_types.csv``: every object type with record counts.
@@ -19,6 +21,7 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
         ``outputs/material_unmatched_parts.csv``: Medium parts not recognised.
         ``outputs/dimension_parse_summary.csv``: parse status and value ranges.
         ``outputs/facsimiles.csv``: every detected facsimile, for review.
+        ``outputs/label_doubts.csv``: training labels contradicted by their date.
 
 The script stops without writing if validation fails.
 
@@ -33,6 +36,7 @@ import pandas as pd
 
 from build_labeled_dataset import validate_labeled_dataset
 from config import OUTPUT_DIR, PROCESSED_DIR
+from dates import DOUBT_REASONS, LABEL_DOUBT_ROLE, date_doubts
 from dimensions import LINEAR_DIMENSIONS, PARSE_STATUSES, extract_dimensions
 from facsimiles import FACSIMILE_ROLE, detect_facsimiles, modeling_role
 from materials import MATERIALS, extract_materials, unmatched_parts
@@ -48,6 +52,7 @@ MATERIALS_PATH = OUTPUT_DIR / "materials.csv"
 UNMATCHED_MATERIALS_PATH = OUTPUT_DIR / "material_unmatched_parts.csv"
 DIMENSION_SUMMARY_PATH = OUTPUT_DIR / "dimension_parse_summary.csv"
 FACSIMILES_PATH = OUTPUT_DIR / "facsimiles.csv"
+LABEL_DOUBTS_PATH = OUTPUT_DIR / "label_doubts.csv"
 
 OBJECT_TYPE_COLUMNS: tuple[str, ...] = (
     "object_type",
@@ -226,7 +231,7 @@ def add_dimensions(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 FACSIMILE_COLUMNS: tuple[str, ...] = ("is_facsimile", "modeling_role")
-MODELING_ROLES: tuple[str, ...] = (*RECORD_ROLES, FACSIMILE_ROLE)
+MODELING_ROLES: tuple[str, ...] = (*RECORD_ROLES, FACSIMILE_ROLE, LABEL_DOUBT_ROLE)
 FACSIMILE_REVIEW_COLUMNS: tuple[str, ...] = (
     "Object Number", "Object Name", "Medium", "Period", "Artist Display Name",
     "accession_lot", "record_role", "class_label",
@@ -251,6 +256,38 @@ def add_facsimiles(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     result["modeling_role"] = modeling_role(data["record_role"], result["is_facsimile"])
     columns = [c for c in FACSIMILE_REVIEW_COLUMNS if c in result.columns]
     return result, result.loc[result["is_facsimile"], columns]
+
+
+LABEL_DOUBT_REVIEW_COLUMNS: tuple[str, ...] = (
+    "Object Number", "Object Name", "Period", "Dynasty", "Object Date",
+    "class_label", "date_doubt_reason",
+)
+
+
+def add_date_checks(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Task 3.6: move training records whose date contradicts the label.
+
+    Only records with ``modeling_role == "train"`` are judged (the others
+    have no class). Must run after :func:`add_facsimiles`.
+
+    Args:
+        data: Needs ``Object Date``, ``class_label`` and ``modeling_role``.
+
+    Returns:
+        ``(result, doubts)``: a copy with ``date_doubt_reason`` added (one of
+        ``dates.DOUBT_REASONS``, missing otherwise) and those records'
+        ``modeling_role`` set to ``label_doubt``; and the flagged records
+        for manual review. ``class_label`` is kept unchanged.
+    """
+    result = data.copy()
+    is_train = result["modeling_role"] == "train"
+    reasons = pd.Series(pd.NA, index=result.index, dtype="string")
+    reasons[is_train] = date_doubts(result.loc[is_train, "Object Date"],
+                                    result.loc[is_train, "class_label"])
+    result["date_doubt_reason"] = reasons
+    result.loc[reasons.notna(), "modeling_role"] = LABEL_DOUBT_ROLE
+    columns = [c for c in LABEL_DOUBT_REVIEW_COLUMNS if c in result.columns]
+    return result, result.loc[reasons.notna(), columns]
 
 
 def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[str]:
@@ -300,7 +337,19 @@ def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[s
         is_fac_role = clean["modeling_role"] == FACSIMILE_ROLE
         if not is_fac_role.equals(clean["is_facsimile"].astype(bool)):
             problems.append("modeling_role 'facsimile' does not match is_facsimile")
-        changed = ~is_fac_role & (clean["modeling_role"] != labeled["record_role"])
+        is_doubt = clean["modeling_role"] == LABEL_DOUBT_ROLE
+        if "date_doubt_reason" in clean.columns:
+            if not is_doubt.equals(clean["date_doubt_reason"].notna()):
+                problems.append("modeling_role 'label_doubt' does not match date_doubt_reason")
+            unknown_reasons = set(clean["date_doubt_reason"].dropna()) - set(DOUBT_REASONS)
+            if unknown_reasons:
+                problems.append(f"unknown date doubt reasons: {sorted(unknown_reasons)}")
+        else:
+            problems.append("missing column: date_doubt_reason")
+        if (is_doubt & (labeled["record_role"] != "train")).any():
+            problems.append("label_doubt given to a record that was not training")
+        changed = (~is_fac_role & ~is_doubt
+                   & (clean["modeling_role"] != labeled["record_role"]))
         if changed.any():
             problems.append(f"modeling_role differs from record_role for "
                             f"{int(changed.sum())} non-facsimile records")
@@ -354,6 +403,12 @@ def main() -> None:
                 int((clean["record_role"] == "train").sum()),
                 int((clean["modeling_role"] == "train").sum()))
 
+    clean, doubts = add_date_checks(clean)
+    logger.info("Task 3.6: %d training labels contradicted by their Object Date:\n%s",
+                len(doubts), doubts.to_string())
+    logger.info("Training records after Task 3.6: %d",
+                int((clean["modeling_role"] == "train").sum()))
+
     problems = validate_clean_dataset(clean, labeled)
     if problems:
         for problem in problems:
@@ -370,8 +425,10 @@ def main() -> None:
     unmatched.rename_axis("medium_part").rename("n_occurrences").to_csv(UNMATCHED_MATERIALS_PATH)
     dimension_summary.to_csv(DIMENSION_SUMMARY_PATH)
     facsimiles.to_csv(FACSIMILES_PATH, index=False)
+    doubts.to_csv(LABEL_DOUBTS_PATH, index=False)
     saved = [CLEAN_PATH, TEXT_SUMMARY_PATH, OBJECT_TYPES_PATH, MATERIALS_PATH,
-             UNMATCHED_MATERIALS_PATH, DIMENSION_SUMMARY_PATH, FACSIMILES_PATH]
+             UNMATCHED_MATERIALS_PATH, DIMENSION_SUMMARY_PATH, FACSIMILES_PATH,
+             LABEL_DOUBTS_PATH]
     logger.info("Saved %s", ", ".join(str(path.relative_to(PROCESSED_DIR.parent))
                                       for path in saved))
 
