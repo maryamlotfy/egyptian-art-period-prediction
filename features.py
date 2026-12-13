@@ -17,6 +17,7 @@ on all records first would leak information from the test folds.
 Implemented groups:
     A. Material (Task 4.1): :func:`material_transformer`.
     B. Object type (Task 4.2): :func:`object_type_transformer`.
+    C. Size (Task 4.3): :func:`size_transformer`.
 """
 
 from collections.abc import Iterable
@@ -24,6 +25,7 @@ from collections.abc import Iterable
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
+from sklearn.impute import MissingIndicator, SimpleImputer
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder
@@ -56,6 +58,15 @@ OBJECT_TYPE_COLUMNS: tuple[str, ...] = (OBJECT_TYPE_COLUMN, *OBJECT_FLAG_COLUMNS
 # Not used in group B: ``object_name_had_royal_name`` describes an inscription,
 # not the object type; it is considered with the royal-name questions in
 # group F (Task 4.6, student decision).
+
+# --- Group C: size (source column from Phase 3, Task 3.4) ---
+SIZE_COLUMN = "dim_max_cm"
+SIZE_COLUMNS: tuple[str, ...] = (SIZE_COLUMN,)
+# Not used in group C (student decision, Task 4.3): ``weight_g`` (98.5%
+# missing in training), the single dimensions (height, width ... 58–94%
+# missing), and the parsing columns (``dim_n_measurements``,
+# ``dim_unit_assumed``, ``dim_has_repeated_label``, ``dim_parse_status``),
+# which describe the documentation and are left for group F.
 
 
 def split_multi_value(text: str) -> list[str]:
@@ -166,6 +177,55 @@ def object_type_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTransf
         [
             ("object_type", one_hot_encoder(min_count), [OBJECT_TYPE_COLUMN]),
             ("object_flags", "passthrough", list(OBJECT_FLAG_COLUMNS)),
+        ],
+        sparse_threshold=0.0,
+    )
+
+
+def log10_size(values) -> np.ndarray:
+    """Base-10 logarithm of sizes in cm; missing or non-positive values -> NaN.
+
+    Example: ``[1, 10, 1250, NaN]`` -> ``[0, 1, 3.097, NaN]``. Sizes in the
+    training records run from 0.02 cm to 2,080 cm; on the log scale every
+    tenfold step is the same distance.
+    """
+    sizes = np.asarray(values, dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(sizes > 0, np.log10(sizes), np.nan)
+
+
+def _log10_names(transformer, input_features) -> list[str]:
+    """Feature names for :func:`log10_size`: ``dim_max_cm`` -> ``log10_dim_max_cm``."""
+    return [f"log10_{name}" for name in input_features]
+
+
+def size_transformer() -> ColumnTransformer:
+    """Group C (Task 4.3): unfitted transformer for the size features.
+
+    Blocks:
+
+    * ``size__log10_dim_max_cm``: log10 of the largest size; a missing size
+      is replaced by the **median of the training fold** (learned in
+      ``fit``, so it is never computed from test records).
+    * ``size_missing__missingindicator_dim_max_cm``: 1 if the size was
+      missing. Kept in group C on purpose: without it, imputed records all
+      share the median value and a tree could detect them anyway. The column
+      always exists, even if a fold has no missing size.
+
+    Not scaled here: scaling is model-specific (Phase 5).
+
+    Returns:
+        An unfitted ``ColumnTransformer`` that reads :data:`SIZE_COLUMNS` and
+        outputs a dense numeric array.
+    """
+    log_then_impute = Pipeline([
+        ("log10", FunctionTransformer(log10_size, feature_names_out=_log10_names)),
+        ("impute", SimpleImputer(strategy="median")),
+    ])
+    return ColumnTransformer(
+        [
+            ("size", log_then_impute, list(SIZE_COLUMNS)),
+            ("size_missing", MissingIndicator(features="all"), list(SIZE_COLUMNS)),
         ],
         sparse_threshold=0.0,
     )

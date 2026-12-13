@@ -4,9 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from features import (MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, features_per_block,
-                      fill_missing_text, material_transformer,
-                      object_type_transformer, split_multi_value)
+from features import (MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, SIZE_COLUMNS,
+                      features_per_block, fill_missing_text, log10_size,
+                      material_transformer, object_type_transformer,
+                      size_transformer, split_multi_value)
 
 
 def _materials(rows: list[tuple]) -> pd.DataFrame:
@@ -141,3 +142,39 @@ def test_object_type_ignores_royal_name_flag(type_data):
     with_flag = type_data.assign(object_name_had_royal_name=True)
     fitted = object_type_transformer(min_count=2).fit(with_flag)
     assert not any("royal" in name for name in fitted.get_feature_names_out())
+
+
+# --- Group C: size ---
+
+def _sizes(values: list) -> pd.DataFrame:
+    return pd.DataFrame({SIZE_COLUMNS[0]: values})
+
+
+def test_log10_size():
+    result = log10_size([1, 10, 1000, np.nan, 0, -2])
+    assert result[:3].tolist() == [0.0, 1.0, 3.0]
+    assert np.isnan(result[3:]).all()  # missing, zero and negative -> NaN
+
+
+def test_size_feature_names():
+    fitted = size_transformer().fit(_sizes([1.0, 10.0, np.nan]))
+    assert fitted.get_feature_names_out().tolist() == [
+        "size__log10_dim_max_cm",
+        "size_missing__missingindicator_dim_max_cm",
+    ]
+
+
+def test_size_imputes_with_fit_median_only():
+    """The median comes from the fit records (log10: 0, 1, 2 -> 1), not from transform."""
+    fitted = size_transformer().fit(_sizes([1.0, 10.0, 100.0, np.nan]))
+    rows = fitted.transform(_sizes([1000.0, np.nan, np.nan, np.nan]))
+    assert rows.tolist() == [[3.0, 0.0], [1.0, 1.0], [1.0, 1.0], [1.0, 1.0]]
+
+
+def test_size_indicator_exists_without_missing_in_fit():
+    """A fold with no missing size must still produce the indicator column."""
+    fitted = size_transformer().fit(_sizes([1.0, 10.0]))
+    rows = fitted.transform(_sizes([np.nan]))
+    assert len(fitted.get_feature_names_out()) == 2
+    assert rows[0, 1] == 1.0
+    assert np.isfinite(rows).all()

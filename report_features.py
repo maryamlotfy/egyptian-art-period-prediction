@@ -31,7 +31,8 @@ from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import StratifiedGroupKFold
 
 from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
-from features import features_per_block, material_transformer, object_type_transformer
+from features import (features_per_block, material_transformer, object_type_transformer,
+                      size_transformer)
 
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
 COUNTS_PATH = OUTPUT_DIR / "feature_counts.csv"
@@ -41,6 +42,7 @@ NAMES_PATH = OUTPUT_DIR / "feature_names_fold1.csv"
 FEATURE_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
     "A_material": material_transformer,
     "B_object_type": object_type_transformer,
+    "C_size": size_transformer,
 }
 
 INFREQUENT_SUFFIX = "_infrequent_sklearn"

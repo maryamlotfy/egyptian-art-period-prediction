@@ -7,3 +7,6 @@ A_material,TOTAL,121,112,124,122,122
 B_object_type,object_type,103,97,100,105,101
 B_object_type,object_flags,2,2,2,2,2
 B_object_type,TOTAL,105,99,102,107,103
+C_size,size,1,1,1,1,1
+C_size,size_missing,1,1,1,1,1
+C_size,TOTAL,2,2,2,2,2

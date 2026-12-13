@@ -225,3 +225,5 @@ B_object_type,object_type__object_type_weight,0.27
 B_object_type,object_type__object_type_infrequent_sklearn,15.95
 B_object_type,object_flags__object_is_fragment,12.5
 B_object_type,object_flags__object_is_model,1.84
+C_size,size__log10_dim_max_cm,99.25
+C_size,size_missing__missingindicator_dim_max_cm,19.48

@@ -158,3 +158,13 @@ feature names have the form `block__value`. Actual counts per fold:
 
 99–107 features depending on the fold. `object_name_had_royal_name` is not
 a group-B input (see METHODOLOGY.md §4.2).
+
+### Group C — size (Task 4.3, `size_transformer`)
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `size` | `dim_max_cm` | float | log10 of the largest size in cm (0 = 1 cm, 1 = 10 cm); missing → training-fold median | `size__log10_dim_max_cm` |
+| `size_missing` | `dim_max_cm` | 0/1 | the size was missing | `size_missing__missingindicator_dim_max_cm` |
+
+2 features in every fold.
+
