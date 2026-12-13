@@ -178,3 +178,13 @@ a group-B input (see METHODOLOGY.md §4.2).
 
 57–65 features depending on the fold.
 
+### Group E — acquisition (Task 4.5, `acquisition_transformer`)
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `acquisition_method` | `credit_line_clean` | 0/1 | how the Met acquired the object (gift, bequest, purchase, fund, museum_accession, other, missing); never the donor | `acquisition_method__acquisition_method_gift` |
+| `excavator` | `excavation_clean` | 0/1 | who excavated, without the season (`missing` = not excavated or not recorded; rare → `..._infrequent_sklearn`) | `excavator__excavator_MMA` |
+| `accession_year` | `AccessionYear` | number | year the Met acquired the object; missing → training-fold median | `accession_year__AccessionYear` |
+| `accession_year_missing` | `AccessionYear` | 0/1 | 1 if the year was missing | `accession_year_missing__missingindicator_AccessionYear` |
+
+29–32 features depending on the fold.

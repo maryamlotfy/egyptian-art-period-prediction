@@ -19,6 +19,7 @@ Implemented groups:
     B. Object type (Task 4.2): :func:`object_type_transformer`.
     C. Size (Task 4.3): :func:`size_transformer`.
     D. Find context (Task 4.4): :func:`find_context_transformer`.
+    E. Acquisition (Task 4.5): :func:`acquisition_transformer`.
 """
 
 from collections.abc import Iterable
@@ -31,6 +32,7 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder
 
+from acquisition import acquisition_methods, excavators
 from locale_kinds import locale_kinds
 
 # A category (or a material in the material list) needs at least this many
@@ -81,8 +83,20 @@ MISSING_CATEGORY = "missing"
 # Not used in group D (student decision, Task 4.4): the Locale *name* (a
 # lookup table for the period, often containing a royal name; tested as a
 # separate experiment in Phase 6), Locus (73% missing, near-unique), Country
-# (99.5% Egypt), City/State/County/River (empty). Excavation is decided with
-# the acquisition features (Task 4.5).
+# (99.5% Egypt), City/State/County/River (empty). Excavation is used in
+# group E (Task 4.5).
+
+# --- Group E: acquisition (source columns from Phase 3 and the raw data) ---
+CREDIT_LINE_COLUMN = "credit_line_clean"
+EXCAVATION_COLUMN = "excavation_clean"
+ACCESSION_YEAR_COLUMN = "AccessionYear"
+ACQUISITION_COLUMNS: tuple[str, ...] = (CREDIT_LINE_COLUMN, EXCAVATION_COLUMN,
+                                        ACCESSION_YEAR_COLUMN)
+# Not used in group E (student decision, Task 4.5): the full Credit Line and
+# donor names (58 of the 106 Credit Lines with >= 20 training records come
+# from a single accession lot, so they work as a lot identifier), and the
+# full Excavation value (its season year is close to a lot identifier; the
+# year of arrival is already in AccessionYear).
 
 
 def split_multi_value(text: str) -> list[str]:
@@ -252,15 +266,19 @@ def fill_missing_category(table) -> pd.DataFrame:
     return pd.DataFrame(table).astype("object").fillna(MISSING_CATEGORY)
 
 
-def locale_kind_table(table) -> pd.DataFrame:
-    """Turn a one-column table of Locales into their kinds (see locale_kinds.py)."""
+def derived_category_table(table, derive, name: str) -> pd.DataFrame:
+    """Apply ``derive`` (a Series -> Series rule) to a one-column table.
+
+    Example: ``derive=locale_kinds, name="locale_kind"`` turns a column of
+    Locales into a column ``locale_kind`` of kinds of place.
+    """
     table = pd.DataFrame(table)
-    return pd.DataFrame({"locale_kind": locale_kinds(table.iloc[:, 0])}, index=table.index)
+    return pd.DataFrame({name: derive(table.iloc[:, 0])}, index=table.index)
 
 
-def _locale_kind_names(transformer, input_features) -> list[str]:
-    """Feature name of :func:`locale_kind_table`'s single output column."""
-    return ["locale_kind"]
+def _derived_name(transformer, input_features) -> list[str]:
+    """Feature name of :func:`derived_category_table`'s single output column."""
+    return [transformer.kw_args["name"]]
 
 
 def category_encoder(min_count: int) -> Pipeline:
@@ -268,6 +286,19 @@ def category_encoder(min_count: int) -> Pipeline:
     return Pipeline([
         ("fill", FunctionTransformer(fill_missing_category, feature_names_out="one-to-one")),
         ("encode", one_hot_encoder(min_count)),
+    ])
+
+
+def derived_category_encoder(derive, name: str, min_count: int) -> Pipeline:
+    """Derive a category with a fixed rule, then encode it with :func:`category_encoder`.
+
+    The rule (``derive``) learns nothing; only the encoder is fitted.
+    """
+    return Pipeline([
+        ("derive", FunctionTransformer(derived_category_table,
+                                       kw_args={"derive": derive, "name": name},
+                                       feature_names_out=_derived_name)),
+        ("encode", category_encoder(min_count)),
     ])
 
 
@@ -288,15 +319,53 @@ def find_context_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTrans
         An unfitted ``ColumnTransformer`` that reads
         :data:`FIND_CONTEXT_COLUMNS` and outputs a dense numeric array.
     """
-    locale_kind_encoder = Pipeline([
-        ("kind", FunctionTransformer(locale_kind_table, feature_names_out=_locale_kind_names)),
-        ("encode", category_encoder(min_count)),
-    ])
     return ColumnTransformer(
         [
             ("region", category_encoder(min_count), [REGION_COLUMN]),
             ("subregion", category_encoder(min_count), [SUBREGION_COLUMN]),
-            ("locale_kind", locale_kind_encoder, [LOCALE_COLUMN]),
+            ("locale_kind", derived_category_encoder(locale_kinds, "locale_kind", min_count),
+             [LOCALE_COLUMN]),
+        ],
+        sparse_threshold=0.0,
+    )
+
+
+def acquisition_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTransformer:
+    """Group E (Task 4.5): unfitted transformer for the acquisition features.
+
+    These features describe the history of the Met's collection, not of
+    Egypt. Phase 6 compares models with and without them to measure how much
+    the predictions depend on how the collection was gathered.
+
+    Blocks:
+
+    * ``acquisition_method__``: one-hot of the method read from Credit Line
+      (gift, bequest, purchase, fund, museum_accession, other; missing is its
+      own category). See acquisition.py.
+    * ``excavator__``: one-hot of who excavated (Excavation without the
+      season, e.g. "MMA", "Petrie/Carter"); ``missing`` means not excavated
+      or not recorded; excavators with fewer than ``min_count``
+      training-fold records share the "infrequent" column.
+    * ``accession_year__AccessionYear``: the year the Met acquired the
+      object, as a number; a missing year is replaced by the **median of the
+      training fold**.
+    * ``accession_year_missing__missingindicator_AccessionYear``: 1 if the
+      year was missing (always present, as in group C).
+
+    Returns:
+        An unfitted ``ColumnTransformer`` that reads
+        :data:`ACQUISITION_COLUMNS` and outputs a dense numeric array.
+    """
+    return ColumnTransformer(
+        [
+            ("acquisition_method",
+             derived_category_encoder(acquisition_methods, "acquisition_method", min_count),
+             [CREDIT_LINE_COLUMN]),
+            ("excavator", derived_category_encoder(excavators, "excavator", min_count),
+             [EXCAVATION_COLUMN]),
+            ("accession_year", SimpleImputer(strategy="median"), [ACCESSION_YEAR_COLUMN]),
+            ("accession_year_missing", MissingIndicator(features="all"),
+             [ACCESSION_YEAR_COLUMN]),
         ],
         sparse_threshold=0.0,
     )

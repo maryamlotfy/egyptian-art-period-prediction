@@ -4,10 +4,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from features import (FIND_CONTEXT_COLUMNS, MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS,
-                      SIZE_COLUMNS, features_per_block, fill_missing_text,
-                      find_context_transformer, log10_size, material_transformer,
-                      object_type_transformer, size_transformer, split_multi_value)
+from features import (ACQUISITION_COLUMNS, FIND_CONTEXT_COLUMNS, MATERIAL_COLUMNS,
+                      OBJECT_TYPE_COLUMNS, SIZE_COLUMNS, acquisition_transformer,
+                      features_per_block, fill_missing_text, find_context_transformer,
+                      log10_size, material_transformer, object_type_transformer,
+                      size_transformer, split_multi_value)
 
 
 def _materials(rows: list[tuple]) -> pd.DataFrame:
@@ -228,3 +229,51 @@ def test_find_context_values_and_unseen(context_data):
     rows = fitted.transform(new)
     assert rows.tolist() == [[1, 0, 0, 1, 0, 0, 0, 1, 0],
                              [0, 0, 1, 0, 0, 1, 0, 0, 1]]
+
+
+# --- Group E: acquisition ---
+
+def _acquisition(rows: list[tuple]) -> pd.DataFrame:
+    return pd.DataFrame(rows, columns=list(ACQUISITION_COLUMNS))
+
+
+@pytest.fixture
+def acquisition_data() -> pd.DataFrame:
+    return _acquisition([
+        ("Rogers Fund, 1917", "MMA excavations, 1916-17", 1917.0),
+        ("Rogers Fund, 1920", "MMA excavations, 1919-20", 1920.0),
+        ("Gift of Helen Miller Gould, 1910", np.nan, 1910.0),
+        ("Gift of Egypt Exploration Fund, 1907", "Egypt Exploration Fund excavations", 1907.0),
+        ("Bequest of Theodore M. Davis, 1915", "Davis excavations, 1912", np.nan),
+    ])
+
+
+def test_acquisition_feature_names(acquisition_data):
+    fitted = acquisition_transformer(min_count=2).fit(acquisition_data)
+    assert fitted.get_feature_names_out().tolist() == [
+        "acquisition_method__acquisition_method_fund",
+        "acquisition_method__acquisition_method_gift",
+        "acquisition_method__acquisition_method_infrequent_sklearn",  # bequest (1)
+        "excavator__excavator_MMA",
+        "excavator__excavator_infrequent_sklearn",  # EEF, Davis, missing (1 each)
+        "accession_year__AccessionYear",
+        "accession_year_missing__missingindicator_AccessionYear",
+    ]
+
+
+def test_acquisition_never_uses_donor_or_year_text(acquisition_data):
+    """No feature name may carry a donor, a full Credit Line or a season year."""
+    fitted = acquisition_transformer(min_count=1).fit(acquisition_data)
+    names = " ".join(fitted.get_feature_names_out()).lower()
+    for word in ("rogers", "gould", "theodore", "1917", "1916", "1912"):
+        assert word not in names
+
+
+def test_acquisition_values_and_fit_median(acquisition_data):
+    """Missing year -> median of the fit records (1907, 1910, 1917, 1920 -> 1913.5)."""
+    fitted = acquisition_transformer(min_count=2).fit(acquisition_data)
+    new = _acquisition([("Rogers Fund, 1930", "MMA excavations, 1929", 1930.0),
+                        (np.nan, "Petrie excavations", np.nan)])  # unseen values
+    rows = fitted.transform(new)
+    assert rows.tolist() == [[1, 0, 0, 1, 0, 1930.0, 0],
+                             [0, 0, 1, 0, 1, 1913.5, 1]]

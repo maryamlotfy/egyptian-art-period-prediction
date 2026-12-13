@@ -14,3 +14,8 @@ D_find_context,region,14,15,13,14,15
 D_find_context,subregion,42,39,41,34,40
 D_find_context,locale_kind,9,9,9,9,9
 D_find_context,TOTAL,65,63,63,57,64
+E_acquisition,acquisition_method,7,7,6,7,7
+E_acquisition,excavator,22,21,21,21,23
+E_acquisition,accession_year,1,1,1,1,1
+E_acquisition,accession_year_missing,1,1,1,1,1
+E_acquisition,TOTAL,31,30,29,30,32
