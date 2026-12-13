@@ -16,6 +16,9 @@ Output: ``processed/egyptian_clean.csv`` = every input column unchanged, plus
           contradicts their class get ``modeling_role`` ``label_doubt``.
         * Task 3.8: ``cv_group``, the cross-validation group (accession lot
           with part suffixes removed; see accession.py).
+        * Task 4.8: ``title_text`` and ``tags_text``, Title and Tags with
+          royal names, reign-specific names and period words removed (see
+          title_text.py).
 
         ``outputs/text_normalization_summary.csv``: what Task 3.1 changed.
         ``outputs/object_types.csv``: every object type with record counts.
@@ -47,6 +50,7 @@ from materials import MATERIALS, extract_materials, unmatched_parts
 from object_types import extract_object_types
 from period_mapping import RECORD_ROLES
 from text_cleaning import normalize_column, text_change_summary
+from title_text import blocked_names, blocklist_pattern, clean_title_and_tags
 
 LABELED_PATH = PROCESSED_DIR / "egyptian_labeled.csv"
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
@@ -318,6 +322,45 @@ def add_cv_groups(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return result, merges
 
 
+TITLE_TEXT_COLUMNS: tuple[str, ...] = ("title_text", "tags_text")
+
+
+def add_title_text(data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Task 4.8: add Title and Tags with royal and period names removed.
+
+    Args:
+        data: Needs ``title_clean``, ``tags_clean`` and ``Reign`` (used only
+            to build the blocklist).
+
+    Returns:
+        ``(result, summary)``: a copy with :data:`TITLE_TEXT_COLUMNS` added,
+        and per column the number of values present before and after, and
+        the number of values the blocklist changed.
+    """
+    result = data.copy()
+    cleaned = clean_title_and_tags(data["title_clean"], data["tags_clean"], data["Reign"])
+    pattern = blocklist_pattern(blocked_names(data["Reign"]))
+    rows = {}
+    for column, source in zip(TITLE_TEXT_COLUMNS, ("title_clean", "tags_clean")):
+        result[column] = cleaned[column]
+        original = data[source].astype("string").str.lower()
+        if column == "tags_text":
+            blocked = original.str.contains(pattern) | original.str.contains("mk-kings",
+                                                                             regex=False)
+        else:
+            blocked = original.str.contains(pattern)
+        rows[column] = {
+            "n_present_before": int(data[source].notna().sum()),
+            "n_present_after": int(cleaned[column].notna().sum()),
+            "n_with_blocked_word": int(blocked.fillna(False).sum()),
+            "n_train_with_blocked_word": int((blocked.fillna(False)
+                                              & (data["modeling_role"] == "train")).sum()),
+        }
+    summary = pd.DataFrame.from_dict(rows, orient="index")
+    summary.index.name = "column"
+    return result, summary
+
+
 def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[str]:
     """Check the cleaned dataset; return a list of problems (empty = valid).
 
@@ -390,6 +433,13 @@ def validate_clean_dataset(clean: pd.DataFrame, labeled: pd.DataFrame) -> list[s
         if (groups_per_lot > 1).any():
             problems.append(f"{int((groups_per_lot > 1).sum())} accession lots split "
                             "across cv_groups (cv_group may only merge lots)")
+    if all(column in clean.columns for column in TITLE_TEXT_COLUMNS):
+        pattern = blocklist_pattern(blocked_names(labeled["Reign"]))
+        for column in TITLE_TEXT_COLUMNS:
+            if clean[column].dropna().str.contains(pattern).any():
+                problems.append(f"{column}: a blocked name or period word remains")
+    else:
+        problems.append("missing column: title_text or tags_text")
     if "primary_material" in clean.columns:
         no_medium_but_material = (labeled["Medium"].isna()
                                   & (clean["primary_material"] != "unknown"))
@@ -452,6 +502,9 @@ def main() -> None:
                 "%d cv_groups merge several lots:\n%s",
                 clean.loc[train, "accession_lot"].nunique(),
                 clean.loc[train, "cv_group"].nunique(), len(merges), merges.to_string())
+
+    clean, title_summary = add_title_text(clean)
+    logger.info("Task 4.8 title and tags text:\n%s", title_summary.to_string())
 
     problems = validate_clean_dataset(clean, labeled)
     if problems:

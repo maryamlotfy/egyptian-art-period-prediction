@@ -23,6 +23,7 @@ Implemented groups:
     F. Documentation (Task 4.6): :func:`documentation_transformer`.
     F2. Record metadata, diagnostic only (Task 4.6):
         :func:`record_metadata_transformer`.
+    G. Title text and tags (Task 4.8): :func:`title_text_transformer`.
     L. Leakage probe, never in a model except the Phase 6 leakage
        experiment (Task 4.7): :func:`leakage_probe_transformer`.
 """
@@ -31,6 +32,7 @@ from collections.abc import Iterable
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import MissingIndicator, SimpleImputer
 from sklearn.feature_extraction.text import CountVectorizer
@@ -130,6 +132,22 @@ RECORD_FLAG_COLUMNS: tuple[str, ...] = ("Is Public Domain", "Is Highlight")
 WIKIDATA_COLUMN = "Object Wikidata URL"
 TAGS_COLUMN = "tags_clean"
 RECORD_METADATA_COLUMNS: tuple[str, ...] = (*RECORD_FLAG_COLUMNS, WIKIDATA_COLUMN, TAGS_COLUMN)
+
+# --- Group G: title text and tags (source columns from Task 4.8) ---
+TITLE_TEXT_COLUMN = "title_text"
+TAGS_TEXT_COLUMN = "tags_text"
+CV_GROUP_COLUMN = "cv_group"
+TITLE_TEXT_COLUMNS: tuple[str, ...] = (TITLE_TEXT_COLUMN, TAGS_TEXT_COLUMN, CV_GROUP_COLUMN)
+# A word (or tag) keeps its feature only if it occurs in at least this many
+# different cv_groups (accession lots) of the training fold. Words of fewer
+# lots are mostly personal names ("meketre": 884 records, 3 lots) that act
+# as lot identifiers. 5 is a starting value (Task 4.8 exploration: 3, 5 and
+# 10 gave similar scores); it can be tuned in Phase 6.
+MIN_GROUP_COUNT: int = 5
+# Words of at least two letters; digits and single letters are dropped.
+WORD_PATTERN = r"(?u)\b[a-z][a-z]+\b"
+# ``cv_group`` is read only to choose the vocabulary during fit; it is never
+# an output feature.
 
 # --- Group L: leakage probe (Task 4.7; never in the main model) ---
 # Gallery Number: galleries are arranged by period (median gallery 101 for
@@ -509,6 +527,94 @@ def record_metadata_transformer() -> ColumnTransformer:
              list(RECORD_FLAG_COLUMNS)),
             ("has_wikidata", derived_column(is_present, "has_wikidata"), [WIKIDATA_COLUMN]),
             ("has_tags", derived_column(is_present, "has_tags"), [TAGS_COLUMN]),
+        ],
+        sparse_threshold=0.0,
+    )
+
+
+class GroupSpreadVocabulary(BaseEstimator, TransformerMixin):
+    """Bag of words that keeps only words found in several accession lots.
+
+    Input: a two-column table, the text first and ``cv_group`` second.
+
+    ``fit`` (training fold only):
+        1. find the words of at least ``min_count`` records (like
+           ``CountVectorizer(min_df=min_count)``);
+        2. keep those that occur in at least ``min_groups`` different groups.
+    ``transform``: one 0/1 column per kept word; ``cv_group`` is ignored, so
+    held-out records need no group.
+
+    Example: with ``min_groups=2``, "meketre" in 30 records of one lot gets
+    no feature, while "scarab" in 30 records of 10 lots does.
+
+    Args:
+        min_count: Minimum number of training records per word.
+        min_groups: Minimum number of different groups per word.
+        multi_value: If True, the text is ``|``-separated values (Tags) and
+            each whole value is one "word"; otherwise words are found with
+            :data:`WORD_PATTERN`.
+    """
+
+    def __init__(self, min_count: int = MIN_CATEGORY_COUNT,
+                 min_groups: int = MIN_GROUP_COUNT, multi_value: bool = False):
+        self.min_count = min_count
+        self.min_groups = min_groups
+        self.multi_value = multi_value
+
+    def _vectorizer(self, vocabulary=None) -> CountVectorizer:
+        if self.multi_value:
+            options = {"tokenizer": split_multi_value, "token_pattern": None}
+        else:
+            options = {"token_pattern": WORD_PATTERN}
+        return CountVectorizer(lowercase=False, binary=True, vocabulary=vocabulary,
+                               min_df=1 if vocabulary is not None else self.min_count,
+                               **options)
+
+    def fit(self, table, y=None):
+        table = pd.DataFrame(table)
+        texts = fill_missing_text(table.iloc[:, 0])
+        groups = table.iloc[:, 1].to_numpy()
+        try:
+            counts = self._vectorizer().fit(texts)
+        except ValueError:  # no word reaches min_count
+            self.vocabulary_ = np.array([], dtype=object)
+            return self
+        matrix = counts.transform(texts).tocsc()
+        words = counts.get_feature_names_out()
+        n_groups = np.array([len(set(groups[matrix[:, j].indices]))
+                             for j in range(len(words))])
+        self.vocabulary_ = words[n_groups >= self.min_groups]
+        return self
+
+    def transform(self, table) -> np.ndarray:
+        texts = fill_missing_text(pd.DataFrame(table).iloc[:, 0])
+        if len(self.vocabulary_) == 0:
+            return np.zeros((len(texts), 0))
+        return self._vectorizer(list(self.vocabulary_)).transform(texts).toarray().astype(float)
+
+    def get_feature_names_out(self, input_features=None) -> np.ndarray:
+        return np.asarray(self.vocabulary_, dtype=object)
+
+
+def title_text_transformer(min_count: int = MIN_CATEGORY_COUNT,
+                           min_groups: int = MIN_GROUP_COUNT) -> ColumnTransformer:
+    """Group G (Task 4.8): unfitted transformer for title words and tags.
+
+    Source columns are ``title_text`` and ``tags_text`` (Title and Tags with
+    royal names, the Aten and period words already removed; title_text.py).
+    Inside each training fold, :class:`GroupSpreadVocabulary` keeps the
+    words and tags of at least ``min_count`` records and ``min_groups``
+    accession lots.
+
+    Blocks: ``title__<word>`` (e.g. ``title__scarab``) and ``tags__<tag>``
+    (e.g. ``tags__hieroglyphs``), 0/1 each.
+    """
+    return ColumnTransformer(
+        [
+            ("title", GroupSpreadVocabulary(min_count, min_groups),
+             [TITLE_TEXT_COLUMN, CV_GROUP_COLUMN]),
+            ("tags", GroupSpreadVocabulary(min_count, min_groups, multi_value=True),
+             [TAGS_TEXT_COLUMN, CV_GROUP_COLUMN]),
         ],
         sparse_threshold=0.0,
     )

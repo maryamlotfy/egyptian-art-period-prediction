@@ -68,3 +68,21 @@ def test_add_dimensions():
     assert result["dim_parse_status"].tolist() == ["parsed", "missing", "no_measurement"]
     assert summary.loc["dim_height_cm", "count"] == 1
     assert summary.loc["status: missing", "count"] == 1
+
+
+def test_add_title_text():
+    from build_clean_dataset import TITLE_TEXT_COLUMNS, add_title_text
+    data = pd.DataFrame({
+        "title_clean": ["Scarab of Akhenaten", "Jar", "Coin from a Ptolemaic hoard"],
+        "tags_clean": ["Scarabs|MK-Kings", None, "Coins"],
+        "Reign": ["reign of Akhenaten", None, None],
+        "modeling_role": ["train", "train", "excluded"],
+    })
+    result, summary = add_title_text(data)
+    assert all(column in result.columns for column in TITLE_TEXT_COLUMNS)
+    assert result["title_text"].tolist() == ["scarab of", "jar", "coin from a hoard"]
+    assert result["tags_text"].tolist()[0::2] == ["scarabs", "coins"]
+    assert summary.loc["title_text", "n_with_blocked_word"] == 2
+    assert summary.loc["title_text", "n_train_with_blocked_word"] == 1
+    assert summary.loc["tags_text", "n_with_blocked_word"] == 1
+    assert data.columns.tolist() == ["title_clean", "tags_clean", "Reign", "modeling_role"]

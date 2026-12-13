@@ -35,7 +35,8 @@ from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
 from features import (acquisition_transformer, documentation_transformer, features_per_block,
                       find_context_transformer, leakage_probe_transformer,
                       material_transformer, object_type_transformer,
-                      record_metadata_transformer, size_transformer)
+                      record_metadata_transformer, size_transformer,
+                      title_text_transformer)
 
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
 COUNTS_PATH = OUTPUT_DIR / "feature_counts.csv"
@@ -49,6 +50,7 @@ FEATURE_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
     "D_find_context": find_context_transformer,
     "E_acquisition": acquisition_transformer,
     "F_documentation": documentation_transformer,
+    "G_title_text": title_text_transformer,
 }
 
 # Groups built only for diagnostic experiments in Phase 6, not for the main model.

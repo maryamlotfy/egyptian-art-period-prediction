@@ -131,6 +131,13 @@ unreliable** (they often disagree with `Object Date`); use the text.
 
 Merged lots are listed in `outputs/cv_group_merges.csv`.
 
+### Task 4.8 — title and tags text (added by `build_clean_dataset.py`)
+
+| Column | Type | Meaning | Example |
+|---|---|---|---|
+| `title_text` | text | `title_clean` lower-cased, with royal names (Reign list + Task 3.2 and 4.8 additions), the Aten and period words removed (title_text.py) | "Ring Inscribed with the Throne Name of Amenhotep III" -> "ring inscribed with the throne name of" |
+| `tags_text` | text | `tags_clean` lower-cased, `\|`-separated, without "MK-Kings" and without tags containing a blocked name | "Kings\|Heads\|MK-Kings" -> "kings\|heads" |
+
 ## Model features (Phase 4)
 
 Features are not stored as columns of a dataset: they are produced inside
@@ -200,6 +207,18 @@ a group-B input (see METHODOLOGY.md §4.2).
 | `provenance` | `geography_type_clean` | 0/1 | find spot marked "Probably / Possibly / Said to be ... from" | `provenance__provenance_uncertain` |
 
 6 features in every fold.
+
+### Group G — title text and tags (Task 4.8, `title_text_transformer`)
+
+| Block | Source columns | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `title` | `title_text` (+ `cv_group`, used only to choose words) | 0/1 per word | the word occurs in the cleaned title | `title__scarab` |
+| `tags` | `tags_text` (+ `cv_group`, used only to choose tags) | 0/1 per tag | the record has this subject tag | `tags__hieroglyphs` |
+
+A word or tag gets a feature only if, in the training fold, it occurs in
+at least 20 records and in at least 5 different `cv_group`s
+(`GroupSpreadVocabulary`). Features per fold: title 350/335/352/325/356,
+tags 34/34/37/33/33 (total 358–389).
 
 ### Group F2 — record metadata, diagnostic only (Task 4.6, `record_metadata_transformer`)
 

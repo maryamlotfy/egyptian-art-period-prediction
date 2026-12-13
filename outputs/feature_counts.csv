@@ -25,6 +25,9 @@ F_documentation,dim_flags,1,1,1,1,1
 F_documentation,dim_unlabeled,1,1,1,1,1
 F_documentation,provenance,1,1,1,1,1
 F_documentation,TOTAL,6,6,6,6,6
+G_title_text,title,350,335,352,325,356
+G_title_text,tags,34,34,37,33,33
+G_title_text,TOTAL,384,369,389,358,389
 F2_record_metadata,record_flags,2,2,2,2,2
 F2_record_metadata,has_wikidata,1,1,1,1,1
 F2_record_metadata,has_tags,1,1,1,1,1

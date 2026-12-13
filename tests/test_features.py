@@ -5,12 +5,12 @@ import pandas as pd
 import pytest
 
 from features import (ACQUISITION_COLUMNS, DOCUMENTATION_COLUMNS, FIND_CONTEXT_COLUMNS,
-                      LEAKAGE_COLUMNS, MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, RECORD_METADATA_COLUMNS,
+                      LEAKAGE_COLUMNS, MATERIAL_COLUMNS, GroupSpreadVocabulary, OBJECT_TYPE_COLUMNS, RECORD_METADATA_COLUMNS,
                       SIZE_COLUMNS, acquisition_transformer, documentation_transformer,
                       features_per_block, fill_missing_text, find_context_transformer,
                       gallery_labels, is_present, leakage_probe_transformer, log10_size, material_transformer, object_type_transformer,
                       provenance_uncertain, record_metadata_transformer, size_transformer,
-                      split_multi_value)
+                      split_multi_value, title_text_transformer)
 from report_features import DIAGNOSTIC_GROUPS, FEATURE_GROUPS, LEAKAGE_PROBES
 
 
@@ -346,6 +346,50 @@ def test_record_metadata_names_and_values():
         "has_tags__has_tags",
     ]
     assert fitted.transform(data).tolist() == [[1, 0, 1, 1], [0, 1, 0, 0]]
+
+
+# --- Group G: title text and tags (Task 4.8) ---
+
+
+def _texts(rows: list[tuple]) -> pd.DataFrame:
+    return pd.DataFrame(rows, columns=["text", "cv_group"])
+
+
+def test_group_spread_keeps_only_words_of_several_groups():
+    # "meketre": 3 records, one lot; "scarab": 3 records, 3 lots.
+    data = _texts([("scarab of meketre", "lot1"), ("scarab of meketre", "lot1"),
+                   ("model of meketre", "lot1"), ("scarab", "lot2"), ("model", "lot3")])
+    fitted = GroupSpreadVocabulary(min_count=2, min_groups=2).fit(data)
+    assert fitted.get_feature_names_out().tolist() == ["model", "scarab"]
+    # "of" has 3 records but only one lot, so it is dropped too.
+    held_out = _texts([("scarab of meketre", None), (np.nan, None)])
+    assert fitted.transform(held_out).tolist() == [[0, 1], [0, 0]]
+
+
+def test_group_spread_multi_value_tags():
+    data = _texts([("scarabs|human figures", "a"), ("human figures", "b"), ("scarabs", "c")])
+    fitted = GroupSpreadVocabulary(min_count=2, min_groups=2, multi_value=True).fit(data)
+    assert fitted.get_feature_names_out().tolist() == ["human figures", "scarabs"]
+    assert fitted.transform(data).tolist() == [[1, 1], [1, 0], [0, 1]]
+
+
+def test_group_spread_empty_vocabulary():
+    data = _texts([("jar", "a"), (np.nan, "a")])
+    fitted = GroupSpreadVocabulary(min_count=5, min_groups=1).fit(data)
+    assert fitted.transform(data).shape == (2, 0)
+    assert fitted.get_feature_names_out().tolist() == []
+
+
+def test_title_text_transformer_names():
+    data = pd.DataFrame({
+        "title_text": ["scarab", "scarab of", "jar", "jar"],
+        "tags_text": ["scarabs", "scarabs", np.nan, np.nan],
+        "cv_group": ["a", "b", "a", "b"],
+    })
+    fitted = title_text_transformer(min_count=2, min_groups=2).fit(data)
+    assert fitted.get_feature_names_out().tolist() == [
+        "title__jar", "title__scarab", "tags__scarabs"]
+    assert fitted.transform(data).tolist() == [[0, 1, 1], [0, 1, 1], [1, 0, 0], [1, 0, 0]]
 
 
 # --- Group L: leakage probe (Task 4.7) ---
