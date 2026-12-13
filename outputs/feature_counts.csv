@@ -10,3 +10,7 @@ B_object_type,TOTAL,105,99,102,107,103
 C_size,size,1,1,1,1,1
 C_size,size_missing,1,1,1,1,1
 C_size,TOTAL,2,2,2,2,2
+D_find_context,region,14,15,13,14,15
+D_find_context,subregion,42,39,41,34,40
+D_find_context,locale_kind,9,9,9,9,9
+D_find_context,TOTAL,65,63,63,57,64

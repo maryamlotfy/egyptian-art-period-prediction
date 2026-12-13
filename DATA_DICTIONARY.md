@@ -168,3 +168,13 @@ a group-B input (see METHODOLOGY.md §4.2).
 
 2 features in every fold.
 
+### Group D — find context (Task 4.4, `find_context_transformer`)
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `region` | `region_clean` | 0/1 | the region is this value (`missing`, or rare → `..._infrequent_sklearn`) | `region__region_clean_Memphite Region` |
+| `subregion` | `subregion_clean` | 0/1 | the subregion (site) is this value | `subregion__subregion_clean_Lisht North` |
+| `locale_kind` | `locale_clean` | 0/1 | the kind of place (palace, pyramid, temple, tomb, cemetery, settlement, quarry, other, missing); never the Locale name | `locale_kind__locale_kind_tomb` |
+
+57–65 features depending on the fold.
+

@@ -18,6 +18,7 @@ Implemented groups:
     A. Material (Task 4.1): :func:`material_transformer`.
     B. Object type (Task 4.2): :func:`object_type_transformer`.
     C. Size (Task 4.3): :func:`size_transformer`.
+    D. Find context (Task 4.4): :func:`find_context_transformer`.
 """
 
 from collections.abc import Iterable
@@ -29,6 +30,8 @@ from sklearn.impute import MissingIndicator, SimpleImputer
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder
+
+from locale_kinds import locale_kinds
 
 # A category (or a material in the material list) needs at least this many
 # records in the training fold to get its own feature. Rarer values are
@@ -67,6 +70,19 @@ SIZE_COLUMNS: tuple[str, ...] = (SIZE_COLUMN,)
 # missing), and the parsing columns (``dim_n_measurements``,
 # ``dim_unit_assumed``, ``dim_has_repeated_label``, ``dim_parse_status``),
 # which describe the documentation and are left for group F.
+
+# --- Group D: find context (source columns from Phase 3, Task 3.1) ---
+REGION_COLUMN = "region_clean"
+SUBREGION_COLUMN = "subregion_clean"
+LOCALE_COLUMN = "locale_clean"
+FIND_CONTEXT_COLUMNS: tuple[str, ...] = (REGION_COLUMN, SUBREGION_COLUMN, LOCALE_COLUMN)
+# Category given to a missing value, so "find spot unknown" is a feature.
+MISSING_CATEGORY = "missing"
+# Not used in group D (student decision, Task 4.4): the Locale *name* (a
+# lookup table for the period, often containing a royal name; tested as a
+# separate experiment in Phase 6), Locus (73% missing, near-unique), Country
+# (99.5% Egypt), City/State/County/River (empty). Excavation is decided with
+# the acquisition features (Task 4.5).
 
 
 def split_multi_value(text: str) -> list[str]:
@@ -226,6 +242,61 @@ def size_transformer() -> ColumnTransformer:
         [
             ("size", log_then_impute, list(SIZE_COLUMNS)),
             ("size_missing", MissingIndicator(features="all"), list(SIZE_COLUMNS)),
+        ],
+        sparse_threshold=0.0,
+    )
+
+
+def fill_missing_category(table) -> pd.DataFrame:
+    """Replace missing values in a table of categories by :data:`MISSING_CATEGORY`."""
+    return pd.DataFrame(table).astype("object").fillna(MISSING_CATEGORY)
+
+
+def locale_kind_table(table) -> pd.DataFrame:
+    """Turn a one-column table of Locales into their kinds (see locale_kinds.py)."""
+    table = pd.DataFrame(table)
+    return pd.DataFrame({"locale_kind": locale_kinds(table.iloc[:, 0])}, index=table.index)
+
+
+def _locale_kind_names(transformer, input_features) -> list[str]:
+    """Feature name of :func:`locale_kind_table`'s single output column."""
+    return ["locale_kind"]
+
+
+def category_encoder(min_count: int) -> Pipeline:
+    """Missing -> "missing" category, then one-hot with rare grouping."""
+    return Pipeline([
+        ("fill", FunctionTransformer(fill_missing_category, feature_names_out="one-to-one")),
+        ("encode", one_hot_encoder(min_count)),
+    ])
+
+
+def find_context_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTransformer:
+    """Group D (Task 4.4): unfitted transformer for the find-context features.
+
+    Blocks (each one-hot; values with fewer than ``min_count`` training-fold
+    records share an "infrequent" column; a missing value is its own
+    category ``missing``):
+
+    * ``region__``: ``region_clean`` (e.g. "Upper Egypt, Thebes").
+    * ``subregion__``: ``subregion_clean`` (e.g. "Lisht North").
+    * ``locale_kind__``: the kind of place in ``locale_clean`` (palace,
+      pyramid, temple, tomb, cemetery, settlement, quarry, other), never its
+      name; placeholders count as missing.
+
+    Returns:
+        An unfitted ``ColumnTransformer`` that reads
+        :data:`FIND_CONTEXT_COLUMNS` and outputs a dense numeric array.
+    """
+    locale_kind_encoder = Pipeline([
+        ("kind", FunctionTransformer(locale_kind_table, feature_names_out=_locale_kind_names)),
+        ("encode", category_encoder(min_count)),
+    ])
+    return ColumnTransformer(
+        [
+            ("region", category_encoder(min_count), [REGION_COLUMN]),
+            ("subregion", category_encoder(min_count), [SUBREGION_COLUMN]),
+            ("locale_kind", locale_kind_encoder, [LOCALE_COLUMN]),
         ],
         sparse_threshold=0.0,
     )

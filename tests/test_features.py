@@ -4,10 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from features import (MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, SIZE_COLUMNS,
-                      features_per_block, fill_missing_text, log10_size,
-                      material_transformer, object_type_transformer,
-                      size_transformer, split_multi_value)
+from features import (FIND_CONTEXT_COLUMNS, MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS,
+                      SIZE_COLUMNS, features_per_block, fill_missing_text,
+                      find_context_transformer, log10_size, material_transformer,
+                      object_type_transformer, size_transformer, split_multi_value)
 
 
 def _materials(rows: list[tuple]) -> pd.DataFrame:
@@ -178,3 +178,53 @@ def test_size_indicator_exists_without_missing_in_fit():
     assert len(fitted.get_feature_names_out()) == 2
     assert rows[0, 1] == 1.0
     assert np.isfinite(rows).all()
+
+
+# --- Group D: find context ---
+
+def _context(rows: list[tuple]) -> pd.DataFrame:
+    return pd.DataFrame(rows, columns=list(FIND_CONTEXT_COLUMNS))
+
+
+@pytest.fixture
+def context_data() -> pd.DataFrame:
+    return _context([
+        ("Upper Egypt, Thebes", "Deir el-Bahri", "Temple of Hatshepsut"),
+        ("Upper Egypt, Thebes", "Deir el-Bahri", "Tomb of Meketre (TT 280)"),
+        ("Upper Egypt, Thebes", "Malqata", "Palace of Amenhotep III"),
+        ("Memphite Region", "Lisht North", "Temple of Amenemhat I"),
+        (np.nan, np.nan, np.nan),
+        (np.nan, np.nan, "NP"),  # placeholder -> missing
+    ])
+
+
+def test_find_context_feature_names(context_data):
+    fitted = find_context_transformer(min_count=2).fit(context_data)
+    assert fitted.get_feature_names_out().tolist() == [
+        "region__region_clean_Upper Egypt, Thebes",
+        "region__region_clean_missing",
+        "region__region_clean_infrequent_sklearn",       # Memphite Region (1)
+        "subregion__subregion_clean_Deir el-Bahri",
+        "subregion__subregion_clean_missing",
+        "subregion__subregion_clean_infrequent_sklearn",  # Malqata, Lisht North
+        "locale_kind__locale_kind_missing",
+        "locale_kind__locale_kind_temple",
+        "locale_kind__locale_kind_infrequent_sklearn",    # tomb, palace (1 each)
+    ]
+
+
+def test_find_context_never_uses_locale_names(context_data):
+    """No feature may carry a Locale name (royal names included)."""
+    fitted = find_context_transformer(min_count=1).fit(context_data)
+    names = " ".join(fitted.get_feature_names_out()).lower()
+    for word in ("hatshepsut", "amenhotep", "meketre", "amenemhat"):
+        assert word not in names
+
+
+def test_find_context_values_and_unseen(context_data):
+    fitted = find_context_transformer(min_count=2).fit(context_data)
+    new = _context([("Upper Egypt, Thebes", "Deir el-Bahri", "Temple of Hatshepsut"),
+                    ("Nubia", "Kerma", "Unknown hill")])  # all unseen
+    rows = fitted.transform(new)
+    assert rows.tolist() == [[1, 0, 0, 1, 0, 0, 0, 1, 0],
+                             [0, 0, 1, 0, 0, 1, 0, 0, 1]]

@@ -227,3 +227,68 @@ B_object_type,object_flags__object_is_fragment,12.5
 B_object_type,object_flags__object_is_model,1.84
 C_size,size__log10_dim_max_cm,99.25
 C_size,size_missing__missingindicator_dim_max_cm,19.48
+D_find_context,region__region_clean_Eastern Delta,2.85
+D_find_context,region__region_clean_Fayum,0.78
+D_find_context,region__region_clean_Fayum Entrance Area,0.89
+D_find_context,region__region_clean_Memphite Region,16.88
+D_find_context,region__region_clean_Middle Egypt,5.74
+D_find_context,region__region_clean_Northern Upper Egypt,2.29
+D_find_context,region__region_clean_Nubia,0.24
+D_find_context,region__region_clean_Sinai,0.24
+D_find_context,region__region_clean_Southern Upper Egypt,0.96
+D_find_context,region__region_clean_Upper Egypt,0.25
+D_find_context,"region__region_clean_Upper Egypt, Thebes",39.59
+D_find_context,region__region_clean_Western Desert; Kharga Oasis,0.14
+D_find_context,region__region_clean_missing,28.62
+D_find_context,region__region_clean_infrequent_sklearn,0.54
+D_find_context,subregion__subregion_clean_Abadiya,0.17
+D_find_context,subregion__subregion_clean_Abydos,1.15
+D_find_context,"subregion__subregion_clean_Akhmim (Khemmis, Panopolis)",0.11
+D_find_context,subregion__subregion_clean_Amarna (Akhetaten),4.16
+D_find_context,subregion__subregion_clean_Asasif,5.13
+D_find_context,"subregion__subregion_clean_Asasif, Birabi",0.15
+D_find_context,subregion__subregion_clean_Asyut (Lykopolis),0.2
+D_find_context,subregion__subregion_clean_Dahshur,0.15
+D_find_context,subregion__subregion_clean_Deir el-Bahri,8.56
+D_find_context,subregion__subregion_clean_Deir el-Ballas,0.25
+D_find_context,subregion__subregion_clean_Deir el-Medina,0.37
+D_find_context,subregion__subregion_clean_Dra Abu el-Naga,0.53
+D_find_context,subregion__subregion_clean_Giza,0.17
+D_find_context,subregion__subregion_clean_Haraga,0.11
+D_find_context,subregion__subregion_clean_Hierakonpolis (Nekhen),0.7
+D_find_context,subregion__subregion_clean_Karnak,0.13
+D_find_context,subregion__subregion_clean_Khokha,0.39
+D_find_context,subregion__subregion_clean_Lahun,0.42
+D_find_context,subregion__subregion_clean_Lisht North,10.25
+D_find_context,subregion__subregion_clean_Lisht South,3.68
+D_find_context,subregion__subregion_clean_Malqata,6.48
+D_find_context,subregion__subregion_clean_Medinet Habu,0.26
+D_find_context,subregion__subregion_clean_Meir,0.29
+D_find_context,subregion__subregion_clean_Memphis (Mit Rahina),0.32
+D_find_context,subregion__subregion_clean_Oxyrhynchus (Bahnasa),0.64
+D_find_context,subregion__subregion_clean_Qantir (Piramesse),2.05
+D_find_context,subregion__subregion_clean_Ramesseum Area,0.11
+D_find_context,subregion__subregion_clean_Saqqara,2.21
+D_find_context,subregion__subregion_clean_Serabit el-Khadim,0.2
+D_find_context,subregion__subregion_clean_Sheikh Abd el-Qurna,1.78
+D_find_context,subregion__subregion_clean_Southern Asasif,6.94
+D_find_context,subregion__subregion_clean_Tarkhan,0.18
+D_find_context,subregion__subregion_clean_Tell Basta (Bubastis),0.49
+D_find_context,subregion__subregion_clean_Tell el-Yahudiya,0.13
+D_find_context,subregion__subregion_clean_Tuna el-Gebel,0.11
+D_find_context,subregion__subregion_clean_Valley of the Kings,3.86
+D_find_context,"subregion__subregion_clean_Valleys south of Deir el-Bahri, Valley of the Cachette",0.36
+D_find_context,"subregion__subregion_clean_Wadi Gabbanat el-Qurud, Wadi D",0.97
+D_find_context,subregion__subregion_clean_West Valley of the Kings,0.22
+D_find_context,subregion__subregion_clean_el-Khokha,0.19
+D_find_context,subregion__subregion_clean_missing,32.59
+D_find_context,subregion__subregion_clean_infrequent_sklearn,2.83
+D_find_context,locale_kind__locale_kind_cemetery,10.0
+D_find_context,locale_kind__locale_kind_missing,42.99
+D_find_context,locale_kind__locale_kind_other,4.02
+D_find_context,locale_kind__locale_kind_palace,5.8
+D_find_context,locale_kind__locale_kind_pyramid,3.3
+D_find_context,locale_kind__locale_kind_quarry,0.19
+D_find_context,locale_kind__locale_kind_settlement,2.73
+D_find_context,locale_kind__locale_kind_temple,6.69
+D_find_context,locale_kind__locale_kind_tomb,24.29
