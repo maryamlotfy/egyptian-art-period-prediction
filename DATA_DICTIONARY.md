@@ -212,3 +212,15 @@ Not part of the main model; used only in a Phase 6 experiment.
 | `has_tags` | `tags_clean` | 0/1 | subject tags exist (content not used) | `has_tags__has_tags` |
 
 4 features in every fold.
+
+### Group L — leakage probe (Task 4.7, `leakage_probe_transformer`)
+
+Never in the main model or in group F2; used only in the Phase 6 leakage
+experiment (registered in `report_features.LEAKAGE_PROBES`).
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `gallery` | `Gallery Number` | one-hot | gallery where the object is shown; `missing` = not on display | `gallery__gallery_122` |
+| `timeline` | `Is Timeline Work` | 0/1 | chosen for the Met's Timeline of Art History | `timeline__Is Timeline Work` |
+
+29–31 features per fold (gallery 28–30, timeline 1).

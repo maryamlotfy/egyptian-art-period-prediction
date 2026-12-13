@@ -1,8 +1,9 @@
 """Phase 4: fit each feature group inside the real CV folds and report it.
 
 This script trains no model. For every feature group in
-:data:`FEATURE_GROUPS` and :data:`DIAGNOSTIC_GROUPS`, and every
-StratifiedGroupKFold fold of the training records, it fits the group's transformer on the fold's training part only
+:data:`FEATURE_GROUPS`, :data:`DIAGNOSTIC_GROUPS` and :data:`LEAKAGE_PROBES`,
+and every StratifiedGroupKFold fold of the training records, it fits the
+group's transformer on the fold's training part only
 (as Phase 5 will) and records:
 
 * how many features the group produces, per block;
@@ -32,7 +33,8 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
 from features import (acquisition_transformer, documentation_transformer, features_per_block,
-                      find_context_transformer, material_transformer, object_type_transformer,
+                      find_context_transformer, leakage_probe_transformer,
+                      material_transformer, object_type_transformer,
                       record_metadata_transformer, size_transformer)
 
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
@@ -52,6 +54,12 @@ FEATURE_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
 # Groups built only for diagnostic experiments in Phase 6, not for the main model.
 DIAGNOSTIC_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
     "F2_record_metadata": record_metadata_transformer,
+}
+
+# Columns that reveal the period (Task 4.7): only for the Phase 6 experiment
+# that measures how much leakage would inflate the scores.
+LEAKAGE_PROBES: dict[str, Callable[[], ColumnTransformer]] = {
+    "L_leakage_probe": leakage_probe_transformer,
 }
 
 INFREQUENT_SUFFIX = "_infrequent_sklearn"
@@ -100,7 +108,7 @@ def main() -> None:
     logger.info("Training records: %d in %d folds", len(train), len(folds))
 
     rows, fold1_names = [], []
-    for group, make_transformer in {**FEATURE_GROUPS, **DIAGNOSTIC_GROUPS}.items():
+    for group, make_transformer in {**FEATURE_GROUPS, **DIAGNOSTIC_GROUPS, **LEAKAGE_PROBES}.items():
         for fold, (fit_index, held_index) in enumerate(folds, start=1):
             counts, n_infrequent, names = report_fold(
                 make_transformer(), train.iloc[fit_index], train.iloc[held_index])

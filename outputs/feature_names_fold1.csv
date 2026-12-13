@@ -333,3 +333,33 @@ F2_record_metadata,record_flags__Is Public Domain,50.9
 F2_record_metadata,record_flags__Is Highlight,0.51
 F2_record_metadata,has_wikidata__has_wikidata,75.74
 F2_record_metadata,has_tags__has_tags,17.02
+L_leakage_probe,gallery__gallery_101,0.26
+L_leakage_probe,gallery__gallery_103,0.6
+L_leakage_probe,gallery__gallery_104,0.18
+L_leakage_probe,gallery__gallery_105,0.35
+L_leakage_probe,gallery__gallery_106,5.41
+L_leakage_probe,gallery__gallery_108,0.12
+L_leakage_probe,gallery__gallery_109,7.75
+L_leakage_probe,gallery__gallery_110,0.33
+L_leakage_probe,gallery__gallery_111,0.81
+L_leakage_probe,gallery__gallery_112,0.4
+L_leakage_probe,gallery__gallery_114,1.11
+L_leakage_probe,gallery__gallery_115,0.13
+L_leakage_probe,gallery__gallery_116,3.83
+L_leakage_probe,gallery__gallery_117,9.19
+L_leakage_probe,gallery__gallery_118,1.17
+L_leakage_probe,gallery__gallery_119,0.75
+L_leakage_probe,gallery__gallery_120,6.1
+L_leakage_probe,gallery__gallery_121,0.23
+L_leakage_probe,gallery__gallery_122,22.8
+L_leakage_probe,gallery__gallery_124,0.67
+L_leakage_probe,gallery__gallery_125,0.17
+L_leakage_probe,gallery__gallery_126,2.04
+L_leakage_probe,gallery__gallery_127,1.04
+L_leakage_probe,gallery__gallery_130,8.92
+L_leakage_probe,gallery__gallery_131,0.23
+L_leakage_probe,gallery__gallery_134,0.87
+L_leakage_probe,gallery__gallery_137,0.23
+L_leakage_probe,gallery__gallery_missing,23.74
+L_leakage_probe,gallery__gallery_infrequent_sklearn,0.56
+L_leakage_probe,timeline__Is Timeline Work,1.4

@@ -23,6 +23,8 @@ Implemented groups:
     F. Documentation (Task 4.6): :func:`documentation_transformer`.
     F2. Record metadata, diagnostic only (Task 4.6):
         :func:`record_metadata_transformer`.
+    L. Leakage probe, never in a model except the Phase 6 leakage
+       experiment (Task 4.7): :func:`leakage_probe_transformer`.
 """
 
 from collections.abc import Iterable
@@ -128,6 +130,15 @@ RECORD_FLAG_COLUMNS: tuple[str, ...] = ("Is Public Domain", "Is Highlight")
 WIKIDATA_COLUMN = "Object Wikidata URL"
 TAGS_COLUMN = "tags_clean"
 RECORD_METADATA_COLUMNS: tuple[str, ...] = (*RECORD_FLAG_COLUMNS, WIKIDATA_COLUMN, TAGS_COLUMN)
+
+# --- Group L: leakage probe (Task 4.7; never in the main model) ---
+# Gallery Number: galleries are arranged by period (median gallery 101 for
+# Predynastic ... 134 for Ptolemaic) and a gallery -> most frequent period
+# lookup is 88-93% accurate on displayed training objects under grouped CV.
+# Is Timeline Work: a curatorial selection made after dating (V = 0.06).
+GALLERY_COLUMN = "Gallery Number"
+TIMELINE_COLUMN = "Is Timeline Work"
+LEAKAGE_COLUMNS: tuple[str, ...] = (GALLERY_COLUMN, TIMELINE_COLUMN)
 
 
 def split_multi_value(text: str) -> list[str]:
@@ -340,6 +351,16 @@ def dim_unlabeled_only(statuses: pd.Series) -> pd.Series:
     return statuses.eq(DIM_UNLABELED_STATUS).astype(float)
 
 
+def gallery_labels(galleries: pd.Series) -> pd.Series:
+    """Gallery numbers as text categories: ``122.0`` -> ``"122"``; missing stays missing.
+
+    The number is read as a name, not a quantity: one-hot encoding treats
+    gallery 122 and 123 as unrelated categories.
+    """
+    numbers = pd.to_numeric(galleries, errors="coerce").astype("Int64")
+    return numbers.astype("string").astype("object").where(numbers.notna(), np.nan)
+
+
 def category_encoder(min_count: int) -> Pipeline:
     """Missing -> "missing" category, then one-hot with rare grouping."""
     return Pipeline([
@@ -488,6 +509,30 @@ def record_metadata_transformer() -> ColumnTransformer:
              list(RECORD_FLAG_COLUMNS)),
             ("has_wikidata", derived_column(is_present, "has_wikidata"), [WIKIDATA_COLUMN]),
             ("has_tags", derived_column(is_present, "has_tags"), [TAGS_COLUMN]),
+        ],
+        sparse_threshold=0.0,
+    )
+
+
+def leakage_probe_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTransformer:
+    """Group L (Task 4.7): leakage probe, for the Phase 6 leakage experiment only.
+
+    Both columns are decided *after* the object is dated: curators place an
+    object in the gallery of its period and choose Timeline works to
+    represent periods. They therefore carry the label. The student decided
+    (Task 4.7, Option A) never to use them in the main model, and to measure
+    in Phase 6 how much they would inflate the scores.
+
+    Blocks: ``gallery__`` (one-hot of the gallery number; no gallery ->
+    ``missing``, i.e. not on display; rare galleries -> infrequent) and
+    ``timeline__`` (``Is Timeline Work`` as 1.0 / 0.0).
+    """
+    return ColumnTransformer(
+        [
+            ("gallery", derived_category_encoder(gallery_labels, "gallery", min_count),
+             [GALLERY_COLUMN]),
+            ("timeline", FunctionTransformer(flag_table, feature_names_out="one-to-one"),
+             [TIMELINE_COLUMN]),
         ],
         sparse_threshold=0.0,
     )

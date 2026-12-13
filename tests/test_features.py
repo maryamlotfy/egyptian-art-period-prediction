@@ -5,12 +5,13 @@ import pandas as pd
 import pytest
 
 from features import (ACQUISITION_COLUMNS, DOCUMENTATION_COLUMNS, FIND_CONTEXT_COLUMNS,
-                      MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, RECORD_METADATA_COLUMNS,
+                      LEAKAGE_COLUMNS, MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, RECORD_METADATA_COLUMNS,
                       SIZE_COLUMNS, acquisition_transformer, documentation_transformer,
                       features_per_block, fill_missing_text, find_context_transformer,
-                      is_present, log10_size, material_transformer, object_type_transformer,
+                      gallery_labels, is_present, leakage_probe_transformer, log10_size, material_transformer, object_type_transformer,
                       provenance_uncertain, record_metadata_transformer, size_transformer,
                       split_multi_value)
+from report_features import DIAGNOSTIC_GROUPS, FEATURE_GROUPS, LEAKAGE_PROBES
 
 
 def _materials(rows: list[tuple]) -> pd.DataFrame:
@@ -345,3 +346,47 @@ def test_record_metadata_names_and_values():
         "has_tags__has_tags",
     ]
     assert fitted.transform(data).tolist() == [[1, 0, 1, 1], [0, 1, 0, 0]]
+
+
+# --- Group L: leakage probe (Task 4.7) ---
+
+# Columns that reveal the period and must never be read by a model group.
+TARGET_COLUMNS = ("Period", "Dynasty", "Reign", "Object Date",
+                  "Object Begin Date", "Object End Date")
+
+
+def _input_columns(transformer) -> set[str]:
+    """Every source column an unfitted ColumnTransformer reads."""
+    return {column for _, _, columns in transformer.transformers for column in columns}
+
+
+def test_gallery_labels():
+    galleries = pd.Series([122.0, np.nan, 101.0])
+    assert gallery_labels(galleries).tolist()[0::2] == ["122", "101"]
+    assert pd.isna(gallery_labels(galleries)[1])
+
+
+def test_leakage_probe_names_and_values():
+    data = pd.DataFrame({"Gallery Number": [122.0, 122.0, np.nan, np.nan, 999.0],
+                         "Is Timeline Work": [True, False, False, False, True]})
+    fitted = leakage_probe_transformer(min_count=2).fit(data.iloc[:4])
+    names = fitted.get_feature_names_out().tolist()
+    assert names == ["gallery__gallery_122", "gallery__gallery_missing",
+                     "timeline__Is Timeline Work"]
+    # A gallery never seen in fit (999) gives zeros in the gallery block.
+    assert fitted.transform(data).tolist() == [[1, 0, 1], [1, 0, 0], [0, 1, 0], [0, 1, 0],
+                                               [0, 0, 1]]
+
+
+@pytest.mark.parametrize("group", sorted({**FEATURE_GROUPS, **DIAGNOSTIC_GROUPS}))
+def test_model_groups_never_read_leakage_or_target(group):
+    groups = {**FEATURE_GROUPS, **DIAGNOSTIC_GROUPS}
+    used = _input_columns(groups[group]())
+    assert used.isdisjoint(LEAKAGE_COLUMNS)
+    assert used.isdisjoint(TARGET_COLUMNS)
+
+
+def test_leakage_probes_are_separate_from_model_groups():
+    assert set(LEAKAGE_PROBES).isdisjoint(FEATURE_GROUPS)
+    assert set(LEAKAGE_PROBES).isdisjoint(DIAGNOSTIC_GROUPS)
+    assert _input_columns(leakage_probe_transformer()) == set(LEAKAGE_COLUMNS)

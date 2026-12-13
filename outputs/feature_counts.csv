@@ -29,3 +29,6 @@ F2_record_metadata,record_flags,2,2,2,2,2
 F2_record_metadata,has_wikidata,1,1,1,1,1
 F2_record_metadata,has_tags,1,1,1,1,1
 F2_record_metadata,TOTAL,4,4,4,4,4
+L_leakage_probe,gallery,29,30,30,28,30
+L_leakage_probe,timeline,1,1,1,1,1
+L_leakage_probe,TOTAL,30,31,31,29,31
