@@ -20,6 +20,9 @@ Implemented groups:
     C. Size (Task 4.3): :func:`size_transformer`.
     D. Find context (Task 4.4): :func:`find_context_transformer`.
     E. Acquisition (Task 4.5): :func:`acquisition_transformer`.
+    F. Documentation (Task 4.6): :func:`documentation_transformer`.
+    F2. Record metadata, diagnostic only (Task 4.6):
+        :func:`record_metadata_transformer`.
 """
 
 from collections.abc import Iterable
@@ -97,6 +100,34 @@ ACQUISITION_COLUMNS: tuple[str, ...] = (CREDIT_LINE_COLUMN, EXCAVATION_COLUMN,
 # from a single accession lot, so they work as a lot identifier), and the
 # full Excavation value (its season year is close to a lot identifier; the
 # year of arrival is already in AccessionYear).
+
+# --- Group F: documentation (source columns from Phase 3, Tasks 3.1, 3.3, 3.4) ---
+MEDIUM_FLAG_COLUMNS: tuple[str, ...] = ("medium_is_uncertain", "medium_mentions_modern")
+DIM_COUNT_COLUMN = "dim_n_measurements"
+DIM_FLAG_COLUMNS: tuple[str, ...] = ("dim_has_repeated_label",)
+DIM_STATUS_COLUMN = "dim_parse_status"
+GEOGRAPHY_TYPE_COLUMN = "geography_type_clean"
+DOCUMENTATION_COLUMNS: tuple[str, ...] = (*MEDIUM_FLAG_COLUMNS, DIM_COUNT_COLUMN,
+                                          *DIM_FLAG_COLUMNS, DIM_STATUS_COLUMN,
+                                          GEOGRAPHY_TYPE_COLUMN)
+# Geography Type words that say the find spot is not certain
+# ("Probably from", "Said to be from", "Formerly considered made in").
+PROVENANCE_UNCERTAIN_PATTERN = r"probably|possibly|said to be|presumably|reportedly|formerly"
+# Only this status of dim_parse_status is used: "missing" and
+# "no_measurement" are exactly the size-missing indicator of group C.
+DIM_UNLABELED_STATUS = "unlabeled_only"
+# Not used in group F (student decision, Task 4.6): ``dim_unit_assumed`` (all
+# 139 training records come from one accession lot), ``object_name_had_royal_name``
+# (royal names must not reveal the period; 100 records, V = 0.03), Tags
+# (subject content, including "MK-Kings" and royal names: Task 4.8),
+# Metadata Date (date of a database update), and every column derived from
+# Period (``is_uncertain``, ``has_range`` ...), which is the target.
+
+# --- Group F2: record metadata (diagnostic group, not in the main model) ---
+RECORD_FLAG_COLUMNS: tuple[str, ...] = ("Is Public Domain", "Is Highlight")
+WIKIDATA_COLUMN = "Object Wikidata URL"
+TAGS_COLUMN = "tags_clean"
+RECORD_METADATA_COLUMNS: tuple[str, ...] = (*RECORD_FLAG_COLUMNS, WIKIDATA_COLUMN, TAGS_COLUMN)
 
 
 def split_multi_value(text: str) -> list[str]:
@@ -266,7 +297,7 @@ def fill_missing_category(table) -> pd.DataFrame:
     return pd.DataFrame(table).astype("object").fillna(MISSING_CATEGORY)
 
 
-def derived_category_table(table, derive, name: str) -> pd.DataFrame:
+def derived_table(table, derive, name: str) -> pd.DataFrame:
     """Apply ``derive`` (a Series -> Series rule) to a one-column table.
 
     Example: ``derive=locale_kinds, name="locale_kind"`` turns a column of
@@ -277,8 +308,36 @@ def derived_category_table(table, derive, name: str) -> pd.DataFrame:
 
 
 def _derived_name(transformer, input_features) -> list[str]:
-    """Feature name of :func:`derived_category_table`'s single output column."""
+    """Feature name of :func:`derived_table`'s single output column."""
     return [transformer.kw_args["name"]]
+
+
+def derived_column(derive, name: str) -> FunctionTransformer:
+    """Transformer that applies a fixed rule ``derive`` and names the result ``name``."""
+    return FunctionTransformer(derived_table, kw_args={"derive": derive, "name": name},
+                               feature_names_out=_derived_name)
+
+
+def flag_table(table) -> pd.DataFrame:
+    """True -> 1.0, anything else (False, missing) -> 0.0, column by column."""
+    return pd.DataFrame(table).eq(True).astype(float)
+
+
+def is_present(values: pd.Series) -> pd.Series:
+    """1.0 if the value is present and not blank, else 0.0."""
+    return (values.notna() & values.astype(str).str.strip().ne("")).astype(float)
+
+
+def provenance_uncertain(geography_types: pd.Series) -> pd.Series:
+    """1.0 if Geography Type marks the find spot as uncertain ("Probably from" ...)."""
+    return (geography_types.astype("object").fillna("").astype(str)
+            .str.contains(PROVENANCE_UNCERTAIN_PATTERN, case=False, regex=True)
+            .astype(float))
+
+
+def dim_unlabeled_only(statuses: pd.Series) -> pd.Series:
+    """1.0 if Dimensions gave numbers without labels such as "H." or "W."."""
+    return statuses.eq(DIM_UNLABELED_STATUS).astype(float)
 
 
 def category_encoder(min_count: int) -> Pipeline:
@@ -295,9 +354,7 @@ def derived_category_encoder(derive, name: str, min_count: int) -> Pipeline:
     The rule (``derive``) learns nothing; only the encoder is fitted.
     """
     return Pipeline([
-        ("derive", FunctionTransformer(derived_category_table,
-                                       kw_args={"derive": derive, "name": name},
-                                       feature_names_out=_derived_name)),
+        ("derive", derived_column(derive, name)),
         ("encode", category_encoder(min_count)),
     ])
 
@@ -366,6 +423,71 @@ def acquisition_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTransf
             ("accession_year", SimpleImputer(strategy="median"), [ACCESSION_YEAR_COLUMN]),
             ("accession_year_missing", MissingIndicator(features="all"),
              [ACCESSION_YEAR_COLUMN]),
+        ],
+        sparse_threshold=0.0,
+    )
+
+
+def documentation_transformer() -> ColumnTransformer:
+    """Group F (Task 4.6): unfitted transformer for documentation features.
+
+    These describe how the record was written, not the object: whether the
+    curator was unsure, how fully the object was measured, whether the find
+    spot is certain. All are fixed rules or passthrough; nothing is learned.
+
+    Blocks (all numeric, never missing):
+
+    * ``medium_flags__``: ``medium_is_uncertain`` ("(?)", "or" in Medium) and
+      ``medium_mentions_modern`` (modern restoration named), as 0/1.
+    * ``dim_count__dim_n_measurements``: number of measurements in
+      Dimensions (0 when Dimensions is missing; overlaps with the size
+      indicator of group C only for 0).
+    * ``dim_flags__dim_has_repeated_label``: a measurement label repeats.
+    * ``dim_unlabeled__dim_unlabeled_only``: numbers without labels.
+    * ``provenance__provenance_uncertain``: Geography Type says "Probably",
+      "Possibly", "Said to be", "Presumably", "Reportedly" or "Formerly".
+
+    Returns:
+        An unfitted ``ColumnTransformer`` that reads
+        :data:`DOCUMENTATION_COLUMNS` and outputs a dense numeric array.
+    """
+    return ColumnTransformer(
+        [
+            ("medium_flags", FunctionTransformer(flag_table, feature_names_out="one-to-one"),
+             list(MEDIUM_FLAG_COLUMNS)),
+            ("dim_count", "passthrough", [DIM_COUNT_COLUMN]),
+            ("dim_flags", FunctionTransformer(flag_table, feature_names_out="one-to-one"),
+             list(DIM_FLAG_COLUMNS)),
+            ("dim_unlabeled", derived_column(dim_unlabeled_only, "dim_unlabeled_only"),
+             [DIM_STATUS_COLUMN]),
+            ("provenance", derived_column(provenance_uncertain, "provenance_uncertain"),
+             [GEOGRAPHY_TYPE_COLUMN]),
+        ],
+        sparse_threshold=0.0,
+    )
+
+
+def record_metadata_transformer() -> ColumnTransformer:
+    """Group F2 (Task 4.6): record metadata, for a diagnostic experiment only.
+
+    These flags come from processes that happened after the object was
+    catalogued and dated (Wikidata projects, image rights, highlights,
+    subject tagging). They are strongly associated with the period
+    (``has_wikidata``: V = 0.34) for reasons that cannot be checked in the
+    data, so they may carry the label indirectly. The student decided (Task
+    4.6, Option A) to keep them out of the main model and to measure in
+    Phase 6 how much they add.
+
+    Blocks: ``record_flags__`` (``Is Public Domain``, ``Is Highlight``),
+    ``has_wikidata__has_wikidata``, ``has_tags__has_tags`` (tags present;
+    their content is not used here).
+    """
+    return ColumnTransformer(
+        [
+            ("record_flags", FunctionTransformer(flag_table, feature_names_out="one-to-one"),
+             list(RECORD_FLAG_COLUMNS)),
+            ("has_wikidata", derived_column(is_present, "has_wikidata"), [WIKIDATA_COLUMN]),
+            ("has_tags", derived_column(is_present, "has_tags"), [TAGS_COLUMN]),
         ],
         sparse_threshold=0.0,
     )

@@ -4,11 +4,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from features import (ACQUISITION_COLUMNS, FIND_CONTEXT_COLUMNS, MATERIAL_COLUMNS,
-                      OBJECT_TYPE_COLUMNS, SIZE_COLUMNS, acquisition_transformer,
+from features import (ACQUISITION_COLUMNS, DOCUMENTATION_COLUMNS, FIND_CONTEXT_COLUMNS,
+                      MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, RECORD_METADATA_COLUMNS,
+                      SIZE_COLUMNS, acquisition_transformer, documentation_transformer,
                       features_per_block, fill_missing_text, find_context_transformer,
-                      log10_size, material_transformer, object_type_transformer,
-                      size_transformer, split_multi_value)
+                      is_present, log10_size, material_transformer, object_type_transformer,
+                      provenance_uncertain, record_metadata_transformer, size_transformer,
+                      split_multi_value)
 
 
 def _materials(rows: list[tuple]) -> pd.DataFrame:
@@ -277,3 +279,69 @@ def test_acquisition_values_and_fit_median(acquisition_data):
     rows = fitted.transform(new)
     assert rows.tolist() == [[1, 0, 0, 1, 0, 1930.0, 0],
                              [0, 0, 1, 0, 1, 1913.5, 1]]
+
+
+# --- Group F: documentation ---
+
+def _documentation(rows: list[tuple]) -> pd.DataFrame:
+    return pd.DataFrame(rows, columns=list(DOCUMENTATION_COLUMNS))
+
+
+@pytest.mark.parametrize("geography_type, expected", [
+    ("From", 0.0),
+    ("From|Probably from", 1.0),
+    ("Said to be from", 1.0),
+    ("Formerly considered made in", 1.0),
+    ("(none assigned)", 0.0),
+    (np.nan, 0.0),
+])
+def test_provenance_uncertain(geography_type, expected):
+    assert provenance_uncertain(pd.Series([geography_type])).tolist() == [expected]
+
+
+def test_is_present():
+    values = pd.Series(["https://www.wikidata.org/wiki/Q1", np.nan, " "])
+    assert is_present(values).tolist() == [1.0, 0.0, 0.0]
+
+
+def test_documentation_names_and_values():
+    data = _documentation([
+        (True, False, 3, False, "parsed", "From"),
+        (False, True, 0, False, "missing", "From|Probably from"),
+        (False, np.nan, 2, True, "unlabeled_only", np.nan),
+    ])
+    fitted = documentation_transformer().fit(data)
+    assert fitted.get_feature_names_out().tolist() == [
+        "medium_flags__medium_is_uncertain",
+        "medium_flags__medium_mentions_modern",
+        "dim_count__dim_n_measurements",
+        "dim_flags__dim_has_repeated_label",
+        "dim_unlabeled__dim_unlabeled_only",
+        "provenance__provenance_uncertain",
+    ]
+    assert fitted.transform(data).tolist() == [[1, 0, 3, 0, 0, 0],
+                                               [0, 1, 0, 0, 0, 1],
+                                               [0, 0, 2, 1, 1, 0]]
+
+
+def test_documentation_excludes_decided_columns():
+    """Task 4.6 decisions: these columns are not inputs of group F."""
+    for column in ("dim_unit_assumed", "object_name_had_royal_name", "tags_clean",
+                   "is_uncertain", "has_range", "Metadata Date"):
+        assert column not in DOCUMENTATION_COLUMNS
+
+
+# --- Group F2: record metadata (diagnostic) ---
+
+def test_record_metadata_names_and_values():
+    data = pd.DataFrame([(True, False, "https://www.wikidata.org/wiki/Q1", "Scarabs"),
+                         (False, True, np.nan, np.nan)],
+                        columns=list(RECORD_METADATA_COLUMNS))
+    fitted = record_metadata_transformer().fit(data)
+    assert fitted.get_feature_names_out().tolist() == [
+        "record_flags__Is Public Domain",
+        "record_flags__Is Highlight",
+        "has_wikidata__has_wikidata",
+        "has_tags__has_tags",
+    ]
+    assert fitted.transform(data).tolist() == [[1, 0, 1, 1], [0, 1, 0, 0]]

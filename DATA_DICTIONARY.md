@@ -188,3 +188,27 @@ a group-B input (see METHODOLOGY.md §4.2).
 | `accession_year_missing` | `AccessionYear` | 0/1 | 1 if the year was missing | `accession_year_missing__missingindicator_AccessionYear` |
 
 29–32 features depending on the fold.
+
+### Group F — documentation (Task 4.6, `documentation_transformer`)
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `medium_flags` | `medium_is_uncertain`, `medium_mentions_modern` | 0/1 | Medium is uncertain / names a modern restoration | `medium_flags__medium_is_uncertain` |
+| `dim_count` | `dim_n_measurements` | number | measurements in Dimensions (0 if missing) | `dim_count__dim_n_measurements` |
+| `dim_flags` | `dim_has_repeated_label` | 0/1 | a measurement label repeats | `dim_flags__dim_has_repeated_label` |
+| `dim_unlabeled` | `dim_parse_status` | 0/1 | numbers without labels ("unlabeled_only") | `dim_unlabeled__dim_unlabeled_only` |
+| `provenance` | `geography_type_clean` | 0/1 | find spot marked "Probably / Possibly / Said to be ... from" | `provenance__provenance_uncertain` |
+
+6 features in every fold.
+
+### Group F2 — record metadata, diagnostic only (Task 4.6, `record_metadata_transformer`)
+
+Not part of the main model; used only in a Phase 6 experiment.
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `record_flags` | `Is Public Domain`, `Is Highlight` | 0/1 | Met's image-rights and highlight flags | `record_flags__Is Public Domain` |
+| `has_wikidata` | `Object Wikidata URL` | 0/1 | the object has a Wikidata item | `has_wikidata__has_wikidata` |
+| `has_tags` | `tags_clean` | 0/1 | subject tags exist (content not used) | `has_tags__has_tags` |
+
+4 features in every fold.

@@ -323,3 +323,13 @@ E_acquisition,excavator__excavator_missing,40.71
 E_acquisition,excavator__excavator_infrequent_sklearn,0.99
 E_acquisition,accession_year__AccessionYear,100.0
 E_acquisition,accession_year_missing__missingindicator_AccessionYear,1.51
+F_documentation,medium_flags__medium_is_uncertain,1.07
+F_documentation,medium_flags__medium_mentions_modern,0.23
+F_documentation,dim_count__dim_n_measurements,80.53
+F_documentation,dim_flags__dim_has_repeated_label,3.05
+F_documentation,dim_unlabeled__dim_unlabeled_only,2.09
+F_documentation,provenance__provenance_uncertain,4.52
+F2_record_metadata,record_flags__Is Public Domain,50.9
+F2_record_metadata,record_flags__Is Highlight,0.51
+F2_record_metadata,has_wikidata__has_wikidata,75.74
+F2_record_metadata,has_tags__has_tags,17.02

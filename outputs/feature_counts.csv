@@ -19,3 +19,13 @@ E_acquisition,excavator,22,21,21,21,23
 E_acquisition,accession_year,1,1,1,1,1
 E_acquisition,accession_year_missing,1,1,1,1,1
 E_acquisition,TOTAL,31,30,29,30,32
+F_documentation,medium_flags,2,2,2,2,2
+F_documentation,dim_count,1,1,1,1,1
+F_documentation,dim_flags,1,1,1,1,1
+F_documentation,dim_unlabeled,1,1,1,1,1
+F_documentation,provenance,1,1,1,1,1
+F_documentation,TOTAL,6,6,6,6,6
+F2_record_metadata,record_flags,2,2,2,2,2
+F2_record_metadata,has_wikidata,1,1,1,1,1
+F2_record_metadata,has_tags,1,1,1,1,1
+F2_record_metadata,TOTAL,4,4,4,4,4
