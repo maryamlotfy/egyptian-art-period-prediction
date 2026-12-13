@@ -16,6 +16,7 @@ on all records first would leak information from the test folds.
 
 Implemented groups:
     A. Material (Task 4.1): :func:`material_transformer`.
+    B. Object type (Task 4.2): :func:`object_type_transformer`.
 """
 
 from collections.abc import Iterable
@@ -47,6 +48,14 @@ MATERIAL_COLUMNS: tuple[str, ...] = (
     MATERIAL_LIST_COLUMN,
     MATERIAL_COUNT_COLUMN,
 )
+
+# --- Group B: object type (source columns from Phase 3, Task 3.2) ---
+OBJECT_TYPE_COLUMN = "object_type"
+OBJECT_FLAG_COLUMNS: tuple[str, ...] = ("object_is_fragment", "object_is_model")
+OBJECT_TYPE_COLUMNS: tuple[str, ...] = (OBJECT_TYPE_COLUMN, *OBJECT_FLAG_COLUMNS)
+# Not used in group B: ``object_name_had_royal_name`` describes an inscription,
+# not the object type; it is considered with the royal-name questions in
+# group F (Task 4.6, student decision).
 
 
 def split_multi_value(text: str) -> list[str]:
@@ -132,6 +141,33 @@ def material_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTransform
             ("n_materials", "passthrough", [MATERIAL_COUNT_COLUMN]),
         ],
         sparse_threshold=0.0,  # always return a dense array
+    )
+
+
+def object_type_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTransformer:
+    """Group B (Task 4.2): unfitted transformer for the object-type features.
+
+    Blocks:
+
+    * ``object_type__``: one-hot of ``object_type`` (1,455 values in
+      training; types with fewer than ``min_count`` training-fold records,
+      or unseen, share the "infrequent" column).
+    * ``object_flags__``: ``object_is_fragment`` and ``object_is_model`` as 0/1.
+
+    Args:
+        min_count: Minimum number of training-fold records for a type to get
+            its own feature.
+
+    Returns:
+        An unfitted ``ColumnTransformer`` that reads
+        :data:`OBJECT_TYPE_COLUMNS` and outputs a dense numeric array.
+    """
+    return ColumnTransformer(
+        [
+            ("object_type", one_hot_encoder(min_count), [OBJECT_TYPE_COLUMN]),
+            ("object_flags", "passthrough", list(OBJECT_FLAG_COLUMNS)),
+        ],
+        sparse_threshold=0.0,
     )
 
 

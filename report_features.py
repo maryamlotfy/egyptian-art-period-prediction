@@ -31,7 +31,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import StratifiedGroupKFold
 
 from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
-from features import features_per_block, material_transformer
+from features import features_per_block, material_transformer, object_type_transformer
 
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
 COUNTS_PATH = OUTPUT_DIR / "feature_counts.csv"
@@ -40,6 +40,7 @@ NAMES_PATH = OUTPUT_DIR / "feature_names_fold1.csv"
 # Feature groups implemented so far: name -> function returning an unfitted transformer.
 FEATURE_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
     "A_material": material_transformer,
+    "B_object_type": object_type_transformer,
 }
 
 INFREQUENT_SUFFIX = "_infrequent_sklearn"
@@ -102,9 +103,10 @@ def main() -> None:
             if fold == 1:
                 fold1_names.append(names.assign(group=group))
 
-    counts_table = (pd.DataFrame(rows)
-                    .pivot_table(index=["group", "block"], columns="fold",
-                                 values="n_features", sort=False)
+    long = pd.DataFrame(rows)
+    row_order = pd.MultiIndex.from_frame(long[["group", "block"]].drop_duplicates())
+    counts_table = (long.pivot(index=["group", "block"], columns="fold", values="n_features")
+                    .reindex(row_order)  # keep blocks in creation order, TOTAL last
                     .astype(int)
                     .add_prefix("fold_"))
     logger.info("Features per block and fold:\n%s", counts_table.to_string())

@@ -4,8 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from features import (MATERIAL_COLUMNS, features_per_block, fill_missing_text,
-                      material_transformer, split_multi_value)
+from features import (MATERIAL_COLUMNS, OBJECT_TYPE_COLUMNS, features_per_block,
+                      fill_missing_text, material_transformer,
+                      object_type_transformer, split_multi_value)
 
 
 def _materials(rows: list[tuple]) -> pd.DataFrame:
@@ -94,3 +95,49 @@ def test_unseen_value_without_infrequent_column_gives_zeros():
     fitted = material_transformer(min_count=2).fit(fit_part)
     row = fitted.transform(_materials([("obsidian", "stone", "obsidian", 1)]))[0]
     assert row.tolist() == [0, 0, 0, 1, 0, 0, 1]
+
+
+# --- Group B: object type ---
+
+def _types(rows: list[tuple]) -> pd.DataFrame:
+    return pd.DataFrame(rows, columns=list(OBJECT_TYPE_COLUMNS))
+
+
+@pytest.fixture
+def type_data() -> pd.DataFrame:
+    """2 scarabs, 2 reliefs (one a fragment), 1 model boat (rare with min_count=2)."""
+    return _types([
+        ("scarab", False, False),
+        ("scarab", False, False),
+        ("relief", True, False),
+        ("relief", False, False),
+        ("boat", False, True),
+    ])
+
+
+def test_object_type_feature_names(type_data):
+    fitted = object_type_transformer(min_count=2).fit(type_data)
+    assert fitted.get_feature_names_out().tolist() == [
+        "object_type__object_type_relief",
+        "object_type__object_type_scarab",
+        "object_type__object_type_infrequent_sklearn",  # boat (1 record)
+        "object_flags__object_is_fragment",
+        "object_flags__object_is_model",
+    ]
+
+
+def test_object_type_values_and_unseen_type(type_data):
+    fitted = object_type_transformer(min_count=2).fit(type_data)
+    rows = fitted.transform(pd.concat([type_data.iloc[[2]],
+                                       _types([("jar label", False, False)])]))
+    assert rows.tolist() == [[1, 0, 0, 1, 0],   # relief fragment
+                             [0, 0, 1, 0, 0]]   # never seen -> infrequent
+    assert np.isfinite(rows.astype(float)).all()
+
+
+def test_object_type_ignores_royal_name_flag(type_data):
+    """The royal-name flag is not an input of group B (Task 4.2 decision)."""
+    assert "object_name_had_royal_name" not in OBJECT_TYPE_COLUMNS
+    with_flag = type_data.assign(object_name_had_royal_name=True)
+    fitted = object_type_transformer(min_count=2).fit(with_flag)
+    assert not any("royal" in name for name in fitted.get_feature_names_out())

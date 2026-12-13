@@ -120,3 +120,108 @@ A_material,contains__turquoise,0.25
 A_material,contains__varnish,0.48
 A_material,contains__wood,4.98
 A_material,n_materials__n_materials,99.91
+B_object_type,object_type__object_type_amulet,5.38
+B_object_type,object_type__object_type_anklet,0.15
+B_object_type,object_type__object_type_architectural ornament,0.22
+B_object_type,object_type__object_type_arm,0.11
+B_object_type,object_type__object_type_arrow,0.16
+B_object_type,object_type__object_type_arrow point,0.14
+B_object_type,object_type__object_type_arrowhead,0.45
+B_object_type,object_type__object_type_basket,0.15
+B_object_type,object_type__object_type_bead,3.09
+B_object_type,object_type__object_type_bead plaque,0.11
+B_object_type,object_type__object_type_bottle,0.32
+B_object_type,object_type__object_type_bowl,1.09
+B_object_type,object_type__object_type_box,0.12
+B_object_type,object_type__object_type_bracelet,0.55
+B_object_type,object_type__object_type_brick,0.16
+B_object_type,object_type__object_type_broad collar,0.11
+B_object_type,object_type__object_type_canopic box,0.28
+B_object_type,object_type__object_type_canopic chest,0.24
+B_object_type,object_type__object_type_canopic jar,0.41
+B_object_type,object_type__object_type_chisel,0.15
+B_object_type,object_type__object_type_coffin,0.46
+B_object_type,object_type__object_type_comb,0.16
+B_object_type,object_type__object_type_cone,1.79
+B_object_type,object_type__object_type_cowroid,0.36
+B_object_type,object_type__object_type_cup,0.2
+B_object_type,object_type__object_type_cylinder seal,0.44
+B_object_type,object_type__object_type_dish,0.58
+B_object_type,object_type__object_type_ear stud,0.13
+B_object_type,object_type__object_type_earring,0.52
+B_object_type,object_type__object_type_figurine,0.6
+B_object_type,object_type__object_type_finger stall,0.15
+B_object_type,object_type__object_type_fish hook,0.13
+B_object_type,object_type__object_type_food,0.3
+B_object_type,object_type__object_type_foundation deposit,0.35
+B_object_type,object_type__object_type_foundation deposit plaque,1.98
+B_object_type,object_type__object_type_fragment,0.19
+B_object_type,object_type__object_type_game piece,0.6
+B_object_type,object_type__object_type_glass,0.16
+B_object_type,object_type__object_type_glass cane,0.13
+B_object_type,object_type__object_type_glass inlay,0.17
+B_object_type,object_type__object_type_glass rod,0.14
+B_object_type,object_type__object_type_hair pin,0.22
+B_object_type,object_type__object_type_head,0.7
+B_object_type,object_type__object_type_heart scarab,0.15
+B_object_type,object_type__object_type_inlay,1.17
+B_object_type,object_type__object_type_jar,2.42
+B_object_type,object_type__object_type_jar lid,0.12
+B_object_type,object_type__object_type_jug,0.18
+B_object_type,object_type__object_type_knife,0.31
+B_object_type,object_type__object_type_kohl jar,0.32
+B_object_type,object_type__object_type_kohl tube,0.22
+B_object_type,object_type__object_type_linen,0.86
+B_object_type,object_type__object_type_linen mark,0.57
+B_object_type,object_type__object_type_linen sheet,0.21
+B_object_type,object_type__object_type_mask,0.13
+B_object_type,object_type__object_type_menat,0.29
+B_object_type,object_type__object_type_mirror,0.11
+B_object_type,object_type__object_type_model,0.31
+B_object_type,object_type__object_type_mold,1.49
+B_object_type,object_type__object_type_mummy cloth,0.35
+B_object_type,object_type__object_type_mummy label,0.12
+B_object_type,object_type__object_type_music,0.25
+B_object_type,object_type__object_type_necklace,0.81
+B_object_type,object_type__object_type_offering table,0.13
+B_object_type,object_type__object_type_ointment jar,0.25
+B_object_type,object_type__object_type_ornament,0.53
+B_object_type,object_type__object_type_ostracon,1.1
+B_object_type,object_type__object_type_pad,0.11
+B_object_type,object_type__object_type_palette,0.27
+B_object_type,object_type__object_type_papyrus,0.35
+B_object_type,object_type__object_type_pendant,2.12
+B_object_type,object_type__object_type_plaque,1.04
+B_object_type,object_type__object_type_relief,7.88
+B_object_type,object_type__object_type_ring,2.12
+B_object_type,object_type__object_type_ring bezel,0.13
+B_object_type,object_type__object_type_sarcophagus,1.26
+B_object_type,object_type__object_type_scarab,12.56
+B_object_type,object_type__object_type_scaraboid,0.32
+B_object_type,object_type__object_type_seal,0.62
+B_object_type,object_type__object_type_sealing,5.03
+B_object_type,object_type__object_type_shabti,2.93
+B_object_type,object_type__object_type_sheet,0.26
+B_object_type,object_type__object_type_shell,0.14
+B_object_type,object_type__object_type_sickle,0.18
+B_object_type,object_type__object_type_spear,0.17
+B_object_type,object_type__object_type_staff,0.13
+B_object_type,object_type__object_type_statue,0.81
+B_object_type,object_type__object_type_statuette,0.95
+B_object_type,object_type__object_type_stela,0.46
+B_object_type,object_type__object_type_strainer or vase,0.15
+B_object_type,object_type__object_type_talatat,0.15
+B_object_type,object_type__object_type_tile,2.28
+B_object_type,object_type__object_type_toe stall,0.14
+B_object_type,object_type__object_type_tool,0.95
+B_object_type,object_type__object_type_unfinished bead,0.2
+B_object_type,object_type__object_type_unknown,0.13
+B_object_type,object_type__object_type_vase,2.01
+B_object_type,object_type__object_type_vessel,1.09
+B_object_type,object_type__object_type_votive,0.3
+B_object_type,object_type__object_type_votive bracelet,0.17
+B_object_type,object_type__object_type_weaving,0.11
+B_object_type,object_type__object_type_weight,0.27
+B_object_type,object_type__object_type_infrequent_sklearn,15.95
+B_object_type,object_flags__object_is_fragment,12.5
+B_object_type,object_flags__object_is_model,1.84

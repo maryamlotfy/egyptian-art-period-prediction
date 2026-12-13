@@ -148,3 +148,13 @@ feature names have the form `block__value`. Actual counts per fold:
 | `n_materials` | `n_materials` | integer | number of materials named | `n_materials__n_materials` |
 
 112–124 features depending on the fold.
+
+### Group B — object type (Task 4.2, `object_type_transformer`)
+
+| Block | Source column | Type | Meaning | Example feature |
+|---|---|---|---|---|
+| `object_type` | `object_type` | 0/1 | the object type is this value (rare or unseen → `..._infrequent_sklearn`) | `object_type__object_type_scarab` |
+| `object_flags` | `object_is_fragment`, `object_is_model` | 0/1 | the object is a fragment / a model | `object_flags__object_is_fragment` |
+
+99–107 features depending on the fold. `object_name_had_royal_name` is not
+a group-B input (see METHODOLOGY.md §4.2).
