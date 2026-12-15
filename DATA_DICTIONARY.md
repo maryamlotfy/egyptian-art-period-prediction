@@ -145,6 +145,11 @@ each cross-validation fold by the transformers in `features.py`. Output
 feature names have the form `block__value`. Actual counts per fold:
 `outputs/feature_counts.csv`; fold-1 list: `outputs/feature_names_fold1.csv`.
 
+The main model uses `main_feature_transformer()` (Task 4.9), which joins
+groups A–G; its feature names get the group as an extra prefix
+(`<group>__<block>__<value>`, e.g. `G_title_text__title__scarab`). Total
+features per fold: 714/681/715/682/718. Groups F2 and L are not part of it.
+
 ### Group A — material (Task 4.1, `material_transformer`)
 
 | Block | Source column | Type | Meaning | Example feature |

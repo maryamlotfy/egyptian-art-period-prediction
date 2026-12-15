@@ -4,14 +4,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from features import (ACQUISITION_COLUMNS, DOCUMENTATION_COLUMNS, FIND_CONTEXT_COLUMNS,
+from features import (DIAGNOSTIC_GROUPS, LEAKAGE_PROBES, MAIN_FEATURE_GROUPS,
+                      ACQUISITION_COLUMNS, DOCUMENTATION_COLUMNS, FIND_CONTEXT_COLUMNS,
                       LEAKAGE_COLUMNS, MATERIAL_COLUMNS, GroupSpreadVocabulary, OBJECT_TYPE_COLUMNS, RECORD_METADATA_COLUMNS,
                       SIZE_COLUMNS, acquisition_transformer, documentation_transformer,
                       features_per_block, fill_missing_text, find_context_transformer,
-                      gallery_labels, is_present, leakage_probe_transformer, log10_size, material_transformer, object_type_transformer,
+                      gallery_labels, input_columns, is_present, leakage_probe_transformer, log10_size, material_transformer, object_type_transformer,
                       provenance_uncertain, record_metadata_transformer, size_transformer,
-                      split_multi_value, title_text_transformer)
-from report_features import DIAGNOSTIC_GROUPS, FEATURE_GROUPS, LEAKAGE_PROBES
+                      main_feature_transformer, split_multi_value,
+                      title_text_transformer)
 
 
 def _materials(rows: list[tuple]) -> pd.DataFrame:
@@ -399,11 +400,6 @@ TARGET_COLUMNS = ("Period", "Dynasty", "Reign", "Object Date",
                   "Object Begin Date", "Object End Date")
 
 
-def _input_columns(transformer) -> set[str]:
-    """Every source column an unfitted ColumnTransformer reads."""
-    return {column for _, _, columns in transformer.transformers for column in columns}
-
-
 def test_gallery_labels():
     galleries = pd.Series([122.0, np.nan, 101.0])
     assert gallery_labels(galleries).tolist()[0::2] == ["122", "101"]
@@ -422,15 +418,61 @@ def test_leakage_probe_names_and_values():
                                                [0, 0, 1]]
 
 
-@pytest.mark.parametrize("group", sorted({**FEATURE_GROUPS, **DIAGNOSTIC_GROUPS}))
+@pytest.mark.parametrize("group", sorted({**MAIN_FEATURE_GROUPS, **DIAGNOSTIC_GROUPS}))
 def test_model_groups_never_read_leakage_or_target(group):
-    groups = {**FEATURE_GROUPS, **DIAGNOSTIC_GROUPS}
-    used = _input_columns(groups[group]())
+    groups = {**MAIN_FEATURE_GROUPS, **DIAGNOSTIC_GROUPS}
+    used = set(input_columns(groups[group]()))
     assert used.isdisjoint(LEAKAGE_COLUMNS)
     assert used.isdisjoint(TARGET_COLUMNS)
 
 
 def test_leakage_probes_are_separate_from_model_groups():
-    assert set(LEAKAGE_PROBES).isdisjoint(FEATURE_GROUPS)
+    assert set(LEAKAGE_PROBES).isdisjoint(MAIN_FEATURE_GROUPS)
     assert set(LEAKAGE_PROBES).isdisjoint(DIAGNOSTIC_GROUPS)
-    assert _input_columns(leakage_probe_transformer()) == set(LEAKAGE_COLUMNS)
+    assert set(input_columns(leakage_probe_transformer())) == set(LEAKAGE_COLUMNS)
+
+
+# --- Combined main transformer (Task 4.9) ---
+
+
+def test_input_columns_handles_string_and_list_selections():
+    # Group A names "materials" as a string (1-D input for CountVectorizer).
+    # The Task 4.7 helper split such strings into letters; this guards it.
+    columns = input_columns(material_transformer())
+    assert "materials" in columns
+    assert all(len(column) > 1 for column in columns)
+    assert len(columns) == len(set(columns))
+
+
+def test_main_transformer_never_reads_leakage_target_or_diagnostic_columns():
+    used = set(input_columns(main_feature_transformer()))
+    assert used.isdisjoint(LEAKAGE_COLUMNS)
+    assert used.isdisjoint(TARGET_COLUMNS)
+    assert used.isdisjoint(RECORD_METADATA_COLUMNS)
+
+
+def test_main_transformer_has_all_main_groups_and_exclude():
+    full = main_feature_transformer()
+    assert [name for name, _, _ in full.transformers] == list(MAIN_FEATURE_GROUPS)
+    reduced = main_feature_transformer(exclude=("G_title_text",))
+    assert "G_title_text" not in [name for name, _, _ in reduced.transformers]
+    assert "title_text" not in input_columns(reduced)
+
+
+@pytest.mark.parametrize("exclude", [("Z_unknown",), tuple(MAIN_FEATURE_GROUPS)])
+def test_main_transformer_rejects_bad_exclude(exclude):
+    with pytest.raises(ValueError):
+        main_feature_transformer(exclude=exclude)
+
+
+def test_main_transformer_output_is_sum_of_groups(fit_data):
+    # Only group A, with the default min_count (20): the 6-record table is
+    # repeated 20 times so its frequent values pass. Names get the group prefix.
+    data = pd.concat([fit_data] * 20, ignore_index=True)
+    reduced = main_feature_transformer(exclude=tuple(g for g in MAIN_FEATURE_GROUPS
+                                                     if g != "A_material"))
+    fitted = reduced.fit(data)
+    alone = material_transformer().fit(data)
+    assert fitted.get_feature_names_out().tolist() == [
+        f"A_material__{name}" for name in alone.get_feature_names_out()]
+    assert np.array_equal(fitted.transform(data), alone.transform(data))

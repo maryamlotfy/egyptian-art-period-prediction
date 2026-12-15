@@ -1,10 +1,10 @@
 """Phase 4: fit each feature group inside the real CV folds and report it.
 
-This script trains no model. For every feature group in
-:data:`FEATURE_GROUPS`, :data:`DIAGNOSTIC_GROUPS` and :data:`LEAKAGE_PROBES`,
+This script trains no model. For every group of
+``features.MAIN_FEATURE_GROUPS``, the combined main transformer
+(``ALL_main``, rows per group), ``DIAGNOSTIC_GROUPS`` and ``LEAKAGE_PROBES``,
 and every StratifiedGroupKFold fold of the training records, it fits the
-group's transformer on the fold's training part only
-(as Phase 5 will) and records:
+transformer on the fold's training part only (as Phase 5 will) and records:
 
 * how many features the group produces, per block;
 * how many held-out records have a value the fit treated as rare or never
@@ -17,7 +17,8 @@ set is part of what is learned.
 Outputs:
     ``outputs/feature_counts.csv``: features per group, block and fold.
     ``outputs/feature_names_fold1.csv``: every feature of fold 1 with the
-        share of fold-1 training records in which it is non-zero.
+        share of fold-1 training records in which it is non-zero (per
+        group; ``ALL_main`` is not repeated there).
 
 Run from the project root (after build_clean_dataset.py):
     .venv/bin/python report_features.py
@@ -32,37 +33,21 @@ from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import StratifiedGroupKFold
 
 from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
-from features import (acquisition_transformer, documentation_transformer, features_per_block,
-                      find_context_transformer, leakage_probe_transformer,
-                      material_transformer, object_type_transformer,
-                      record_metadata_transformer, size_transformer,
-                      title_text_transformer)
+from features import (DIAGNOSTIC_GROUPS, LEAKAGE_PROBES, MAIN_FEATURE_GROUPS,
+                      features_per_block, main_feature_transformer)
+
+# Everything reported: each group alone, then all main-model groups together.
+COMBINED_NAME = "ALL_main"
+REPORTED_TRANSFORMERS: dict[str, Callable[[], ColumnTransformer]] = {
+    **MAIN_FEATURE_GROUPS,
+    COMBINED_NAME: main_feature_transformer,
+    **DIAGNOSTIC_GROUPS,
+    **LEAKAGE_PROBES,
+}
 
 CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
 COUNTS_PATH = OUTPUT_DIR / "feature_counts.csv"
 NAMES_PATH = OUTPUT_DIR / "feature_names_fold1.csv"
-
-# Feature groups implemented so far: name -> function returning an unfitted transformer.
-FEATURE_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
-    "A_material": material_transformer,
-    "B_object_type": object_type_transformer,
-    "C_size": size_transformer,
-    "D_find_context": find_context_transformer,
-    "E_acquisition": acquisition_transformer,
-    "F_documentation": documentation_transformer,
-    "G_title_text": title_text_transformer,
-}
-
-# Groups built only for diagnostic experiments in Phase 6, not for the main model.
-DIAGNOSTIC_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
-    "F2_record_metadata": record_metadata_transformer,
-}
-
-# Columns that reveal the period (Task 4.7): only for the Phase 6 experiment
-# that measures how much leakage would inflate the scores.
-LEAKAGE_PROBES: dict[str, Callable[[], ColumnTransformer]] = {
-    "L_leakage_probe": leakage_probe_transformer,
-}
 
 INFREQUENT_SUFFIX = "_infrequent_sklearn"
 
@@ -110,7 +95,7 @@ def main() -> None:
     logger.info("Training records: %d in %d folds", len(train), len(folds))
 
     rows, fold1_names = [], []
-    for group, make_transformer in {**FEATURE_GROUPS, **DIAGNOSTIC_GROUPS, **LEAKAGE_PROBES}.items():
+    for group, make_transformer in REPORTED_TRANSFORMERS.items():
         for fold, (fit_index, held_index) in enumerate(folds, start=1):
             counts, n_infrequent, names = report_fold(
                 make_transformer(), train.iloc[fit_index], train.iloc[held_index])
@@ -121,7 +106,7 @@ def main() -> None:
                          "n_features": int(counts.sum())})
             logger.info("%s fold %d: %d features; %d of %d held-out records infrequent",
                         group, fold, counts.sum(), n_infrequent, len(held_index))
-            if fold == 1:
+            if fold == 1 and group != COMBINED_NAME:
                 fold1_names.append(names.assign(group=group))
 
     long = pd.DataFrame(rows)

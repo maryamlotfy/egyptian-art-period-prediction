@@ -28,6 +28,14 @@ F_documentation,TOTAL,6,6,6,6,6
 G_title_text,title,350,335,352,325,356
 G_title_text,tags,34,34,37,33,33
 G_title_text,TOTAL,384,369,389,358,389
+ALL_main,A_material,121,112,124,122,122
+ALL_main,B_object_type,105,99,102,107,103
+ALL_main,C_size,2,2,2,2,2
+ALL_main,D_find_context,65,63,63,57,64
+ALL_main,E_acquisition,31,30,29,30,32
+ALL_main,F_documentation,6,6,6,6,6
+ALL_main,G_title_text,384,369,389,358,389
+ALL_main,TOTAL,714,681,715,682,718
 F2_record_metadata,record_flags,2,2,2,2,2
 F2_record_metadata,has_wikidata,1,1,1,1,1
 F2_record_metadata,has_tags,1,1,1,1,1

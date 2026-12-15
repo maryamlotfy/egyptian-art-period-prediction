@@ -26,9 +26,15 @@ Implemented groups:
     G. Title text and tags (Task 4.8): :func:`title_text_transformer`.
     L. Leakage probe, never in a model except the Phase 6 leakage
        experiment (Task 4.7): :func:`leakage_probe_transformer`.
+
+Combined (Task 4.9): :func:`main_feature_transformer` joins the groups of
+:data:`MAIN_FEATURE_GROUPS` (A-G) for the main model. F2 and L are kept in
+separate registries (:data:`DIAGNOSTIC_GROUPS`, :data:`LEAKAGE_PROBES`).
+Scaling is not done here: models that need it (KNN, SVM, neural network)
+add it in their own pipeline (Phase 5).
 """
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Sequence
 
 import numpy as np
 import pandas as pd
@@ -642,6 +648,75 @@ def leakage_probe_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTran
         ],
         sparse_threshold=0.0,
     )
+
+
+# --- Registries (Task 4.9) ----------------------------------------------------
+# Name -> function returning an unfitted transformer. The name becomes the
+# prefix of every output feature of the combined transformer.
+
+# The main model's feature groups (A-G).
+MAIN_FEATURE_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
+    "A_material": material_transformer,
+    "B_object_type": object_type_transformer,
+    "C_size": size_transformer,
+    "D_find_context": find_context_transformer,
+    "E_acquisition": acquisition_transformer,
+    "F_documentation": documentation_transformer,
+    "G_title_text": title_text_transformer,
+}
+
+# Groups built only for diagnostic experiments in Phase 6, not for the main model.
+DIAGNOSTIC_GROUPS: dict[str, Callable[[], ColumnTransformer]] = {
+    "F2_record_metadata": record_metadata_transformer,
+}
+
+# Columns that reveal the period (Task 4.7): only for the Phase 6 experiment
+# that measures how much leakage would inflate the scores.
+LEAKAGE_PROBES: dict[str, Callable[[], ColumnTransformer]] = {
+    "L_leakage_probe": leakage_probe_transformer,
+}
+
+
+def input_columns(transformer: ColumnTransformer) -> list[str]:
+    """Every source column an unfitted ColumnTransformer reads, in first-use order.
+
+    A block may name its column as a list (``["region_clean"]``) or as a
+    single string (``"materials"``, for text tools that need a 1-D column);
+    both are handled.
+    """
+    columns: list[str] = []
+    for _, _, selected in transformer.transformers:
+        for column in ([selected] if isinstance(selected, str) else selected):
+            if column not in columns:
+                columns.append(column)
+    return columns
+
+
+def main_feature_transformer(exclude: Sequence[str] = ()) -> ColumnTransformer:
+    """Task 4.9: unfitted transformer for all main-model groups (A-G).
+
+    Each group reads only its own source columns. Output names have the form
+    ``<group>__<block>__<value>``, e.g. ``A_material__material__primary_material_faience``.
+
+    Args:
+        exclude: Group names (keys of :data:`MAIN_FEATURE_GROUPS`) to leave
+            out, for the Phase 6 ablation experiments, e.g.
+            ``exclude=("G_title_text",)``.
+
+    Raises:
+        ValueError: If ``exclude`` names an unknown group, or leaves no group.
+    """
+    unknown = set(exclude) - set(MAIN_FEATURE_GROUPS)
+    if unknown:
+        raise ValueError(f"Unknown feature groups: {sorted(unknown)}")
+    blocks = []
+    for group, make_transformer in MAIN_FEATURE_GROUPS.items():
+        if group not in exclude:
+            transformer = make_transformer()
+            blocks.append((group, transformer, input_columns(transformer)))
+    if not blocks:
+        raise ValueError("No feature group left after exclusion")
+    return ColumnTransformer(blocks, sparse_threshold=0.0)
 
 
 def features_per_block(feature_names: Iterable[str]) -> pd.Series:
