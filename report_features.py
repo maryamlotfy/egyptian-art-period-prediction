@@ -30,9 +30,11 @@ from collections.abc import Callable
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.model_selection import StratifiedGroupKFold
 
-from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
+from config import OUTPUT_DIR
+# The folds and the training-record selection are shared with Phase 5 and
+# now live in evaluation.py; ``report_features.grouped_folds`` still works.
+from evaluation import CLEAN_PATH, grouped_folds, load_training_records
 from features import (DIAGNOSTIC_GROUPS, LEAKAGE_PROBES, MAIN_FEATURE_GROUPS,
                       features_per_block, main_feature_transformer)
 
@@ -45,19 +47,12 @@ REPORTED_TRANSFORMERS: dict[str, Callable[[], ColumnTransformer]] = {
     **LEAKAGE_PROBES,
 }
 
-CLEAN_PATH = PROCESSED_DIR / "egyptian_clean.csv"
 COUNTS_PATH = OUTPUT_DIR / "feature_counts.csv"
 NAMES_PATH = OUTPUT_DIR / "feature_names_fold1.csv"
 
 INFREQUENT_SUFFIX = "_infrequent_sklearn"
 
 logger = logging.getLogger(__name__)
-
-
-def grouped_folds(train: pd.DataFrame) -> list[tuple[np.ndarray, np.ndarray]]:
-    """The project's CV folds: StratifiedGroupKFold on ``class_label`` / ``cv_group``."""
-    splitter = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
-    return list(splitter.split(train, train["class_label"], groups=train["cv_group"]))
 
 
 def report_fold(transformer: ColumnTransformer, fit_part: pd.DataFrame,
@@ -89,8 +84,7 @@ def report_fold(transformer: ColumnTransformer, fit_part: pd.DataFrame,
 def main() -> None:
     """Report every feature group on every fold and save the tables."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    data = pd.read_csv(CLEAN_PATH, low_memory=False)
-    train = data[data["modeling_role"] == "train"].reset_index(drop=True)
+    train = load_training_records(CLEAN_PATH)
     folds = grouped_folds(train)
     logger.info("Training records: %d in %d folds", len(train), len(folds))
 

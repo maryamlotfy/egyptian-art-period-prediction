@@ -1,0 +1,2 @@
+model,macro_f1_mean,macro_f1_std,balanced_accuracy_mean,balanced_accuracy_std,accuracy_mean,accuracy_std
+majority_baseline,0.0614,0.0016,0.0909,0.0,0.5101,0.0199

@@ -1,0 +1,206 @@
+"""Phase 5: shared evaluation harness for every classification model.
+
+Every model of Phase 5 is evaluated in exactly the same way:
+
+* the same training records (``modeling_role == "train"``);
+* the same 5 StratifiedGroupKFold folds (target ``class_label``, groups
+  ``cv_group``, seed ``config.RANDOM_SEED``), so no accession lot is ever
+  split between a fold's training and test part;
+* a fresh, unfitted ``Pipeline`` per fold (feature transformer + model), so
+  every fitted step (category lists, vocabularies, imputation medians,
+  scalers, the model) learns from the fold's training part only;
+* the same metrics: Macro F1 (primary), balanced accuracy and accuracy per
+  fold; precision, recall and F1 per class; and a confusion matrix, all
+  computed over the 11 classes of :data:`period_mapping.CLASSES`.
+
+Input of :func:`evaluate_model`: a function that builds an unfitted pipeline,
+the training records and the folds. Output: an :class:`EvaluationResult`
+with one row of scores per fold and one out-of-fold (OOF) prediction per
+training record (the prediction of the fold model that did not see it).
+"""
+
+import logging
+import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_matrix,
+                             f1_score, precision_recall_fscore_support)
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.pipeline import Pipeline
+
+from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
+from period_mapping import CLASSES
+
+CLEAN_PATH: Path = PROCESSED_DIR / "egyptian_clean.csv"
+MODELS_DIR: Path = OUTPUT_DIR / "models"
+
+TARGET_COLUMN = "class_label"
+GROUP_COLUMN = "cv_group"
+ROLE_COLUMN = "modeling_role"
+TRAIN_ROLE = "train"
+ID_COLUMN = "Object ID"
+
+FOLD_SCORES_PATH: Path = MODELS_DIR / "fold_scores.csv"
+SUMMARY_PATH: Path = MODELS_DIR / "model_summary.csv"
+
+# Per-fold metrics, in the order they are reported; the first is primary.
+METRICS: tuple[str, ...] = ("macro_f1", "balanced_accuracy", "accuracy")
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class EvaluationResult:
+    """Everything one model produced on the folds.
+
+    Attributes:
+        model: The model's name.
+        fold_scores: One row per fold: ``model``, ``fold``, ``n_fit``,
+            ``n_test``, the :data:`METRICS` and ``fit_seconds``.
+        oof: One row per training record: ``Object ID``, ``cv_group``,
+            ``fold``, ``true`` and ``predicted``.
+    """
+
+    model: str
+    fold_scores: pd.DataFrame
+    oof: pd.DataFrame
+
+
+def load_training_records(path: Path = CLEAN_PATH) -> pd.DataFrame:
+    """The training records (``modeling_role == "train"``) of the cleaned dataset."""
+    data = pd.read_csv(path, low_memory=False)
+    return data[data[ROLE_COLUMN] == TRAIN_ROLE].reset_index(drop=True)
+
+
+def grouped_folds(train: pd.DataFrame) -> list[tuple[np.ndarray, np.ndarray]]:
+    """The project's CV folds: StratifiedGroupKFold on ``class_label`` / ``cv_group``.
+
+    Returns:
+        ``N_FOLDS`` pairs ``(fit_index, test_index)`` of row positions.
+    """
+    splitter = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
+    return list(splitter.split(train, train[TARGET_COLUMN], groups=train[GROUP_COLUMN]))
+
+
+def score_predictions(y_true, y_pred) -> dict[str, float]:
+    """The per-fold metrics of :data:`METRICS`.
+
+    Macro F1 is the unweighted mean of the F1 of all 11 classes, so a class
+    the model never predicts counts as F1 = 0 (``zero_division=0``).
+    Balanced accuracy is the mean recall over the classes present in
+    ``y_true``.
+
+    Example: always predicting "New Kingdom" gives an accuracy equal to the
+    New Kingdom share but a Macro F1 of only (F1 of New Kingdom) / 11.
+    """
+    return {
+        "macro_f1": f1_score(y_true, y_pred, labels=list(CLASSES), average="macro",
+                             zero_division=0),
+        "balanced_accuracy": balanced_accuracy_score(y_true, y_pred),
+        "accuracy": accuracy_score(y_true, y_pred),
+    }
+
+
+def evaluate_model(model: str, make_pipeline: Callable[[], Pipeline],
+                   train: pd.DataFrame,
+                   folds: list[tuple[np.ndarray, np.ndarray]]) -> EvaluationResult:
+    """Fit a fresh pipeline on each fold's training part and score its test part.
+
+    Args:
+        model: Name used in the result tables.
+        make_pipeline: Returns a new, unfitted pipeline that takes the
+            records' columns and predicts ``class_label``.
+        train: Training records with ``class_label``, ``cv_group`` and
+            ``Object ID`` plus the columns the pipeline reads.
+        folds: ``(fit_index, test_index)`` pairs, e.g. from :func:`grouped_folds`.
+
+    Raises:
+        ValueError: If the test parts do not cover every record exactly once.
+    """
+    covered = np.sort(np.concatenate([test_index for _, test_index in folds]))
+    if not np.array_equal(covered, np.arange(len(train))):
+        raise ValueError("The test parts of the folds must cover every record exactly once")
+
+    y = train[TARGET_COLUMN]
+    score_rows, oof_parts = [], []
+    for fold, (fit_index, test_index) in enumerate(folds, start=1):
+        start = time.perf_counter()
+        pipeline = make_pipeline().fit(train.iloc[fit_index], y.iloc[fit_index])
+        fit_seconds = time.perf_counter() - start
+        predicted = pipeline.predict(train.iloc[test_index])
+        scores = score_predictions(y.iloc[test_index], predicted)
+        score_rows.append({"model": model, "fold": fold, "n_fit": len(fit_index),
+                           "n_test": len(test_index), **scores,
+                           "fit_seconds": round(fit_seconds, 2)})
+        oof_parts.append(pd.DataFrame({
+            ID_COLUMN: train[ID_COLUMN].iloc[test_index].to_numpy(),
+            GROUP_COLUMN: train[GROUP_COLUMN].iloc[test_index].to_numpy(),
+            "fold": fold,
+            "true": y.iloc[test_index].to_numpy(),
+            "predicted": predicted,
+        }))
+        logger.info("%s fold %d: macro F1 %.3f, balanced acc %.3f, acc %.3f (%.1f s)",
+                    model, fold, scores["macro_f1"], scores["balanced_accuracy"],
+                    scores["accuracy"], fit_seconds)
+    return EvaluationResult(model, pd.DataFrame(score_rows), pd.concat(oof_parts, ignore_index=True))
+
+
+def summarize(fold_scores: pd.DataFrame) -> pd.DataFrame:
+    """Mean and standard deviation of each metric over the folds, one row per model."""
+    summary = fold_scores.groupby("model", sort=False)[list(METRICS)].agg(["mean", "std"])
+    summary.columns = [f"{metric}_{stat}" for metric, stat in summary.columns]
+    return summary.reset_index()
+
+
+def per_class_table(oof: pd.DataFrame) -> pd.DataFrame:
+    """Precision, recall, F1 and support per class, from all OOF predictions."""
+    precision, recall, f1, support = precision_recall_fscore_support(
+        oof["true"], oof["predicted"], labels=list(CLASSES), zero_division=0)
+    n_predicted = oof["predicted"].value_counts().reindex(CLASSES, fill_value=0)
+    return pd.DataFrame({"class_label": CLASSES, "precision": precision, "recall": recall,
+                         "f1": f1, "support": support,
+                         "n_predicted": n_predicted.to_numpy()})
+
+
+def confusion_table(oof: pd.DataFrame) -> pd.DataFrame:
+    """Confusion matrix of the OOF predictions: rows = true class, columns = predicted."""
+    matrix = confusion_matrix(oof["true"], oof["predicted"], labels=list(CLASSES))
+    return pd.DataFrame(matrix, index=pd.Index(CLASSES, name="true"),
+                        columns=pd.Index(CLASSES, name="predicted"))
+
+
+def save_result(result: EvaluationResult, out_dir: Path = MODELS_DIR) -> None:
+    """Save one model's OOF predictions, per-class table and confusion matrix.
+
+    Files: ``oof_predictions_<model>.csv``, ``per_class_<model>.csv`` and
+    ``confusion_<model>.csv`` in ``out_dir``.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    result.oof.to_csv(out_dir / f"oof_predictions_{result.model}.csv", index=False)
+    per_class_table(result.oof).round(4).to_csv(out_dir / f"per_class_{result.model}.csv",
+                                                index=False)
+    confusion_table(result.oof).to_csv(out_dir / f"confusion_{result.model}.csv")
+
+
+def save_fold_scores(results: list[EvaluationResult],
+                     scores_path: Path = FOLD_SCORES_PATH,
+                     summary_path: Path = SUMMARY_PATH) -> pd.DataFrame:
+    """Write the per-fold scores and the per-model summary; return the summary.
+
+    Rows of models evaluated now replace their earlier rows; rows of other
+    models already in the file are kept, so models can be run one at a time.
+    """
+    new_scores = pd.concat([result.fold_scores for result in results], ignore_index=True)
+    if scores_path.is_file():
+        old_scores = pd.read_csv(scores_path)
+        old_scores = old_scores[~old_scores["model"].isin(new_scores["model"])]
+        new_scores = pd.concat([old_scores, new_scores], ignore_index=True)
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    new_scores.round(4).to_csv(scores_path, index=False)
+    summary = summarize(new_scores).round(4)
+    summary.to_csv(summary_path, index=False)
+    return summary
