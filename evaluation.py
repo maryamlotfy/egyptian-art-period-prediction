@@ -49,6 +49,15 @@ SUMMARY_PATH: Path = MODELS_DIR / "model_summary.csv"
 
 # Per-fold metrics, in the order they are reported; the first is primary.
 METRICS: tuple[str, ...] = ("macro_f1", "balanced_accuracy", "accuracy")
+# Macro F1 on the fold's own training part (Task 5.2). Compared with
+# ``macro_f1`` (test part) it shows how much a model memorises: a large gap
+# means overfitting.
+FIT_METRIC = "fit_macro_f1"
+SUMMARY_METRICS: tuple[str, ...] = (*METRICS, FIT_METRIC)
+
+# Optional function that describes a fitted pipeline, e.g. the depth of a
+# tree; its keys become extra columns of the fold scores.
+Describer = Callable[[Pipeline], dict[str, float]]
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +69,8 @@ class EvaluationResult:
     Attributes:
         model: The model's name.
         fold_scores: One row per fold: ``model``, ``fold``, ``n_fit``,
-            ``n_test``, the :data:`METRICS` and ``fit_seconds``.
+            ``n_test``, the :data:`METRICS`, ``fit_macro_f1``,
+            ``fit_seconds`` and any columns of the model's describer.
         oof: One row per training record: ``Object ID``, ``cv_group``,
             ``fold``, ``true`` and ``predicted``.
     """
@@ -107,7 +117,8 @@ def score_predictions(y_true, y_pred) -> dict[str, float]:
 
 def evaluate_model(model: str, make_pipeline: Callable[[], Pipeline],
                    train: pd.DataFrame,
-                   folds: list[tuple[np.ndarray, np.ndarray]]) -> EvaluationResult:
+                   folds: list[tuple[np.ndarray, np.ndarray]],
+                   describe: Describer | None = None) -> EvaluationResult:
     """Fit a fresh pipeline on each fold's training part and score its test part.
 
     Args:
@@ -117,6 +128,8 @@ def evaluate_model(model: str, make_pipeline: Callable[[], Pipeline],
         train: Training records with ``class_label``, ``cv_group`` and
             ``Object ID`` plus the columns the pipeline reads.
         folds: ``(fit_index, test_index)`` pairs, e.g. from :func:`grouped_folds`.
+        describe: Optional function of the fitted pipeline whose result
+            (e.g. ``{"tree_depth": 41}``) is added to the fold's row.
 
     Raises:
         ValueError: If the test parts do not cover every record exactly once.
@@ -133,9 +146,12 @@ def evaluate_model(model: str, make_pipeline: Callable[[], Pipeline],
         fit_seconds = time.perf_counter() - start
         predicted = pipeline.predict(train.iloc[test_index])
         scores = score_predictions(y.iloc[test_index], predicted)
+        fit_scores = score_predictions(y.iloc[fit_index], pipeline.predict(train.iloc[fit_index]))
+        details = describe(pipeline) if describe is not None else {}
         score_rows.append({"model": model, "fold": fold, "n_fit": len(fit_index),
                            "n_test": len(test_index), **scores,
-                           "fit_seconds": round(fit_seconds, 2)})
+                           FIT_METRIC: fit_scores["macro_f1"],
+                           "fit_seconds": round(fit_seconds, 2), **details})
         oof_parts.append(pd.DataFrame({
             ID_COLUMN: train[ID_COLUMN].iloc[test_index].to_numpy(),
             GROUP_COLUMN: train[GROUP_COLUMN].iloc[test_index].to_numpy(),
@@ -143,15 +159,16 @@ def evaluate_model(model: str, make_pipeline: Callable[[], Pipeline],
             "true": y.iloc[test_index].to_numpy(),
             "predicted": predicted,
         }))
-        logger.info("%s fold %d: macro F1 %.3f, balanced acc %.3f, acc %.3f (%.1f s)",
-                    model, fold, scores["macro_f1"], scores["balanced_accuracy"],
-                    scores["accuracy"], fit_seconds)
+        logger.info("%s fold %d: macro F1 %.3f (fit part %.3f), balanced acc %.3f, "
+                    "acc %.3f (%.1f s) %s", model, fold, scores["macro_f1"],
+                    fit_scores["macro_f1"], scores["balanced_accuracy"], scores["accuracy"],
+                    fit_seconds, details or "")
     return EvaluationResult(model, pd.DataFrame(score_rows), pd.concat(oof_parts, ignore_index=True))
 
 
 def summarize(fold_scores: pd.DataFrame) -> pd.DataFrame:
     """Mean and standard deviation of each metric over the folds, one row per model."""
-    summary = fold_scores.groupby("model", sort=False)[list(METRICS)].agg(["mean", "std"])
+    summary = fold_scores.groupby("model", sort=False)[list(SUMMARY_METRICS)].agg(["mean", "std"])
     summary.columns = [f"{metric}_{stat}" for metric, stat in summary.columns]
     return summary.reset_index()
 
@@ -199,8 +216,11 @@ def save_fold_scores(results: list[EvaluationResult],
         old_scores = pd.read_csv(scores_path)
         old_scores = old_scores[~old_scores["model"].isin(new_scores["model"])]
         new_scores = pd.concat([old_scores, new_scores], ignore_index=True)
+    # Round before summarizing, so that the summary is computed from exactly the
+    # stored values whether a model was run now or read back from the file.
+    new_scores = new_scores.round(4)
     scores_path.parent.mkdir(parents=True, exist_ok=True)
-    new_scores.round(4).to_csv(scores_path, index=False)
+    new_scores.to_csv(scores_path, index=False)
     summary = summarize(new_scores).round(4)
     summary.to_csv(summary_path, index=False)
     return summary

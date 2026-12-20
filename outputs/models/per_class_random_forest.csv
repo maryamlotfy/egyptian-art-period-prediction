@@ -1,0 +1,12 @@
+class_label,precision,recall,f1,support,n_predicted
+Prehistoric,0.3931,0.3654,0.3787,156,145
+Predynastic,0.5378,0.7638,0.6312,652,926
+Early Dynastic,0.5611,0.4838,0.5196,370,319
+Old Kingdom,0.5669,0.6842,0.6201,551,665
+Middle Kingdom,0.7375,0.81,0.7721,4742,5208
+Second Intermediate Period,0.3741,0.6754,0.4816,570,1029
+New Kingdom,0.8733,0.7451,0.8041,11823,10087
+Third Intermediate Period,0.6996,0.6883,0.6939,1357,1335
+Late Period,0.3857,0.4911,0.4321,1745,2222
+Ptolemaic Period,0.2082,0.1902,0.1988,531,485
+Roman Period,0.5515,0.6104,0.5794,711,787

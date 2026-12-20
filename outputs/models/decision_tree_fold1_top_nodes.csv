@@ -1,0 +1,16 @@
+path,depth,n_records,feature,threshold,question,is_binary_question,top_class,top_share,is_leaf,has_more
+root,0,18306,A: primary_material_flint,0.5,A: primary_material_flint?,True,Middle Kingdom,0.091,False,False
+L,1,17967,G: scarab,0.5,G: scarab?,True,Roman Period,0.102,False,False
+LL,2,15561,G: shabti,0.5,G: shabti?,True,Roman Period,0.118,False,False
+LLL,3,14992,D: subregion_clean_Saqqara,0.5,D: subregion_clean_Saqqara?,True,Roman Period,0.126,False,True
+LLR,3,569,C: log10_dim_max_cm,1.17463880777359,C: log10_dim_max_cm <= 1.17,False,Third Intermediate Period,0.896,False,True
+LR,2,2406,F: dim_n_measurements,2.5,F: dim_n_measurements <= 2.5,False,Second Intermediate Period,0.65,False,False
+LRL,3,1648,G: with,0.5,G: with?,True,Second Intermediate Period,0.772,False,True
+LRR,3,758,D: region_clean_Memphite Region,0.5,D: region_clean_Memphite Region?,True,Third Intermediate Period,0.256,False,True
+R,1,339,E: excavator_BSAE/Caton-Thompson,0.5,E: excavator_BSAE/Caton-Thompson?,True,Prehistoric,0.763,False,False
+RL,2,267,D: region_clean_Northern Upper Egypt,0.5,D: region_clean_Northern Upper Egypt?,True,Prehistoric,0.859,False,False
+RLL,3,252,E: acquisition_method_fund,0.5,E: acquisition_method_fund?,True,Prehistoric,0.896,False,True
+RLR,3,15,D: locale_kind_other,0.5,D: locale_kind_other?,True,Early Dynastic,0.828,False,True
+RR,2,72,C: missingindicator_dim_max_cm,0.5,C: missingindicator_dim_max_cm?,True,Predynastic,0.73,False,False
+RRL,3,2,,,,False,Prehistoric,1.0,True,False
+RRR,3,70,B: object_type_knife,0.5,B: object_type_knife?,True,Predynastic,0.82,False,True

@@ -7,7 +7,7 @@ from sklearn.dummy import DummyClassifier
 from sklearn.pipeline import Pipeline
 
 from evaluation import (CLASSES, confusion_table, evaluate_model, grouped_folds,
-                        per_class_table, save_fold_scores, score_predictions)
+                        per_class_table, save_fold_scores, score_predictions, summarize)
 
 NK, MK, LP = "New Kingdom", "Middle Kingdom", "Late Period"
 
@@ -90,7 +90,8 @@ def test_per_class_and_confusion_tables():
 def test_save_fold_scores_replaces_rerun_model_and_keeps_others(tmp_path):
     def scores(model, value):
         return pd.DataFrame({"model": model, "fold": [1, 2], "macro_f1": value,
-                             "balanced_accuracy": value, "accuracy": value})
+                             "balanced_accuracy": value, "accuracy": value,
+                             "fit_macro_f1": value})
 
     class Result:  # only .fold_scores is used
         def __init__(self, frame):
@@ -102,3 +103,33 @@ def test_save_fold_scores_replaces_rerun_model_and_keeps_others(tmp_path):
     saved = pd.read_csv(paths["scores_path"])
     assert len(saved) == 4
     assert summary.set_index("model")["macro_f1_mean"].to_dict() == {"b": 0.2, "a": 0.5}
+
+
+
+def test_save_fold_scores_summary_uses_the_stored_rounded_scores(tmp_path):
+    # Stored (4 decimals): 0.0001, 0.0001, 0.0 -> mean 0.0001. The unrounded
+    # mean would be 0.0000433 -> 0.0, which the stored rows cannot reproduce.
+    frame = pd.DataFrame({"model": "a", "fold": [1, 2, 3],
+                          "macro_f1": [0.00006, 0.00006, 0.00001],
+                          "balanced_accuracy": 0.5, "accuracy": 0.5, "fit_macro_f1": 0.5})
+
+    class Result:  # only .fold_scores is used
+        fold_scores = frame
+
+    paths = {"scores_path": tmp_path / "s.csv", "summary_path": tmp_path / "m.csv"}
+    summary = save_fold_scores([Result()], **paths)
+    assert summary.loc[0, "macro_f1_mean"] == 0.0001
+    from_file = summarize(pd.read_csv(paths["scores_path"])).round(4)
+    pd.testing.assert_frame_equal(summary, from_file)
+
+def test_fit_macro_f1_uses_fit_part_and_describer_adds_columns():
+    # Fit part: 2 MK, 1 NK -> majority MK; on the fit part F1(MK) = 0.8.
+    train = _records([MK, MK, NK, NK, NK], ["a", "a", "b", "c", "c"])
+    folds = [(np.array([0, 1, 2]), np.array([3, 4])),
+             (np.array([3, 4]), np.array([0, 1, 2]))]
+    result = evaluate_model("baseline", _majority_pipeline, train, folds,
+                            describe=lambda pipeline: {"n_classes_seen": len(pipeline.classes_)})
+    first = result.fold_scores.iloc[0]
+    assert first["fit_macro_f1"] == pytest.approx(0.8 / len(CLASSES))
+    assert first["macro_f1"] == 0.0  # test part is all NK, predicted MK
+    assert result.fold_scores["n_classes_seen"].tolist() == [2, 1]
