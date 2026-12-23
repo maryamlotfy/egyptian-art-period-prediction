@@ -1,0 +1,13 @@
+class_label,records,lots,largest_lot,largest_lot_share,f1,f1_equal_lots,f1_without_largest_lot
+Prehistoric,156,13,06.322,0.2692,0.4116,0.5516,0.4506
+Predynastic,652,57,10.176,0.1288,0.6975,0.6692,0.6684
+Early Dynastic,370,47,12.181,0.2189,0.5945,0.447,0.6088
+Old Kingdom,551,93,14.7,0.2414,0.5544,0.6157,0.4796
+Middle Kingdom,4742,152,20.3,0.2318,0.7707,0.6006,0.7093
+Second Intermediate Period,570,47,26.7,0.2316,0.4439,0.2302,0.3719
+New Kingdom,11823,379,17.10,0.1287,0.8054,0.6855,0.7736
+Third Intermediate Period,1357,100,25.3,0.3987,0.6745,0.2765,0.5634
+Late Period,1745,171,23.3,0.1433,0.4084,0.4578,0.432
+Ptolemaic Period,531,111,22.3,0.3107,0.3858,0.346,0.2653
+Roman Period,711,95,10.130,0.3671,0.5167,0.3626,0.4697
+MACRO,23208,709,,,0.5694,0.4766,

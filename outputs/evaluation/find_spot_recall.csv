@@ -1,0 +1,37 @@
+model,class_label,comparable,n_seen,n_new,n_unknown,recall_seen,recall_new,recall_unknown,seen_minus_new
+linear_svm,Early Dynastic,True,259,284,567,0.5251,0.6549,0.5044,-0.1298
+linear_svm,Late Period,True,1362,411,3462,0.0617,0.09,0.5427,-0.0284
+linear_svm,Middle Kingdom,True,9237,3474,1515,0.7958,0.6885,0.3327,0.1073
+linear_svm,New Kingdom,True,15022,6542,13905,0.7433,0.786,0.6114,-0.0427
+linear_svm,Old Kingdom,True,583,335,735,0.5798,0.4567,0.4694,0.123
+linear_svm,Predynastic,True,234,138,1584,0.9573,0.7464,0.709,0.2109
+linear_svm,Prehistoric,False,12,123,333,0.5833,0.5854,0.4144,-0.002
+linear_svm,Ptolemaic Period,True,525,132,936,0.659,0.2348,0.3568,0.4242
+linear_svm,Roman Period,True,70,98,1965,0.0286,0.2143,0.4962,-0.1857
+linear_svm,Second Intermediate Period,True,109,122,1479,0.1927,0.2459,0.8053,-0.0532
+linear_svm,Third Intermediate Period,True,379,2636,1056,0.6517,0.8866,0.3466,-0.2349
+linear_svm,ALL (class mean),True,27780,14172,27204,0.5195,0.5004,0.5174,0.0191
+random_forest,Early Dynastic,True,259,284,567,0.7181,0.6444,0.3104,0.0738
+random_forest,Late Period,True,1362,411,3462,0.0587,0.0608,0.708,-0.0021
+random_forest,Middle Kingdom,True,9237,3474,1515,0.8959,0.6989,0.3069,0.1969
+random_forest,New Kingdom,True,15022,6542,13905,0.8541,0.7886,0.6037,0.0656
+random_forest,Old Kingdom,True,583,335,735,0.8902,0.8358,0.4408,0.0544
+random_forest,Predynastic,True,234,138,1584,0.9487,0.8623,0.726,0.0864
+random_forest,Prehistoric,False,12,123,333,0.1667,0.3089,0.3874,-0.1423
+random_forest,Ptolemaic Period,True,525,132,936,0.019,0.053,0.3205,-0.034
+random_forest,Roman Period,True,70,98,1965,0.0,0.0918,0.5995,-0.0918
+random_forest,Second Intermediate Period,True,109,122,1479,0.2936,0.0082,0.7681,0.2854
+random_forest,Third Intermediate Period,True,379,2636,1056,0.467,0.8581,0.3646,-0.3911
+random_forest,ALL (class mean),True,27780,14172,27204,0.5145,0.4902,0.5149,0.0243
+rbf_svm,Early Dynastic,True,259,284,567,0.6255,0.6549,0.4533,-0.0294
+rbf_svm,Late Period,True,1362,411,3462,0.1557,0.0852,0.6696,0.0705
+rbf_svm,Middle Kingdom,True,9237,3474,1515,0.7974,0.7424,0.3129,0.0551
+rbf_svm,New Kingdom,True,15022,6542,13905,0.7918,0.7733,0.5036,0.0185
+rbf_svm,Old Kingdom,True,583,335,735,0.8593,0.4806,0.5075,0.3788
+rbf_svm,Predynastic,True,234,138,1584,0.8889,0.8261,0.7033,0.0628
+rbf_svm,Prehistoric,False,12,123,333,0.25,0.3984,0.3784,-0.1484
+rbf_svm,Ptolemaic Period,True,525,132,936,0.6495,0.0985,0.3932,0.551
+rbf_svm,Roman Period,True,70,98,1965,0.0,0.1122,0.7109,-0.1122
+rbf_svm,Second Intermediate Period,True,109,122,1479,0.5872,0.0738,0.8066,0.5134
+rbf_svm,Third Intermediate Period,True,379,2636,1056,0.6201,0.8888,0.3314,-0.2688
+rbf_svm,ALL (class mean),True,27780,14172,27204,0.5975,0.4736,0.5392,0.124

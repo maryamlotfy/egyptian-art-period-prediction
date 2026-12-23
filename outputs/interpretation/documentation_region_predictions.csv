@@ -1,0 +1,12 @@
+class_label,catalogued_yes,predicted_yes,catalogued_no,predicted_no
+Prehistoric,0.0082,0.0069,0.0021,0.0023
+Predynastic,0.0168,0.0191,0.0627,0.0642
+Early Dynastic,0.0165,0.0125,0.0142,0.016
+Old Kingdom,0.0256,0.0247,0.0181,0.0167
+Middle Kingdom,0.2546,0.2889,0.0498,0.0219
+Second Intermediate Period,0.007,0.0099,0.0784,0.1868
+New Kingdom,0.5316,0.4884,0.4414,0.2425
+Third Intermediate Period,0.0632,0.0647,0.0439,0.0567
+Late Period,0.0435,0.0504,0.1725,0.2663
+Ptolemaic Period,0.0167,0.0158,0.0419,0.0549
+Roman Period,0.0162,0.0187,0.0749,0.0717

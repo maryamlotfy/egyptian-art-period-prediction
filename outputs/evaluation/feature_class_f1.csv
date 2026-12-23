@@ -1,0 +1,782 @@
+model,experiment,class_label,f1,difference
+linear_svm,full,Prehistoric,0.5341,0.0
+linear_svm,without_A_material,Prehistoric,0.2933,-0.2409
+linear_svm,without_B_object_type,Prehistoric,0.4652,-0.069
+linear_svm,without_C_size,Prehistoric,0.6023,0.0682
+linear_svm,without_D_find_context,Prehistoric,0.5429,0.0087
+linear_svm,without_E_acquisition,Prehistoric,0.2757,-0.2584
+linear_svm,without_F_documentation,Prehistoric,0.5672,0.033
+linear_svm,without_G_title_text,Prehistoric,0.4863,-0.0478
+linear_svm,only_A_material,Prehistoric,0.4395,-0.0947
+linear_svm,only_B_object_type,Prehistoric,0.3821,-0.1521
+linear_svm,only_C_size,Prehistoric,0.0005,-0.5336
+linear_svm,only_D_find_context,Prehistoric,0.1406,-0.3935
+linear_svm,only_E_acquisition,Prehistoric,0.0396,-0.4945
+linear_svm,only_F_documentation,Prehistoric,0.0,-0.5341
+linear_svm,only_G_title_text,Prehistoric,0.1714,-0.3627
+linear_svm,only_A_to_D,Prehistoric,0.2597,-0.2744
+linear_svm,D_recorded_only,Prehistoric,0.5107,-0.0235
+linear_svm,C_without_missing_flag,Prehistoric,0.607,0.0729
+linear_svm,min_records_10,Prehistoric,0.5038,-0.0303
+linear_svm,min_records_50,Prehistoric,0.4849,-0.0492
+linear_svm,min_title_lots_3,Prehistoric,0.5348,0.0007
+linear_svm,min_title_lots_10,Prehistoric,0.518,-0.0161
+linear_svm,plus_locale_name,Prehistoric,0.5093,-0.0248
+linear_svm,plus_F2_record_metadata,Prehistoric,0.5258,-0.0084
+linear_svm,plus_L_leakage_probe,Prehistoric,0.5155,-0.0186
+random_forest,full,Prehistoric,0.4175,0.0
+random_forest,without_A_material,Prehistoric,0.3867,-0.0308
+random_forest,without_B_object_type,Prehistoric,0.3845,-0.033
+random_forest,without_C_size,Prehistoric,0.4117,-0.0058
+random_forest,without_D_find_context,Prehistoric,0.5285,0.111
+random_forest,without_E_acquisition,Prehistoric,0.3806,-0.037
+random_forest,without_F_documentation,Prehistoric,0.438,0.0205
+random_forest,without_G_title_text,Prehistoric,0.4243,0.0068
+random_forest,only_A_material,Prehistoric,0.4014,-0.0161
+random_forest,only_B_object_type,Prehistoric,0.1935,-0.224
+random_forest,only_C_size,Prehistoric,0.0137,-0.4038
+random_forest,only_D_find_context,Prehistoric,0.1959,-0.2216
+random_forest,only_E_acquisition,Prehistoric,0.0534,-0.3642
+random_forest,only_F_documentation,Prehistoric,0.0114,-0.4061
+random_forest,only_G_title_text,Prehistoric,0.1804,-0.2372
+random_forest,only_A_to_D,Prehistoric,0.3669,-0.0506
+random_forest,D_recorded_only,Prehistoric,0.5237,0.1062
+random_forest,C_without_missing_flag,Prehistoric,0.4324,0.0149
+random_forest,min_records_10,Prehistoric,0.4239,0.0063
+random_forest,min_records_50,Prehistoric,0.4219,0.0044
+random_forest,min_title_lots_3,Prehistoric,0.4174,-0.0001
+random_forest,min_title_lots_10,Prehistoric,0.3984,-0.0191
+random_forest,plus_locale_name,Prehistoric,0.4057,-0.0119
+random_forest,plus_F2_record_metadata,Prehistoric,0.456,0.0385
+random_forest,plus_L_leakage_probe,Prehistoric,0.4368,0.0193
+rbf_svm,full,Prehistoric,0.4313,0.0
+rbf_svm,without_A_material,Prehistoric,0.3975,-0.0338
+rbf_svm,without_B_object_type,Prehistoric,0.4187,-0.0125
+rbf_svm,without_C_size,Prehistoric,0.5295,0.0982
+rbf_svm,without_D_find_context,Prehistoric,0.5555,0.1242
+rbf_svm,without_E_acquisition,Prehistoric,0.3356,-0.0957
+rbf_svm,without_F_documentation,Prehistoric,0.4457,0.0144
+rbf_svm,without_G_title_text,Prehistoric,0.4336,0.0023
+rbf_svm,only_A_material,Prehistoric,0.4004,-0.0309
+rbf_svm,only_B_object_type,Prehistoric,0.1935,-0.2378
+rbf_svm,only_C_size,Prehistoric,0.0104,-0.4208
+rbf_svm,only_D_find_context,Prehistoric,0.1968,-0.2345
+rbf_svm,only_E_acquisition,Prehistoric,0.0639,-0.3674
+rbf_svm,only_F_documentation,Prehistoric,0.0027,-0.4285
+rbf_svm,only_G_title_text,Prehistoric,0.1852,-0.2461
+rbf_svm,only_A_to_D,Prehistoric,0.4575,0.0262
+rbf_svm,D_recorded_only,Prehistoric,0.5126,0.0813
+rbf_svm,C_without_missing_flag,Prehistoric,0.5309,0.0996
+rbf_svm,plus_locale_name,Prehistoric,0.4292,-0.0021
+rbf_svm,plus_F2_record_metadata,Prehistoric,0.4467,0.0154
+rbf_svm,plus_L_leakage_probe,Prehistoric,0.4501,0.0188
+linear_svm,full,Predynastic,0.6955,0.0
+linear_svm,without_A_material,Predynastic,0.6287,-0.0668
+linear_svm,without_B_object_type,Predynastic,0.6856,-0.0099
+linear_svm,without_C_size,Predynastic,0.6887,-0.0068
+linear_svm,without_D_find_context,Predynastic,0.5301,-0.1654
+linear_svm,without_E_acquisition,Predynastic,0.6596,-0.0359
+linear_svm,without_F_documentation,Predynastic,0.691,-0.0045
+linear_svm,without_G_title_text,Predynastic,0.6515,-0.044
+linear_svm,only_A_material,Predynastic,0.2516,-0.4439
+linear_svm,only_B_object_type,Predynastic,0.386,-0.3095
+linear_svm,only_C_size,Predynastic,0.0065,-0.689
+linear_svm,only_D_find_context,Predynastic,0.3078,-0.3877
+linear_svm,only_E_acquisition,Predynastic,0.1696,-0.5259
+linear_svm,only_F_documentation,Predynastic,0.0,-0.6955
+linear_svm,only_G_title_text,Predynastic,0.3845,-0.311
+linear_svm,only_A_to_D,Predynastic,0.6047,-0.0908
+linear_svm,D_recorded_only,Predynastic,0.5647,-0.1308
+linear_svm,C_without_missing_flag,Predynastic,0.687,-0.0085
+linear_svm,min_records_10,Predynastic,0.7101,0.0146
+linear_svm,min_records_50,Predynastic,0.6522,-0.0433
+linear_svm,min_title_lots_3,Predynastic,0.6927,-0.0028
+linear_svm,min_title_lots_10,Predynastic,0.7029,0.0074
+linear_svm,plus_locale_name,Predynastic,0.7107,0.0152
+linear_svm,plus_F2_record_metadata,Predynastic,0.7011,0.0056
+linear_svm,plus_L_leakage_probe,Predynastic,0.76,0.0645
+random_forest,full,Predynastic,0.6115,0.0
+random_forest,without_A_material,Predynastic,0.5986,-0.0128
+random_forest,without_B_object_type,Predynastic,0.6032,-0.0083
+random_forest,without_C_size,Predynastic,0.6078,-0.0037
+random_forest,without_D_find_context,Predynastic,0.4947,-0.1168
+random_forest,without_E_acquisition,Predynastic,0.6103,-0.0012
+random_forest,without_F_documentation,Predynastic,0.6147,0.0032
+random_forest,without_G_title_text,Predynastic,0.6,-0.0115
+random_forest,only_A_material,Predynastic,0.2554,-0.3561
+random_forest,only_B_object_type,Predynastic,0.3116,-0.2999
+random_forest,only_C_size,Predynastic,0.0519,-0.5596
+random_forest,only_D_find_context,Predynastic,0.3329,-0.2785
+random_forest,only_E_acquisition,Predynastic,0.0589,-0.5525
+random_forest,only_F_documentation,Predynastic,0.042,-0.5695
+random_forest,only_G_title_text,Predynastic,0.398,-0.2135
+random_forest,only_A_to_D,Predynastic,0.59,-0.0215
+random_forest,D_recorded_only,Predynastic,0.4706,-0.1409
+random_forest,C_without_missing_flag,Predynastic,0.6143,0.0029
+random_forest,min_records_10,Predynastic,0.633,0.0215
+random_forest,min_records_50,Predynastic,0.6089,-0.0026
+random_forest,min_title_lots_3,Predynastic,0.6094,-0.0021
+random_forest,min_title_lots_10,Predynastic,0.61,-0.0014
+random_forest,plus_locale_name,Predynastic,0.6113,-0.0002
+random_forest,plus_F2_record_metadata,Predynastic,0.6253,0.0138
+random_forest,plus_L_leakage_probe,Predynastic,0.6918,0.0803
+rbf_svm,full,Predynastic,0.6621,0.0
+rbf_svm,without_A_material,Predynastic,0.639,-0.0231
+rbf_svm,without_B_object_type,Predynastic,0.6577,-0.0044
+rbf_svm,without_C_size,Predynastic,0.6705,0.0083
+rbf_svm,without_D_find_context,Predynastic,0.4907,-0.1714
+rbf_svm,without_E_acquisition,Predynastic,0.6581,-0.0041
+rbf_svm,without_F_documentation,Predynastic,0.6676,0.0054
+rbf_svm,without_G_title_text,Predynastic,0.639,-0.0231
+rbf_svm,only_A_material,Predynastic,0.2405,-0.4217
+rbf_svm,only_B_object_type,Predynastic,0.3012,-0.361
+rbf_svm,only_C_size,Predynastic,0.0152,-0.647
+rbf_svm,only_D_find_context,Predynastic,0.3343,-0.3278
+rbf_svm,only_E_acquisition,Predynastic,0.1748,-0.4874
+rbf_svm,only_F_documentation,Predynastic,0.0478,-0.6144
+rbf_svm,only_G_title_text,Predynastic,0.3788,-0.2833
+rbf_svm,only_A_to_D,Predynastic,0.613,-0.0491
+rbf_svm,D_recorded_only,Predynastic,0.4959,-0.1663
+rbf_svm,C_without_missing_flag,Predynastic,0.6711,0.009
+rbf_svm,plus_locale_name,Predynastic,0.657,-0.0052
+rbf_svm,plus_F2_record_metadata,Predynastic,0.6732,0.011
+rbf_svm,plus_L_leakage_probe,Predynastic,0.7185,0.0564
+linear_svm,full,Early Dynastic,0.4499,0.0
+linear_svm,without_A_material,Early Dynastic,0.4286,-0.0214
+linear_svm,without_B_object_type,Early Dynastic,0.4546,0.0047
+linear_svm,without_C_size,Early Dynastic,0.4511,0.0011
+linear_svm,without_D_find_context,Early Dynastic,0.3323,-0.1176
+linear_svm,without_E_acquisition,Early Dynastic,0.4407,-0.0092
+linear_svm,without_F_documentation,Early Dynastic,0.4691,0.0191
+linear_svm,without_G_title_text,Early Dynastic,0.4367,-0.0133
+linear_svm,only_A_material,Early Dynastic,0.1305,-0.3194
+linear_svm,only_B_object_type,Early Dynastic,0.105,-0.3449
+linear_svm,only_C_size,Early Dynastic,0.0,-0.4499
+linear_svm,only_D_find_context,Early Dynastic,0.3006,-0.1493
+linear_svm,only_E_acquisition,Early Dynastic,0.2439,-0.206
+linear_svm,only_F_documentation,Early Dynastic,0.0,-0.4499
+linear_svm,only_G_title_text,Early Dynastic,0.183,-0.267
+linear_svm,only_A_to_D,Early Dynastic,0.3812,-0.0687
+linear_svm,D_recorded_only,Early Dynastic,0.3457,-0.1042
+linear_svm,C_without_missing_flag,Early Dynastic,0.4467,-0.0033
+linear_svm,min_records_10,Early Dynastic,0.4231,-0.0268
+linear_svm,min_records_50,Early Dynastic,0.4644,0.0144
+linear_svm,min_title_lots_3,Early Dynastic,0.4457,-0.0042
+linear_svm,min_title_lots_10,Early Dynastic,0.4614,0.0114
+linear_svm,plus_locale_name,Early Dynastic,0.5046,0.0547
+linear_svm,plus_F2_record_metadata,Early Dynastic,0.4584,0.0085
+linear_svm,plus_L_leakage_probe,Early Dynastic,0.5544,0.1045
+random_forest,full,Early Dynastic,0.4948,0.0
+random_forest,without_A_material,Early Dynastic,0.4826,-0.0122
+random_forest,without_B_object_type,Early Dynastic,0.5073,0.0125
+random_forest,without_C_size,Early Dynastic,0.4727,-0.0221
+random_forest,without_D_find_context,Early Dynastic,0.3951,-0.0997
+random_forest,without_E_acquisition,Early Dynastic,0.3957,-0.0991
+random_forest,without_F_documentation,Early Dynastic,0.4788,-0.0159
+random_forest,without_G_title_text,Early Dynastic,0.3904,-0.1043
+random_forest,only_A_material,Early Dynastic,0.1172,-0.3776
+random_forest,only_B_object_type,Early Dynastic,0.1323,-0.3625
+random_forest,only_C_size,Early Dynastic,0.0555,-0.4393
+random_forest,only_D_find_context,Early Dynastic,0.3706,-0.1242
+random_forest,only_E_acquisition,Early Dynastic,0.2014,-0.2934
+random_forest,only_F_documentation,Early Dynastic,0.0515,-0.4433
+random_forest,only_G_title_text,Early Dynastic,0.211,-0.2838
+random_forest,only_A_to_D,Early Dynastic,0.354,-0.1408
+random_forest,D_recorded_only,Early Dynastic,0.4017,-0.0931
+random_forest,C_without_missing_flag,Early Dynastic,0.4954,0.0006
+random_forest,min_records_10,Early Dynastic,0.4777,-0.0171
+random_forest,min_records_50,Early Dynastic,0.5002,0.0054
+random_forest,min_title_lots_3,Early Dynastic,0.4989,0.0041
+random_forest,min_title_lots_10,Early Dynastic,0.4995,0.0047
+random_forest,plus_locale_name,Early Dynastic,0.4945,-0.0002
+random_forest,plus_F2_record_metadata,Early Dynastic,0.5219,0.0271
+random_forest,plus_L_leakage_probe,Early Dynastic,0.5705,0.0757
+rbf_svm,full,Early Dynastic,0.5476,0.0
+rbf_svm,without_A_material,Early Dynastic,0.5509,0.0033
+rbf_svm,without_B_object_type,Early Dynastic,0.5367,-0.0109
+rbf_svm,without_C_size,Early Dynastic,0.5594,0.0118
+rbf_svm,without_D_find_context,Early Dynastic,0.3844,-0.1632
+rbf_svm,without_E_acquisition,Early Dynastic,0.4544,-0.0932
+rbf_svm,without_F_documentation,Early Dynastic,0.5373,-0.0103
+rbf_svm,without_G_title_text,Early Dynastic,0.4574,-0.0902
+rbf_svm,only_A_material,Early Dynastic,0.1158,-0.4318
+rbf_svm,only_B_object_type,Early Dynastic,0.1311,-0.4165
+rbf_svm,only_C_size,Early Dynastic,0.0013,-0.5463
+rbf_svm,only_D_find_context,Early Dynastic,0.3557,-0.1919
+rbf_svm,only_E_acquisition,Early Dynastic,0.2544,-0.2932
+rbf_svm,only_F_documentation,Early Dynastic,0.0046,-0.543
+rbf_svm,only_G_title_text,Early Dynastic,0.2231,-0.3245
+rbf_svm,only_A_to_D,Early Dynastic,0.3829,-0.1647
+rbf_svm,D_recorded_only,Early Dynastic,0.3784,-0.1692
+rbf_svm,C_without_missing_flag,Early Dynastic,0.5588,0.0112
+rbf_svm,plus_locale_name,Early Dynastic,0.5483,0.0007
+rbf_svm,plus_F2_record_metadata,Early Dynastic,0.5395,-0.0081
+rbf_svm,plus_L_leakage_probe,Early Dynastic,0.5931,0.0455
+linear_svm,full,Old Kingdom,0.4256,0.0
+linear_svm,without_A_material,Old Kingdom,0.4215,-0.0041
+linear_svm,without_B_object_type,Old Kingdom,0.3862,-0.0393
+linear_svm,without_C_size,Old Kingdom,0.4192,-0.0064
+linear_svm,without_D_find_context,Old Kingdom,0.2676,-0.158
+linear_svm,without_E_acquisition,Old Kingdom,0.4032,-0.0224
+linear_svm,without_F_documentation,Old Kingdom,0.4244,-0.0012
+linear_svm,without_G_title_text,Old Kingdom,0.438,0.0124
+linear_svm,only_A_material,Old Kingdom,0.1373,-0.2883
+linear_svm,only_B_object_type,Old Kingdom,0.2284,-0.1972
+linear_svm,only_C_size,Old Kingdom,0.0047,-0.4209
+linear_svm,only_D_find_context,Old Kingdom,0.2834,-0.1422
+linear_svm,only_E_acquisition,Old Kingdom,0.0423,-0.3833
+linear_svm,only_F_documentation,Old Kingdom,0.0882,-0.3374
+linear_svm,only_G_title_text,Old Kingdom,0.162,-0.2636
+linear_svm,only_A_to_D,Old Kingdom,0.4244,-0.0012
+linear_svm,D_recorded_only,Old Kingdom,0.2782,-0.1474
+linear_svm,C_without_missing_flag,Old Kingdom,0.4162,-0.0094
+linear_svm,min_records_10,Old Kingdom,0.4193,-0.0063
+linear_svm,min_records_50,Old Kingdom,0.3571,-0.0685
+linear_svm,min_title_lots_3,Old Kingdom,0.4202,-0.0054
+linear_svm,min_title_lots_10,Old Kingdom,0.4115,-0.0141
+linear_svm,plus_locale_name,Old Kingdom,0.4882,0.0626
+linear_svm,plus_F2_record_metadata,Old Kingdom,0.4331,0.0075
+linear_svm,plus_L_leakage_probe,Old Kingdom,0.5471,0.1215
+random_forest,full,Old Kingdom,0.5793,0.0
+random_forest,without_A_material,Old Kingdom,0.5593,-0.02
+random_forest,without_B_object_type,Old Kingdom,0.5693,-0.0099
+random_forest,without_C_size,Old Kingdom,0.5625,-0.0168
+random_forest,without_D_find_context,Old Kingdom,0.2704,-0.3089
+random_forest,without_E_acquisition,Old Kingdom,0.4677,-0.1115
+random_forest,without_F_documentation,Old Kingdom,0.5309,-0.0484
+random_forest,without_G_title_text,Old Kingdom,0.5586,-0.0207
+random_forest,only_A_material,Old Kingdom,0.1476,-0.4317
+random_forest,only_B_object_type,Old Kingdom,0.1099,-0.4693
+random_forest,only_C_size,Old Kingdom,0.0498,-0.5294
+random_forest,only_D_find_context,Old Kingdom,0.4273,-0.152
+random_forest,only_E_acquisition,Old Kingdom,0.1672,-0.4121
+random_forest,only_F_documentation,Old Kingdom,0.1519,-0.4273
+random_forest,only_G_title_text,Old Kingdom,0.128,-0.4513
+random_forest,only_A_to_D,Old Kingdom,0.5542,-0.025
+random_forest,D_recorded_only,Old Kingdom,0.2354,-0.3439
+random_forest,C_without_missing_flag,Old Kingdom,0.5775,-0.0017
+random_forest,min_records_10,Old Kingdom,0.5563,-0.0229
+random_forest,min_records_50,Old Kingdom,0.5839,0.0047
+random_forest,min_title_lots_3,Old Kingdom,0.5507,-0.0285
+random_forest,min_title_lots_10,Old Kingdom,0.576,-0.0033
+random_forest,plus_locale_name,Old Kingdom,0.5872,0.0079
+random_forest,plus_F2_record_metadata,Old Kingdom,0.567,-0.0123
+random_forest,plus_L_leakage_probe,Old Kingdom,0.677,0.0977
+rbf_svm,full,Old Kingdom,0.5278,0.0
+rbf_svm,without_A_material,Old Kingdom,0.5653,0.0375
+rbf_svm,without_B_object_type,Old Kingdom,0.5172,-0.0106
+rbf_svm,without_C_size,Old Kingdom,0.5195,-0.0083
+rbf_svm,without_D_find_context,Old Kingdom,0.2542,-0.2736
+rbf_svm,without_E_acquisition,Old Kingdom,0.5438,0.016
+rbf_svm,without_F_documentation,Old Kingdom,0.5233,-0.0045
+rbf_svm,without_G_title_text,Old Kingdom,0.5779,0.0501
+rbf_svm,only_A_material,Old Kingdom,0.1415,-0.3863
+rbf_svm,only_B_object_type,Old Kingdom,0.1134,-0.4144
+rbf_svm,only_C_size,Old Kingdom,0.035,-0.4928
+rbf_svm,only_D_find_context,Old Kingdom,0.4375,-0.0903
+rbf_svm,only_E_acquisition,Old Kingdom,0.208,-0.3198
+rbf_svm,only_F_documentation,Old Kingdom,0.1051,-0.4227
+rbf_svm,only_G_title_text,Old Kingdom,0.1154,-0.4124
+rbf_svm,only_A_to_D,Old Kingdom,0.5548,0.027
+rbf_svm,D_recorded_only,Old Kingdom,0.2779,-0.2499
+rbf_svm,C_without_missing_flag,Old Kingdom,0.5178,-0.01
+rbf_svm,plus_locale_name,Old Kingdom,0.5361,0.0083
+rbf_svm,plus_F2_record_metadata,Old Kingdom,0.5783,0.0505
+rbf_svm,plus_L_leakage_probe,Old Kingdom,0.6859,0.1581
+linear_svm,full,Middle Kingdom,0.7072,0.0
+linear_svm,without_A_material,Middle Kingdom,0.6704,-0.0369
+linear_svm,without_B_object_type,Middle Kingdom,0.7102,0.0029
+linear_svm,without_C_size,Middle Kingdom,0.7287,0.0214
+linear_svm,without_D_find_context,Middle Kingdom,0.5673,-0.1399
+linear_svm,without_E_acquisition,Middle Kingdom,0.7269,0.0197
+linear_svm,without_F_documentation,Middle Kingdom,0.7066,-0.0007
+linear_svm,without_G_title_text,Middle Kingdom,0.7192,0.0119
+linear_svm,only_A_material,Middle Kingdom,0.391,-0.3162
+linear_svm,only_B_object_type,Middle Kingdom,0.3535,-0.3538
+linear_svm,only_C_size,Middle Kingdom,0.1586,-0.5487
+linear_svm,only_D_find_context,Middle Kingdom,0.6773,-0.03
+linear_svm,only_E_acquisition,Middle Kingdom,0.4954,-0.2118
+linear_svm,only_F_documentation,Middle Kingdom,0.0492,-0.6581
+linear_svm,only_G_title_text,Middle Kingdom,0.4554,-0.2518
+linear_svm,only_A_to_D,Middle Kingdom,0.7154,0.0081
+linear_svm,D_recorded_only,Middle Kingdom,0.5787,-0.1286
+linear_svm,C_without_missing_flag,Middle Kingdom,0.7291,0.0219
+linear_svm,min_records_10,Middle Kingdom,0.7209,0.0137
+linear_svm,min_records_50,Middle Kingdom,0.7242,0.017
+linear_svm,min_title_lots_3,Middle Kingdom,0.7079,0.0006
+linear_svm,min_title_lots_10,Middle Kingdom,0.7055,-0.0017
+linear_svm,plus_locale_name,Middle Kingdom,0.7707,0.0634
+linear_svm,plus_F2_record_metadata,Middle Kingdom,0.7026,-0.0046
+linear_svm,plus_L_leakage_probe,Middle Kingdom,0.8759,0.1687
+random_forest,full,Middle Kingdom,0.7188,0.0
+random_forest,without_A_material,Middle Kingdom,0.6832,-0.0356
+random_forest,without_B_object_type,Middle Kingdom,0.7215,0.0027
+random_forest,without_C_size,Middle Kingdom,0.7125,-0.0063
+random_forest,without_D_find_context,Middle Kingdom,0.589,-0.1298
+random_forest,without_E_acquisition,Middle Kingdom,0.7177,-0.001
+random_forest,without_F_documentation,Middle Kingdom,0.7008,-0.018
+random_forest,without_G_title_text,Middle Kingdom,0.7122,-0.0065
+random_forest,only_A_material,Middle Kingdom,0.3709,-0.3478
+random_forest,only_B_object_type,Middle Kingdom,0.3288,-0.3899
+random_forest,only_C_size,Middle Kingdom,0.0688,-0.6499
+random_forest,only_D_find_context,Middle Kingdom,0.6571,-0.0616
+random_forest,only_E_acquisition,Middle Kingdom,0.2797,-0.439
+random_forest,only_F_documentation,Middle Kingdom,0.0217,-0.697
+random_forest,only_G_title_text,Middle Kingdom,0.5061,-0.2127
+random_forest,only_A_to_D,Middle Kingdom,0.7123,-0.0065
+random_forest,D_recorded_only,Middle Kingdom,0.5811,-0.1377
+random_forest,C_without_missing_flag,Middle Kingdom,0.7224,0.0036
+random_forest,min_records_10,Middle Kingdom,0.726,0.0073
+random_forest,min_records_50,Middle Kingdom,0.7198,0.0011
+random_forest,min_title_lots_3,Middle Kingdom,0.7222,0.0034
+random_forest,min_title_lots_10,Middle Kingdom,0.7251,0.0064
+random_forest,plus_locale_name,Middle Kingdom,0.7393,0.0206
+random_forest,plus_F2_record_metadata,Middle Kingdom,0.7209,0.0022
+random_forest,plus_L_leakage_probe,Middle Kingdom,0.8399,0.1211
+rbf_svm,full,Middle Kingdom,0.6974,0.0
+rbf_svm,without_A_material,Middle Kingdom,0.6559,-0.0415
+rbf_svm,without_B_object_type,Middle Kingdom,0.6934,-0.004
+rbf_svm,without_C_size,Middle Kingdom,0.6959,-0.0014
+rbf_svm,without_D_find_context,Middle Kingdom,0.5536,-0.1437
+rbf_svm,without_E_acquisition,Middle Kingdom,0.7025,0.0051
+rbf_svm,without_F_documentation,Middle Kingdom,0.6986,0.0013
+rbf_svm,without_G_title_text,Middle Kingdom,0.6767,-0.0207
+rbf_svm,only_A_material,Middle Kingdom,0.3417,-0.3557
+rbf_svm,only_B_object_type,Middle Kingdom,0.331,-0.3664
+rbf_svm,only_C_size,Middle Kingdom,0.0198,-0.6776
+rbf_svm,only_D_find_context,Middle Kingdom,0.6596,-0.0378
+rbf_svm,only_E_acquisition,Middle Kingdom,0.46,-0.2374
+rbf_svm,only_F_documentation,Middle Kingdom,0.0704,-0.627
+rbf_svm,only_G_title_text,Middle Kingdom,0.4794,-0.2179
+rbf_svm,only_A_to_D,Middle Kingdom,0.6842,-0.0131
+rbf_svm,D_recorded_only,Middle Kingdom,0.5564,-0.1409
+rbf_svm,C_without_missing_flag,Middle Kingdom,0.6954,-0.0019
+rbf_svm,plus_locale_name,Middle Kingdom,0.741,0.0437
+rbf_svm,plus_F2_record_metadata,Middle Kingdom,0.7151,0.0177
+rbf_svm,plus_L_leakage_probe,Middle Kingdom,0.8644,0.167
+linear_svm,full,Second Intermediate Period,0.3728,0.0
+linear_svm,without_A_material,Second Intermediate Period,0.3583,-0.0145
+linear_svm,without_B_object_type,Second Intermediate Period,0.3478,-0.025
+linear_svm,without_C_size,Second Intermediate Period,0.3664,-0.0065
+linear_svm,without_D_find_context,Second Intermediate Period,0.353,-0.0199
+linear_svm,without_E_acquisition,Second Intermediate Period,0.3947,0.0219
+linear_svm,without_F_documentation,Second Intermediate Period,0.3604,-0.0125
+linear_svm,without_G_title_text,Second Intermediate Period,0.3408,-0.032
+linear_svm,only_A_material,Second Intermediate Period,0.2651,-0.1078
+linear_svm,only_B_object_type,Second Intermediate Period,0.2791,-0.0937
+linear_svm,only_C_size,Second Intermediate Period,0.0136,-0.3592
+linear_svm,only_D_find_context,Second Intermediate Period,0.1315,-0.2413
+linear_svm,only_E_acquisition,Second Intermediate Period,0.0274,-0.3455
+linear_svm,only_F_documentation,Second Intermediate Period,0.0,-0.3728
+linear_svm,only_G_title_text,Second Intermediate Period,0.33,-0.0429
+linear_svm,only_A_to_D,Second Intermediate Period,0.3401,-0.0327
+linear_svm,D_recorded_only,Second Intermediate Period,0.3586,-0.0142
+linear_svm,C_without_missing_flag,Second Intermediate Period,0.3673,-0.0055
+linear_svm,min_records_10,Second Intermediate Period,0.4024,0.0296
+linear_svm,min_records_50,Second Intermediate Period,0.373,0.0001
+linear_svm,min_title_lots_3,Second Intermediate Period,0.3727,-0.0001
+linear_svm,min_title_lots_10,Second Intermediate Period,0.3686,-0.0042
+linear_svm,plus_locale_name,Second Intermediate Period,0.3753,0.0024
+linear_svm,plus_F2_record_metadata,Second Intermediate Period,0.3682,-0.0046
+linear_svm,plus_L_leakage_probe,Second Intermediate Period,0.6814,0.3086
+random_forest,full,Second Intermediate Period,0.4269,0.0
+random_forest,without_A_material,Second Intermediate Period,0.41,-0.017
+random_forest,without_B_object_type,Second Intermediate Period,0.4261,-0.0008
+random_forest,without_C_size,Second Intermediate Period,0.423,-0.0039
+random_forest,without_D_find_context,Second Intermediate Period,0.413,-0.0139
+random_forest,without_E_acquisition,Second Intermediate Period,0.4243,-0.0026
+random_forest,without_F_documentation,Second Intermediate Period,0.3948,-0.0322
+random_forest,without_G_title_text,Second Intermediate Period,0.3782,-0.0487
+random_forest,only_A_material,Second Intermediate Period,0.2617,-0.1652
+random_forest,only_B_object_type,Second Intermediate Period,0.2725,-0.1545
+random_forest,only_C_size,Second Intermediate Period,0.1357,-0.2913
+random_forest,only_D_find_context,Second Intermediate Period,0.1509,-0.276
+random_forest,only_E_acquisition,Second Intermediate Period,0.0133,-0.4137
+random_forest,only_F_documentation,Second Intermediate Period,0.0978,-0.3291
+random_forest,only_G_title_text,Second Intermediate Period,0.3195,-0.1075
+random_forest,only_A_to_D,Second Intermediate Period,0.3553,-0.0717
+random_forest,D_recorded_only,Second Intermediate Period,0.4161,-0.0109
+random_forest,C_without_missing_flag,Second Intermediate Period,0.4263,-0.0007
+random_forest,min_records_10,Second Intermediate Period,0.4374,0.0105
+random_forest,min_records_50,Second Intermediate Period,0.4321,0.0051
+random_forest,min_title_lots_3,Second Intermediate Period,0.4259,-0.001
+random_forest,min_title_lots_10,Second Intermediate Period,0.4245,-0.0024
+random_forest,plus_locale_name,Second Intermediate Period,0.4403,0.0133
+random_forest,plus_F2_record_metadata,Second Intermediate Period,0.4508,0.0238
+random_forest,plus_L_leakage_probe,Second Intermediate Period,0.6807,0.2538
+rbf_svm,full,Second Intermediate Period,0.4031,0.0
+rbf_svm,without_A_material,Second Intermediate Period,0.3952,-0.0079
+rbf_svm,without_B_object_type,Second Intermediate Period,0.3938,-0.0093
+rbf_svm,without_C_size,Second Intermediate Period,0.4025,-0.0006
+rbf_svm,without_D_find_context,Second Intermediate Period,0.3608,-0.0423
+rbf_svm,without_E_acquisition,Second Intermediate Period,0.3979,-0.0052
+rbf_svm,without_F_documentation,Second Intermediate Period,0.3993,-0.0038
+rbf_svm,without_G_title_text,Second Intermediate Period,0.3346,-0.0684
+rbf_svm,only_A_material,Second Intermediate Period,0.2647,-0.1383
+rbf_svm,only_B_object_type,Second Intermediate Period,0.2728,-0.1303
+rbf_svm,only_C_size,Second Intermediate Period,0.1341,-0.2689
+rbf_svm,only_D_find_context,Second Intermediate Period,0.1524,-0.2507
+rbf_svm,only_E_acquisition,Second Intermediate Period,0.0254,-0.3776
+rbf_svm,only_F_documentation,Second Intermediate Period,0.0655,-0.3375
+rbf_svm,only_G_title_text,Second Intermediate Period,0.3428,-0.0603
+rbf_svm,only_A_to_D,Second Intermediate Period,0.3422,-0.0609
+rbf_svm,D_recorded_only,Second Intermediate Period,0.3511,-0.052
+rbf_svm,C_without_missing_flag,Second Intermediate Period,0.4015,-0.0015
+rbf_svm,plus_locale_name,Second Intermediate Period,0.4101,0.007
+rbf_svm,plus_F2_record_metadata,Second Intermediate Period,0.4203,0.0172
+rbf_svm,plus_L_leakage_probe,Second Intermediate Period,0.6703,0.2672
+linear_svm,full,New Kingdom,0.7718,0.0
+linear_svm,without_A_material,New Kingdom,0.7573,-0.0145
+linear_svm,without_B_object_type,New Kingdom,0.7641,-0.0077
+linear_svm,without_C_size,New Kingdom,0.7676,-0.0042
+linear_svm,without_D_find_context,New Kingdom,0.6279,-0.1439
+linear_svm,without_E_acquisition,New Kingdom,0.7739,0.0021
+linear_svm,without_F_documentation,New Kingdom,0.7643,-0.0075
+linear_svm,without_G_title_text,New Kingdom,0.7388,-0.033
+linear_svm,only_A_material,New Kingdom,0.257,-0.5148
+linear_svm,only_B_object_type,New Kingdom,0.446,-0.3258
+linear_svm,only_C_size,New Kingdom,0.5746,-0.1972
+linear_svm,only_D_find_context,New Kingdom,0.6549,-0.1169
+linear_svm,only_E_acquisition,New Kingdom,0.2604,-0.5114
+linear_svm,only_F_documentation,New Kingdom,0.5638,-0.208
+linear_svm,only_G_title_text,New Kingdom,0.512,-0.2598
+linear_svm,only_A_to_D,New Kingdom,0.7562,-0.0156
+linear_svm,D_recorded_only,New Kingdom,0.6572,-0.1147
+linear_svm,C_without_missing_flag,New Kingdom,0.7675,-0.0044
+linear_svm,min_records_10,New Kingdom,0.773,0.0011
+linear_svm,min_records_50,New Kingdom,0.7753,0.0035
+linear_svm,min_title_lots_3,New Kingdom,0.7726,0.0008
+linear_svm,min_title_lots_10,New Kingdom,0.7643,-0.0075
+linear_svm,plus_locale_name,New Kingdom,0.7828,0.0109
+linear_svm,plus_F2_record_metadata,New Kingdom,0.7911,0.0192
+linear_svm,plus_L_leakage_probe,New Kingdom,0.9603,0.1885
+random_forest,full,New Kingdom,0.8033,0.0
+random_forest,without_A_material,New Kingdom,0.7811,-0.0222
+random_forest,without_B_object_type,New Kingdom,0.7945,-0.0088
+random_forest,without_C_size,New Kingdom,0.7976,-0.0057
+random_forest,without_D_find_context,New Kingdom,0.6095,-0.1938
+random_forest,without_E_acquisition,New Kingdom,0.8163,0.013
+random_forest,without_F_documentation,New Kingdom,0.8014,-0.0019
+random_forest,without_G_title_text,New Kingdom,0.7761,-0.0272
+random_forest,only_A_material,New Kingdom,0.1719,-0.6314
+random_forest,only_B_object_type,New Kingdom,0.2529,-0.5505
+random_forest,only_C_size,New Kingdom,0.0453,-0.7581
+random_forest,only_D_find_context,New Kingdom,0.6528,-0.1505
+random_forest,only_E_acquisition,New Kingdom,0.5074,-0.2959
+random_forest,only_F_documentation,New Kingdom,0.0203,-0.783
+random_forest,only_G_title_text,New Kingdom,0.5326,-0.2707
+random_forest,only_A_to_D,New Kingdom,0.7892,-0.0141
+random_forest,D_recorded_only,New Kingdom,0.618,-0.1854
+random_forest,C_without_missing_flag,New Kingdom,0.8028,-0.0006
+random_forest,min_records_10,New Kingdom,0.8039,0.0005
+random_forest,min_records_50,New Kingdom,0.7975,-0.0058
+random_forest,min_title_lots_3,New Kingdom,0.7984,-0.0049
+random_forest,min_title_lots_10,New Kingdom,0.8032,-0.0002
+random_forest,plus_locale_name,New Kingdom,0.8048,0.0015
+random_forest,plus_F2_record_metadata,New Kingdom,0.8246,0.0212
+random_forest,plus_L_leakage_probe,New Kingdom,0.951,0.1477
+rbf_svm,full,New Kingdom,0.7704,0.0
+rbf_svm,without_A_material,New Kingdom,0.7454,-0.025
+rbf_svm,without_B_object_type,New Kingdom,0.7509,-0.0195
+rbf_svm,without_C_size,New Kingdom,0.7689,-0.0015
+rbf_svm,without_D_find_context,New Kingdom,0.5354,-0.2349
+rbf_svm,without_E_acquisition,New Kingdom,0.7727,0.0023
+rbf_svm,without_F_documentation,New Kingdom,0.7679,-0.0024
+rbf_svm,without_G_title_text,New Kingdom,0.722,-0.0484
+rbf_svm,only_A_material,New Kingdom,0.0342,-0.7362
+rbf_svm,only_B_object_type,New Kingdom,0.2569,-0.5135
+rbf_svm,only_C_size,New Kingdom,0.0002,-0.7701
+rbf_svm,only_D_find_context,New Kingdom,0.6237,-0.1466
+rbf_svm,only_E_acquisition,New Kingdom,0.2008,-0.5696
+rbf_svm,only_F_documentation,New Kingdom,0.0167,-0.7537
+rbf_svm,only_G_title_text,New Kingdom,0.5273,-0.2431
+rbf_svm,only_A_to_D,New Kingdom,0.7315,-0.0389
+rbf_svm,D_recorded_only,New Kingdom,0.536,-0.2344
+rbf_svm,C_without_missing_flag,New Kingdom,0.77,-0.0004
+rbf_svm,plus_locale_name,New Kingdom,0.7664,-0.004
+rbf_svm,plus_F2_record_metadata,New Kingdom,0.7865,0.0161
+rbf_svm,plus_L_leakage_probe,New Kingdom,0.9625,0.1921
+linear_svm,full,Third Intermediate Period,0.5081,0.0
+linear_svm,without_A_material,Third Intermediate Period,0.5221,0.014
+linear_svm,without_B_object_type,Third Intermediate Period,0.5102,0.0021
+linear_svm,without_C_size,Third Intermediate Period,0.509,0.0009
+linear_svm,without_D_find_context,Third Intermediate Period,0.4558,-0.0523
+linear_svm,without_E_acquisition,Third Intermediate Period,0.5079,-0.0002
+linear_svm,without_F_documentation,Third Intermediate Period,0.4998,-0.0084
+linear_svm,without_G_title_text,Third Intermediate Period,0.4526,-0.0555
+linear_svm,only_A_material,Third Intermediate Period,0.1341,-0.374
+linear_svm,only_B_object_type,Third Intermediate Period,0.3667,-0.1414
+linear_svm,only_C_size,Third Intermediate Period,0.0617,-0.4464
+linear_svm,only_D_find_context,Third Intermediate Period,0.3913,-0.1168
+linear_svm,only_E_acquisition,Third Intermediate Period,0.084,-0.4241
+linear_svm,only_F_documentation,Third Intermediate Period,0.0796,-0.4286
+linear_svm,only_G_title_text,Third Intermediate Period,0.4484,-0.0597
+linear_svm,only_A_to_D,Third Intermediate Period,0.4521,-0.056
+linear_svm,D_recorded_only,Third Intermediate Period,0.4688,-0.0393
+linear_svm,C_without_missing_flag,Third Intermediate Period,0.5092,0.0011
+linear_svm,min_records_10,Third Intermediate Period,0.5016,-0.0065
+linear_svm,min_records_50,Third Intermediate Period,0.4729,-0.0352
+linear_svm,min_title_lots_3,Third Intermediate Period,0.5082,0.0001
+linear_svm,min_title_lots_10,Third Intermediate Period,0.5074,-0.0007
+linear_svm,plus_locale_name,Third Intermediate Period,0.5369,0.0288
+linear_svm,plus_F2_record_metadata,Third Intermediate Period,0.5044,-0.0037
+linear_svm,plus_L_leakage_probe,Third Intermediate Period,0.6707,0.1626
+random_forest,full,Third Intermediate Period,0.5483,0.0
+random_forest,without_A_material,Third Intermediate Period,0.5665,0.0182
+random_forest,without_B_object_type,Third Intermediate Period,0.5503,0.002
+random_forest,without_C_size,Third Intermediate Period,0.5527,0.0044
+random_forest,without_D_find_context,Third Intermediate Period,0.5312,-0.0171
+random_forest,without_E_acquisition,Third Intermediate Period,0.5343,-0.014
+random_forest,without_F_documentation,Third Intermediate Period,0.5429,-0.0054
+random_forest,without_G_title_text,Third Intermediate Period,0.4587,-0.0896
+random_forest,only_A_material,Third Intermediate Period,0.2388,-0.3095
+random_forest,only_B_object_type,Third Intermediate Period,0.3526,-0.1957
+random_forest,only_C_size,Third Intermediate Period,0.077,-0.4713
+random_forest,only_D_find_context,Third Intermediate Period,0.4211,-0.1272
+random_forest,only_E_acquisition,Third Intermediate Period,0.0659,-0.4824
+random_forest,only_F_documentation,Third Intermediate Period,0.2276,-0.3207
+random_forest,only_G_title_text,Third Intermediate Period,0.4654,-0.0829
+random_forest,only_A_to_D,Third Intermediate Period,0.3096,-0.2387
+random_forest,D_recorded_only,Third Intermediate Period,0.546,-0.0023
+random_forest,C_without_missing_flag,Third Intermediate Period,0.5515,0.0032
+random_forest,min_records_10,Third Intermediate Period,0.5514,0.0031
+random_forest,min_records_50,Third Intermediate Period,0.5401,-0.0082
+random_forest,min_title_lots_3,Third Intermediate Period,0.5508,0.0025
+random_forest,min_title_lots_10,Third Intermediate Period,0.5453,-0.003
+random_forest,plus_locale_name,Third Intermediate Period,0.5652,0.0169
+random_forest,plus_F2_record_metadata,Third Intermediate Period,0.5745,0.0262
+random_forest,plus_L_leakage_probe,Third Intermediate Period,0.685,0.1367
+rbf_svm,full,Third Intermediate Period,0.55,0.0
+rbf_svm,without_A_material,Third Intermediate Period,0.5619,0.0118
+rbf_svm,without_B_object_type,Third Intermediate Period,0.5589,0.0089
+rbf_svm,without_C_size,Third Intermediate Period,0.5476,-0.0025
+rbf_svm,without_D_find_context,Third Intermediate Period,0.5036,-0.0464
+rbf_svm,without_E_acquisition,Third Intermediate Period,0.553,0.0029
+rbf_svm,without_F_documentation,Third Intermediate Period,0.5528,0.0028
+rbf_svm,without_G_title_text,Third Intermediate Period,0.4423,-0.1078
+rbf_svm,only_A_material,Third Intermediate Period,0.2399,-0.3102
+rbf_svm,only_B_object_type,Third Intermediate Period,0.3553,-0.1948
+rbf_svm,only_C_size,Third Intermediate Period,0.175,-0.3751
+rbf_svm,only_D_find_context,Third Intermediate Period,0.3912,-0.1589
+rbf_svm,only_E_acquisition,Third Intermediate Period,0.0822,-0.4679
+rbf_svm,only_F_documentation,Third Intermediate Period,0.2178,-0.3323
+rbf_svm,only_G_title_text,Third Intermediate Period,0.4877,-0.0623
+rbf_svm,only_A_to_D,Third Intermediate Period,0.4387,-0.1114
+rbf_svm,D_recorded_only,Third Intermediate Period,0.5209,-0.0291
+rbf_svm,C_without_missing_flag,Third Intermediate Period,0.5422,-0.0078
+rbf_svm,plus_locale_name,Third Intermediate Period,0.5729,0.0229
+rbf_svm,plus_F2_record_metadata,Third Intermediate Period,0.5753,0.0252
+rbf_svm,plus_L_leakage_probe,Third Intermediate Period,0.6935,0.1434
+linear_svm,full,Late Period,0.3418,0.0
+linear_svm,without_A_material,Late Period,0.3252,-0.0166
+linear_svm,without_B_object_type,Late Period,0.3364,-0.0054
+linear_svm,without_C_size,Late Period,0.3451,0.0033
+linear_svm,without_D_find_context,Late Period,0.3376,-0.0042
+linear_svm,without_E_acquisition,Late Period,0.3569,0.0151
+linear_svm,without_F_documentation,Late Period,0.3342,-0.0076
+linear_svm,without_G_title_text,Late Period,0.3205,-0.0213
+linear_svm,only_A_material,Late Period,0.0538,-0.288
+linear_svm,only_B_object_type,Late Period,0.2888,-0.0531
+linear_svm,only_C_size,Late Period,0.0,-0.3418
+linear_svm,only_D_find_context,Late Period,0.0201,-0.3217
+linear_svm,only_E_acquisition,Late Period,0.0329,-0.3089
+linear_svm,only_F_documentation,Late Period,0.0219,-0.3199
+linear_svm,only_G_title_text,Late Period,0.3109,-0.031
+linear_svm,only_A_to_D,Late Period,0.3065,-0.0353
+linear_svm,D_recorded_only,Late Period,0.3436,0.0018
+linear_svm,C_without_missing_flag,Late Period,0.3465,0.0047
+linear_svm,min_records_10,Late Period,0.3941,0.0523
+linear_svm,min_records_50,Late Period,0.3536,0.0118
+linear_svm,min_title_lots_3,Late Period,0.3436,0.0018
+linear_svm,min_title_lots_10,Late Period,0.3269,-0.0149
+linear_svm,plus_locale_name,Late Period,0.4875,0.1457
+linear_svm,plus_F2_record_metadata,Late Period,0.3443,0.0025
+linear_svm,plus_L_leakage_probe,Late Period,0.6642,0.3224
+random_forest,full,Late Period,0.4093,0.0
+random_forest,without_A_material,Late Period,0.3627,-0.0466
+random_forest,without_B_object_type,Late Period,0.3917,-0.0176
+random_forest,without_C_size,Late Period,0.3992,-0.0101
+random_forest,without_D_find_context,Late Period,0.4079,-0.0014
+random_forest,without_E_acquisition,Late Period,0.4121,0.0028
+random_forest,without_F_documentation,Late Period,0.3798,-0.0295
+random_forest,without_G_title_text,Late Period,0.3394,-0.0699
+random_forest,only_A_material,Late Period,0.0698,-0.3395
+random_forest,only_B_object_type,Late Period,0.2765,-0.1328
+random_forest,only_C_size,Late Period,0.0646,-0.3447
+random_forest,only_D_find_context,Late Period,0.0103,-0.399
+random_forest,only_E_acquisition,Late Period,0.0539,-0.3554
+random_forest,only_F_documentation,Late Period,0.0103,-0.399
+random_forest,only_G_title_text,Late Period,0.2916,-0.1177
+random_forest,only_A_to_D,Late Period,0.3253,-0.084
+random_forest,D_recorded_only,Late Period,0.4152,0.0059
+random_forest,C_without_missing_flag,Late Period,0.4088,-0.0005
+random_forest,min_records_10,Late Period,0.4148,0.0055
+random_forest,min_records_50,Late Period,0.4002,-0.0091
+random_forest,min_title_lots_3,Late Period,0.405,-0.0043
+random_forest,min_title_lots_10,Late Period,0.4097,0.0004
+random_forest,plus_locale_name,Late Period,0.4155,0.0062
+random_forest,plus_F2_record_metadata,Late Period,0.436,0.0267
+random_forest,plus_L_leakage_probe,Late Period,0.6418,0.2325
+rbf_svm,full,Late Period,0.349,0.0
+rbf_svm,without_A_material,Late Period,0.3539,0.0049
+rbf_svm,without_B_object_type,Late Period,0.3455,-0.0035
+rbf_svm,without_C_size,Late Period,0.3424,-0.0066
+rbf_svm,without_D_find_context,Late Period,0.3752,0.0262
+rbf_svm,without_E_acquisition,Late Period,0.3334,-0.0156
+rbf_svm,without_F_documentation,Late Period,0.3449,-0.0041
+rbf_svm,without_G_title_text,Late Period,0.3264,-0.0226
+rbf_svm,only_A_material,Late Period,0.0663,-0.2827
+rbf_svm,only_B_object_type,Late Period,0.2766,-0.0725
+rbf_svm,only_C_size,Late Period,0.0287,-0.3203
+rbf_svm,only_D_find_context,Late Period,0.0166,-0.3324
+rbf_svm,only_E_acquisition,Late Period,0.0427,-0.3064
+rbf_svm,only_F_documentation,Late Period,0.0126,-0.3364
+rbf_svm,only_G_title_text,Late Period,0.318,-0.0311
+rbf_svm,only_A_to_D,Late Period,0.3202,-0.0288
+rbf_svm,D_recorded_only,Late Period,0.3835,0.0345
+rbf_svm,C_without_missing_flag,Late Period,0.3425,-0.0065
+rbf_svm,plus_locale_name,Late Period,0.3907,0.0417
+rbf_svm,plus_F2_record_metadata,Late Period,0.3662,0.0172
+rbf_svm,plus_L_leakage_probe,Late Period,0.6878,0.3388
+linear_svm,full,Ptolemaic Period,0.3042,0.0
+linear_svm,without_A_material,Ptolemaic Period,0.2467,-0.0574
+linear_svm,without_B_object_type,Ptolemaic Period,0.2937,-0.0105
+linear_svm,without_C_size,Ptolemaic Period,0.3104,0.0063
+linear_svm,without_D_find_context,Ptolemaic Period,0.1497,-0.1544
+linear_svm,without_E_acquisition,Ptolemaic Period,0.29,-0.0142
+linear_svm,without_F_documentation,Ptolemaic Period,0.2955,-0.0087
+linear_svm,without_G_title_text,Ptolemaic Period,0.2913,-0.0129
+linear_svm,only_A_material,Ptolemaic Period,0.2085,-0.0957
+linear_svm,only_B_object_type,Ptolemaic Period,0.1093,-0.1949
+linear_svm,only_C_size,Ptolemaic Period,0.0005,-0.3037
+linear_svm,only_D_find_context,Ptolemaic Period,0.1497,-0.1545
+linear_svm,only_E_acquisition,Ptolemaic Period,0.0464,-0.2578
+linear_svm,only_F_documentation,Ptolemaic Period,0.0006,-0.3036
+linear_svm,only_G_title_text,Ptolemaic Period,0.0779,-0.2263
+linear_svm,only_A_to_D,Ptolemaic Period,0.2894,-0.0148
+linear_svm,D_recorded_only,Ptolemaic Period,0.1598,-0.1443
+linear_svm,C_without_missing_flag,Ptolemaic Period,0.3091,0.0049
+linear_svm,min_records_10,Ptolemaic Period,0.3007,-0.0035
+linear_svm,min_records_50,Ptolemaic Period,0.3118,0.0076
+linear_svm,min_title_lots_3,Ptolemaic Period,0.3053,0.0012
+linear_svm,min_title_lots_10,Ptolemaic Period,0.3042,-0.0
+linear_svm,plus_locale_name,Ptolemaic Period,0.3311,0.0269
+linear_svm,plus_F2_record_metadata,Ptolemaic Period,0.3531,0.0489
+linear_svm,plus_L_leakage_probe,Ptolemaic Period,0.4883,0.1841
+random_forest,full,Ptolemaic Period,0.2116,0.0
+random_forest,without_A_material,Ptolemaic Period,0.1998,-0.0119
+random_forest,without_B_object_type,Ptolemaic Period,0.2049,-0.0067
+random_forest,without_C_size,Ptolemaic Period,0.2783,0.0666
+random_forest,without_D_find_context,Ptolemaic Period,0.1648,-0.0469
+random_forest,without_E_acquisition,Ptolemaic Period,0.2706,0.059
+random_forest,without_F_documentation,Ptolemaic Period,0.2622,0.0506
+random_forest,without_G_title_text,Ptolemaic Period,0.1736,-0.0381
+random_forest,only_A_material,Ptolemaic Period,0.1962,-0.0154
+random_forest,only_B_object_type,Ptolemaic Period,0.081,-0.1306
+random_forest,only_C_size,Ptolemaic Period,0.0735,-0.1381
+random_forest,only_D_find_context,Ptolemaic Period,0.2046,-0.0071
+random_forest,only_E_acquisition,Ptolemaic Period,0.0445,-0.1671
+random_forest,only_F_documentation,Ptolemaic Period,0.0164,-0.1952
+random_forest,only_G_title_text,Ptolemaic Period,0.1176,-0.094
+random_forest,only_A_to_D,Ptolemaic Period,0.2313,0.0197
+random_forest,D_recorded_only,Ptolemaic Period,0.2124,0.0007
+random_forest,C_without_missing_flag,Ptolemaic Period,0.2157,0.0041
+random_forest,min_records_10,Ptolemaic Period,0.2213,0.0097
+random_forest,min_records_50,Ptolemaic Period,0.2082,-0.0035
+random_forest,min_title_lots_3,Ptolemaic Period,0.2212,0.0096
+random_forest,min_title_lots_10,Ptolemaic Period,0.2231,0.0115
+random_forest,plus_locale_name,Ptolemaic Period,0.227,0.0153
+random_forest,plus_F2_record_metadata,Ptolemaic Period,0.3196,0.108
+random_forest,plus_L_leakage_probe,Ptolemaic Period,0.5443,0.3326
+rbf_svm,full,Ptolemaic Period,0.3119,0.0
+rbf_svm,without_A_material,Ptolemaic Period,0.2473,-0.0646
+rbf_svm,without_B_object_type,Ptolemaic Period,0.3286,0.0167
+rbf_svm,without_C_size,Ptolemaic Period,0.3271,0.0152
+rbf_svm,without_D_find_context,Ptolemaic Period,0.1792,-0.1327
+rbf_svm,without_E_acquisition,Ptolemaic Period,0.3264,0.0145
+rbf_svm,without_F_documentation,Ptolemaic Period,0.3094,-0.0025
+rbf_svm,without_G_title_text,Ptolemaic Period,0.2821,-0.0298
+rbf_svm,only_A_material,Ptolemaic Period,0.1646,-0.1473
+rbf_svm,only_B_object_type,Ptolemaic Period,0.0808,-0.2311
+rbf_svm,only_C_size,Ptolemaic Period,0.0461,-0.2658
+rbf_svm,only_D_find_context,Ptolemaic Period,0.1822,-0.1297
+rbf_svm,only_E_acquisition,Ptolemaic Period,0.054,-0.2579
+rbf_svm,only_F_documentation,Ptolemaic Period,0.0189,-0.293
+rbf_svm,only_G_title_text,Ptolemaic Period,0.1115,-0.2004
+rbf_svm,only_A_to_D,Ptolemaic Period,0.3,-0.0119
+rbf_svm,D_recorded_only,Ptolemaic Period,0.219,-0.0929
+rbf_svm,C_without_missing_flag,Ptolemaic Period,0.3256,0.0137
+rbf_svm,plus_locale_name,Ptolemaic Period,0.2264,-0.0855
+rbf_svm,plus_F2_record_metadata,Ptolemaic Period,0.3724,0.0605
+rbf_svm,plus_L_leakage_probe,Ptolemaic Period,0.5706,0.2587
+linear_svm,full,Roman Period,0.4045,0.0
+linear_svm,without_A_material,Roman Period,0.3403,-0.0642
+linear_svm,without_B_object_type,Roman Period,0.4122,0.0077
+linear_svm,without_C_size,Roman Period,0.4031,-0.0014
+linear_svm,without_D_find_context,Roman Period,0.3163,-0.0882
+linear_svm,without_E_acquisition,Roman Period,0.4114,0.0069
+linear_svm,without_F_documentation,Roman Period,0.3885,-0.016
+linear_svm,without_G_title_text,Roman Period,0.4064,0.0019
+linear_svm,only_A_material,Roman Period,0.1394,-0.2651
+linear_svm,only_B_object_type,Roman Period,0.1184,-0.2861
+linear_svm,only_C_size,Roman Period,0.0,-0.4045
+linear_svm,only_D_find_context,Roman Period,0.1872,-0.2173
+linear_svm,only_E_acquisition,Roman Period,0.091,-0.3135
+linear_svm,only_F_documentation,Roman Period,0.0337,-0.3708
+linear_svm,only_G_title_text,Roman Period,0.1238,-0.2807
+linear_svm,only_A_to_D,Roman Period,0.4083,0.0038
+linear_svm,D_recorded_only,Roman Period,0.2812,-0.1233
+linear_svm,C_without_missing_flag,Roman Period,0.4014,-0.0031
+linear_svm,min_records_10,Roman Period,0.4241,0.0196
+linear_svm,min_records_50,Roman Period,0.408,0.0035
+linear_svm,min_title_lots_3,Roman Period,0.4012,-0.0033
+linear_svm,min_title_lots_10,Roman Period,0.4034,-0.0011
+linear_svm,plus_locale_name,Roman Period,0.4194,0.0149
+linear_svm,plus_F2_record_metadata,Roman Period,0.4948,0.0903
+linear_svm,plus_L_leakage_probe,Roman Period,0.5484,0.1439
+random_forest,full,Roman Period,0.5035,0.0
+random_forest,without_A_material,Roman Period,0.3378,-0.1658
+random_forest,without_B_object_type,Roman Period,0.4975,-0.006
+random_forest,without_C_size,Roman Period,0.5147,0.0112
+random_forest,without_D_find_context,Roman Period,0.4134,-0.0902
+random_forest,without_E_acquisition,Roman Period,0.4929,-0.0106
+random_forest,without_F_documentation,Roman Period,0.4945,-0.009
+random_forest,without_G_title_text,Roman Period,0.4883,-0.0153
+random_forest,only_A_material,Roman Period,0.2153,-0.2883
+random_forest,only_B_object_type,Roman Period,0.1026,-0.4009
+random_forest,only_C_size,Roman Period,0.0477,-0.4559
+random_forest,only_D_find_context,Roman Period,0.1863,-0.3172
+random_forest,only_E_acquisition,Roman Period,0.0871,-0.4164
+random_forest,only_F_documentation,Roman Period,0.1012,-0.4024
+random_forest,only_G_title_text,Roman Period,0.2066,-0.2969
+random_forest,only_A_to_D,Roman Period,0.4375,-0.0661
+random_forest,D_recorded_only,Roman Period,0.4422,-0.0614
+random_forest,C_without_missing_flag,Roman Period,0.5054,0.0018
+random_forest,min_records_10,Roman Period,0.5034,-0.0002
+random_forest,min_records_50,Roman Period,0.4947,-0.0088
+random_forest,min_title_lots_3,Roman Period,0.5,-0.0035
+random_forest,min_title_lots_10,Roman Period,0.4979,-0.0056
+random_forest,plus_locale_name,Roman Period,0.5157,0.0121
+random_forest,plus_F2_record_metadata,Roman Period,0.582,0.0785
+random_forest,plus_L_leakage_probe,Roman Period,0.5976,0.0941
+rbf_svm,full,Roman Period,0.502,0.0
+rbf_svm,without_A_material,Roman Period,0.3798,-0.1222
+rbf_svm,without_B_object_type,Roman Period,0.4947,-0.0073
+rbf_svm,without_C_size,Roman Period,0.4994,-0.0026
+rbf_svm,without_D_find_context,Roman Period,0.4514,-0.0506
+rbf_svm,without_E_acquisition,Roman Period,0.477,-0.025
+rbf_svm,without_F_documentation,Roman Period,0.4939,-0.0081
+rbf_svm,without_G_title_text,Roman Period,0.4484,-0.0536
+rbf_svm,only_A_material,Roman Period,0.2188,-0.2832
+rbf_svm,only_B_object_type,Roman Period,0.1024,-0.3996
+rbf_svm,only_C_size,Roman Period,0.0,-0.502
+rbf_svm,only_D_find_context,Roman Period,0.1899,-0.3121
+rbf_svm,only_E_acquisition,Roman Period,0.1058,-0.3962
+rbf_svm,only_F_documentation,Roman Period,0.1033,-0.3987
+rbf_svm,only_G_title_text,Roman Period,0.167,-0.335
+rbf_svm,only_A_to_D,Roman Period,0.4287,-0.0733
+rbf_svm,D_recorded_only,Roman Period,0.4539,-0.0481
+rbf_svm,C_without_missing_flag,Roman Period,0.5,-0.002
+rbf_svm,plus_locale_name,Roman Period,0.5183,0.0163
+rbf_svm,plus_F2_record_metadata,Roman Period,0.5974,0.0954
+rbf_svm,plus_L_leakage_probe,Roman Period,0.6031,0.1011

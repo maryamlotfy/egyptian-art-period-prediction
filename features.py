@@ -34,7 +34,7 @@ Scaling is not done here: models that need it (KNN, SVM, neural network)
 add it in their own pipeline (Phase 5).
 """
 
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -692,7 +692,10 @@ def input_columns(transformer: ColumnTransformer) -> list[str]:
     return columns
 
 
-def main_feature_transformer(exclude: Sequence[str] = ()) -> ColumnTransformer:
+def main_feature_transformer(
+        exclude: Sequence[str] = (),
+        overrides: Mapping[str, Callable[[], ColumnTransformer]] | None = None,
+) -> ColumnTransformer:
     """Task 4.9: unfitted transformer for all main-model groups (A-G).
 
     Each group reads only its own source columns. Output names have the form
@@ -702,15 +705,19 @@ def main_feature_transformer(exclude: Sequence[str] = ()) -> ColumnTransformer:
         exclude: Group names (keys of :data:`MAIN_FEATURE_GROUPS`) to leave
             out, for the Phase 6 ablation experiments, e.g.
             ``exclude=("G_title_text",)``.
+        overrides: Group name -> factory, for the Phase 6 experiments only. A
+            main group's name replaces that group; a new name adds a group
+            after A-G, e.g. ``overrides=DIAGNOSTIC_GROUPS``.
 
     Raises:
         ValueError: If ``exclude`` names an unknown group, or leaves no group.
     """
-    unknown = set(exclude) - set(MAIN_FEATURE_GROUPS)
+    groups = {**MAIN_FEATURE_GROUPS, **(overrides or {})}
+    unknown = set(exclude) - set(groups)
     if unknown:
         raise ValueError(f"Unknown feature groups: {sorted(unknown)}")
     blocks = []
-    for group, make_transformer in MAIN_FEATURE_GROUPS.items():
+    for group, make_transformer in groups.items():
         if group not in exclude:
             transformer = make_transformer()
             blocks.append((group, transformer, input_columns(transformer)))

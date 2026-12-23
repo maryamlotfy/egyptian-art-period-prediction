@@ -10,6 +10,8 @@ order in which the pipeline must be run, as the Technical Plan asks::
     run_03_clean.py     Phase 3: cleaned dataset and missing-data analysis
     run_04_features.py  Phase 4: feature counts on the cross-validation folds
     run_05_models.py    Phase 5: models evaluated on the same folds
+    run_06_evaluation.py  Phase 6: protocol checks and tuning
+    run_07_interpretation.py  Phase 7: errors, lot effects, feature importance
 
 The run scripts contain no data logic of their own: each one only lists the
 existing ``main()`` functions of its stage and passes them to ``run_steps``.

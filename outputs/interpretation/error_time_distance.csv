@@ -1,0 +1,13 @@
+class_label,errors,mean_distance,expected_distance,neighbour_share,expected_neighbour_share
+Prehistoric,290,3.1414,5.6983,0.5586,0.0303
+Predynastic,542,3.2638,4.8225,0.4483,0.0197
+Early Dynastic,503,2.2008,3.7997,0.5805,0.0536
+Old Kingdom,755,2.5828,2.9137,0.3285,0.2422
+Middle Kingdom,2752,2.75,2.5641,0.1646,0.098
+Second Intermediate Period,508,1.9587,1.6713,0.5472,0.6881
+New Kingdom,9178,2.0147,2.237,0.27,0.203
+Third Intermediate Period,1225,1.7714,1.9557,0.5951,0.567
+Late Period,2707,2.7126,2.8017,0.1588,0.0983
+Ptolemaic Period,928,2.57,3.4863,0.4569,0.1386
+Roman Period,1010,3.5624,4.4763,0.1713,0.0262
+ALL,20398,2.3672,2.6743,0.2897,0.1876

@@ -1,0 +1,16 @@
+level,name,objects,lots,largest_lot_share,classes_allowed,inside_range,by_chance,always_new_kingdom,inside_range_equal_lots
+ALL,ALL,4136,289,0.169,2.2568,0.56,0.3021,0.3107,0.6041
+kind,multi_era,3713,266,0.1497,2.1761,0.5533,0.2932,0.3253,0.5991
+kind,open_bound_single,282,47,0.3936,3.9468,0.744,0.4925,0.1418,0.7563
+kind,uncertain_single,141,47,0.227,1.0,0.3678,0.1553,0.2624,0.4049
+range,Late Period to Ptolemaic Period,977,122,0.1157,2.0,0.6632,0.3225,0.0,0.6701
+range,Middle Kingdom to New Kingdom,663,68,0.2579,3.0,0.7245,0.4489,1.0,0.5887
+range,Middle Kingdom to Second Intermediate Period,497,40,0.4145,2.0,0.5163,0.2554,0.0,0.367
+range,Ptolemaic Period to Roman Period,394,61,0.2411,2.0,0.5381,0.1827,0.0,0.6275
+range,Second Intermediate Period to New Kingdom,283,22,0.3993,2.0,0.53,0.227,1.0,0.4229
+range,Third Intermediate Period to Late Period,247,63,0.1822,2.0,0.4586,0.3154,0.0,0.4403
+range,New Kingdom to Third Intermediate Period,221,26,0.6923,2.0,0.1692,0.2529,1.0,0.4424
+range,Third Intermediate Period or later,194,32,0.4227,4.0,0.7773,0.4981,0.0,0.7686
+range,Old Kingdom to First Intermediate Period,125,7,0.8,1.0,0.0837,0.0195,0.0,0.2743
+range,Late Period to Roman Period,66,9,0.4394,3.0,0.4545,0.4387,0.0,0.6439
+range,Old Kingdom to Middle Kingdom,55,3,0.4364,2.0,0.0848,0.2413,0.0,0.1037

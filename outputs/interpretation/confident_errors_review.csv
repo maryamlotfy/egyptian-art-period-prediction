@@ -1,0 +1,31 @@
+number,Object ID,verdict,note
+1,567674,object,"Faience uraeus amulet, no find place; type occurs only twice in training; no open image"
+2,567675,object,"Faience uraeus amulet, no find place; type occurs only twice in training; no open image"
+3,569760,object,"Faience amulet, no find place; faience amulets are common in both Late Period and New Kingdom; no open image"
+4,552771,label,"Tomb of Bakenrenef: the 6 other objects of this tomb are catalogued Late Period, Dynasty 26; the model answer (Old Kingdom) is also wrong; the record gives the reign of Bakenrenef, the others Psamtik I: possibly the tomb owner taken for the king of the same name (our reading, needs a source); no open image"
+5,544003,model,Foundation tablet of Mentuhotep II from his temple; the king name is hidden from the model by the leakage rule
+6,555407,model,"Name Sebekemsaf points to Dynasty 17 (the only other object with it is also Dynasty 17); the model followed the place, mostly New Kingdom; neighbouring periods"
+7,561755,model,"Locale records a Roman burial, but Locale names are kept out of the model; it saw only Lisht South, mostly Middle Kingdom"
+8,573395,object,"Faience amulet, no find place; faience amulets are common in both Late Period and New Kingdom; no open image"
+9,555212,model,"Faience scarabs in training are mostly New Kingdom (405, against 38 Third Intermediate); the data favour the catalogue; no open image"
+10,552506,model,"Tomb of Dagi holds Late Period objects including amulets, but Locale names are kept out of the model; it saw only the area, mostly New Kingdom; no open image"
+11,550440,model,Tomb of Nespekashuty (Late Period); in splits 42 and 43 the training data held 242 Late Period reliefs of this tomb (lot 23.3) and the model still answered Middle Kingdom
+12,549494,model,"Tomb of Bakenrenef (Dynasty 26, consistent with the rest of the tomb), but the tomb name is kept out of the model; only ceiling in training; Saqqara is mostly Old Kingdom"
+13,568528,object,The catalogue itself is unsure what it is; slate objects and weights at Lisht North are split between Middle and New Kingdom; no open image
+14,570936,object,"One of 15 alike ivory dog amulets, all in one lot and all predicted Predynastic in all 3 splits; no find place; no Old Kingdom ivory amulet outside this lot; no open image"
+15,570937,object,"Same group as number 14: one repeated error, not an independent one; no open image"
+16,546778,object,"Ivory objects and lids at Lisht North are mostly Middle Kingdom, so the data point to the model answer; no open image"
+17,553485,object,"Faience amulet, no find place; the only other erotic amulet in training is Late Period; neighbouring periods"
+18,568491,model,"All 25 reels in training are New Kingdom, but without lot 15.3 only 15 are left, below the minimum of 20 for a type column of their own"
+19,568492,model,"Same cause as number 18: one repeated error, not an independent one"
+20,569665,model,"Tax receipt dated 14-37 CE; tax receipts in training are Roman or Ptolemaic, but only 5 records, below the minimum of 20, so the model saw just an ostracon (mostly New Kingdom)"
+21,569664,model,"Same place, lot and cause as number 20: one repeated error, not an independent one"
+22,569381,model,"All 7 wedjat rings in training are New Kingdom, and so are most faience rings without a find place (58, against 12 Third Intermediate); the data favour the catalogue; no open image"
+23,561038,model,"All 15 objects named Shabaqo are Third Intermediate, but royal names are kept out of the model; it saw a faience bead from the Asasif, mostly New Kingdom; no open image"
+24,556192,object,Steatite scarab with no description and no find place; similar scarabs are mostly New Kingdom or Second Intermediate; neighbouring periods; no open image
+25,553389,object,"No find place; scarabs with the word blessing are mostly Third Intermediate (40 of 58), so the data point to the model answer; neighbouring periods; no open image"
+26,553367,object,"Conflicting evidence: faience scarabs without a find place are mostly New Kingdom, those with a blessing mostly Third Intermediate; the catalogue is unsure of the inscription; no open image"
+27,553144,object,"No find place; similar faience rings are mostly New Kingdom (58, against 12 Third Intermediate); the only other lion ring is in the same lot"
+28,590422,model,"Tomb of Nespekashuty (Late Period), but the tomb name is kept out of the model; without lot 23.3 the Deir el-Bahri reliefs are almost all Middle Kingdom"
+29,576187,model,"Same tomb, lot and cause as number 28: one repeated error, not an independent one; no open image"
+30,558340,object,"Lapis lazuli amulet, no find place; the others like it are Late Period (27) or New Kingdom (4); neighbouring periods; no open image"

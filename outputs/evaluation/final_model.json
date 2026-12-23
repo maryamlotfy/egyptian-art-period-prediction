@@ -1,0 +1,31 @@
+{
+  "model": "rbf_svm",
+  "setting": {
+    "model__C": 10.0,
+    "model__gamma": "scale"
+  },
+  "n_training_records": 23208,
+  "n_features": 812,
+  "classes": [
+    "Early Dynastic",
+    "Late Period",
+    "Middle Kingdom",
+    "New Kingdom",
+    "Old Kingdom",
+    "Predynastic",
+    "Prehistoric",
+    "Ptolemaic Period",
+    "Roman Period",
+    "Second Intermediate Period",
+    "Third Intermediate Period"
+  ],
+  "reported_scores": {
+    "macro_f1": 0.537,
+    "balanced_accuracy": 0.5748,
+    "accuracy": 0.7068
+  },
+  "reported_scores_source": "nested grouped CV, mean of 15 folds in 3 splits (Task 6.4)",
+  "random_seed": 42,
+  "python": "3.12.16",
+  "scikit_learn": "1.9.1"
+}

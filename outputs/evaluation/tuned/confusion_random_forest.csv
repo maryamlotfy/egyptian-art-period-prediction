@@ -1,0 +1,12 @@
+true,Prehistoric,Predynastic,Early Dynastic,Old Kingdom,Middle Kingdom,Second Intermediate Period,New Kingdom,Third Intermediate Period,Late Period,Ptolemaic Period,Roman Period
+Prehistoric,55,81,0,10,0,0,4,0,2,3,1
+Predynastic,68,501,15,3,1,1,16,0,23,2,22
+Early Dynastic,5,41,178,92,8,9,15,1,17,2,2
+Old Kingdom,4,45,29,377,24,16,13,4,19,11,9
+Middle Kingdom,5,42,8,36,3819,118,359,84,192,39,40
+Second Intermediate Period,0,24,3,11,42,384,54,4,27,19,2
+New Kingdom,5,135,36,77,878,457,8824,217,853,170,171
+Third Intermediate Period,0,2,2,13,76,12,156,934,115,23,24
+Late Period,3,13,23,38,278,16,340,59,861,58,56
+Ptolemaic Period,0,8,1,18,11,1,208,4,109,121,50
+Roman Period,0,31,3,10,28,1,46,38,55,81,418

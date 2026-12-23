@@ -1,0 +1,10 @@
+flag,periods,recall_yes,recall_no,difference,periods_yes_better,lot_difference,periods_yes_better_lots
+region_recorded,10,0.5725,0.4865,0.086,7,0.0263,5
+find_place_name_recorded,11,0.5403,0.5179,0.0223,8,-0.01,5
+excavation_recorded,11,0.582,0.5009,0.0811,8,-0.0236,6
+size_recorded,9,0.6329,0.5322,0.1007,5,0.0706,6
+has_wikidata_page,10,0.6028,0.517,0.0858,6,0.0785,7
+has_subject_tags,10,0.5591,0.6284,-0.0693,4,0.0004,5
+well_documented,11,0.6056,0.4858,0.1198,9,0.0335,6
+public_domain_image,11,0.5537,0.5933,-0.0395,6,-0.013,6
+acquired_early,11,0.5949,0.5449,0.0499,7,-0.0143,4

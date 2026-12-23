@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_matrix,
                              f1_score, precision_recall_fscore_support)
-from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.pipeline import Pipeline
 
 from config import N_FOLDS, OUTPUT_DIR, PROCESSED_DIR, RANDOM_SEED
@@ -54,6 +54,12 @@ METRICS: tuple[str, ...] = ("macro_f1", "balanced_accuracy", "accuracy")
 # means overfitting.
 FIT_METRIC = "fit_macro_f1"
 SUMMARY_METRICS: tuple[str, ...] = (*METRICS, FIT_METRIC)
+
+# Splits other than the main one (Task 6.4, see ``random_lot_folds``): number of
+# random draws, and the fewest test records a class may have in a fold. Both
+# were fixed before any model was run on these splits.
+LOT_DRAWS: int = 20_000
+MIN_CLASS_TEST_RECORDS: int = 10
 
 # Optional function that describes a fitted pipeline, e.g. the depth of a
 # tree; its keys become extra columns of the fold scores.
@@ -86,14 +92,69 @@ def load_training_records(path: Path = CLEAN_PATH) -> pd.DataFrame:
     return data[data[ROLE_COLUMN] == TRAIN_ROLE].reset_index(drop=True)
 
 
-def grouped_folds(train: pd.DataFrame) -> list[tuple[np.ndarray, np.ndarray]]:
-    """The project's CV folds: StratifiedGroupKFold on ``class_label`` / ``cv_group``.
+def grouped_folds(train: pd.DataFrame,
+                  seed: int = RANDOM_SEED) -> list[tuple[np.ndarray, np.ndarray]]:
+    """The project's CV folds: whole lots (``cv_group``), balanced on ``class_label``.
+
+    The project seed gives the main split of Phases 5 and 6, made by
+    StratifiedGroupKFold. Its own seed is no use for a *different* split: it
+    places the lots in order of size, so other seeds move only small lots and
+    leave about 98% of the records in the same fold. Any other seed therefore
+    uses :func:`random_lot_folds` (Task 6.4).
 
     Returns:
         ``N_FOLDS`` pairs ``(fit_index, test_index)`` of row positions.
     """
-    splitter = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
+    if seed != RANDOM_SEED:
+        return random_lot_folds(train, seed)
+    splitter = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=seed)
     return list(splitter.split(train, train[TARGET_COLUMN], groups=train[GROUP_COLUMN]))
+
+
+def random_lot_folds(train: pd.DataFrame, seed: int, n_draws: int = LOT_DRAWS,
+                     min_records: int = MIN_CLASS_TEST_RECORDS,
+                     ) -> list[tuple[np.ndarray, np.ndarray]]:
+    """A really different grouped split: the best balanced of many random draws.
+
+    Each draw puts every lot into a random fold. Draws in which a class has
+    fewer than ``min_records`` records in any fold are rejected; of the rest,
+    the draw whose folds are most alike in class shares and size is kept.
+    Only labels and lot sizes are used, never a model's score.
+
+    Raises:
+        ValueError: If no draw satisfies ``min_records``.
+    """
+    lots, lot_of_record = np.unique(train[GROUP_COLUMN].astype(str), return_inverse=True)
+    counts = pd.crosstab(lot_of_record, train[TARGET_COLUMN]).to_numpy()  # lot x class
+    class_totals = counts.sum(axis=0)
+    rng = np.random.default_rng(seed)
+    best_imbalance, best_folds = np.inf, None
+    for _ in range(n_draws):
+        fold_of_lot = rng.integers(N_FOLDS, size=len(lots))
+        in_fold = np.eye(N_FOLDS)[fold_of_lot].T @ counts  # fold x class
+        if in_fold.min() < min_records:
+            continue
+        class_shares = in_fold / class_totals
+        sizes = in_fold.sum(axis=1) / len(train)
+        imbalance = class_shares.std(axis=0).mean() + sizes.std()
+        if imbalance < best_imbalance:
+            best_imbalance, best_folds = imbalance, fold_of_lot
+    if best_folds is None:
+        raise ValueError(f"No draw has {min_records} records of every class in every fold")
+    fold_of_record = best_folds[lot_of_record]
+    return [(np.flatnonzero(fold_of_record != fold), np.flatnonzero(fold_of_record == fold))
+            for fold in range(N_FOLDS)]
+
+
+def random_folds(train: pd.DataFrame) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Stratified folds that IGNORE the lots (Task 6.2, comparison only).
+
+    Same number of folds, seed and stratification as :func:`grouped_folds`,
+    but records of one accession lot may be in both the training and the
+    test part. Never used to choose or report the main results.
+    """
+    splitter = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_SEED)
+    return list(splitter.split(train, train[TARGET_COLUMN]))
 
 
 def score_predictions(y_true, y_pred) -> dict[str, float]:
