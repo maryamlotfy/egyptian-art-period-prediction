@@ -3,7 +3,7 @@
 Input:  ``processed/met_egyptian_raw_subset.csv`` (all 28,159 records, unchanged)
 Output: ``processed/egyptian_labeled.csv`` — the same records and original
         columns, plus the label columns listed in :data:`LABEL_COLUMNS`
-        (documented in DATA_DICTIONARY.md).
+        (documented in docs/DATA_DICTIONARY.md).
         ``outputs/class_distribution.csv`` — training records per class.
 
 Every later phase starts from ``egyptian_labeled.csv``. Before saving, the
@@ -33,7 +33,7 @@ SUBSET_PATH = PROCESSED_DIR / "met_egyptian_raw_subset.csv"
 LABELED_PATH = PROCESSED_DIR / "egyptian_labeled.csv"
 CLASS_COUNTS_PATH = OUTPUT_DIR / "class_distribution.csv"
 
-# Derived columns added to the original ones (see DATA_DICTIONARY.md).
+# Derived columns added to the original ones (see docs/DATA_DICTIONARY.md).
 # Provisional analysis helpers (object_type, span_width, date_span) are left
 # out on purpose: object types are rebuilt properly in Phase 3.
 LABEL_COLUMNS: tuple[str, ...] = (
@@ -57,7 +57,7 @@ LABEL_COLUMNS: tuple[str, ...] = (
 )
 
 # Smallest acceptable class: the Prehistoric class (156) is the smallest one
-# approved in Task 2.4; anything below the Technical Plan's 100-record
+# approved in Task 2.4; anything below the planned 100-record
 # threshold would mean a rule changed unexpectedly.
 MIN_RECORDS_PER_CLASS = 100
 

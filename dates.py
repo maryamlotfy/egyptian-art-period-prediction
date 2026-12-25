@@ -5,7 +5,7 @@ to check label quality. The *text* field ``Object Date`` is used, not the
 numeric ``Object Begin Date`` / ``Object End Date``: in the training records
 the numeric end date disagrees with the text in 13,850 cases (often it simply
 repeats the begin date), and the numeric fields contain entry errors such as
--300 for "300,000 B.C." and -6 for "6th century" (see METHODOLOGY.md §3.6).
+-300 for "300,000 B.C." and -6 for "6th century".
 
 A training record is a *label doubt* if
 

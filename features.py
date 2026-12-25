@@ -75,12 +75,12 @@ OBJECT_FLAG_COLUMNS: tuple[str, ...] = ("object_is_fragment", "object_is_model")
 OBJECT_TYPE_COLUMNS: tuple[str, ...] = (OBJECT_TYPE_COLUMN, *OBJECT_FLAG_COLUMNS)
 # Not used in group B: ``object_name_had_royal_name`` describes an inscription,
 # not the object type; it is considered with the royal-name questions in
-# group F (Task 4.6, student decision).
+# group F (Task 4.6, project decision).
 
 # --- Group C: size (source column from Phase 3, Task 3.4) ---
 SIZE_COLUMN = "dim_max_cm"
 SIZE_COLUMNS: tuple[str, ...] = (SIZE_COLUMN,)
-# Not used in group C (student decision, Task 4.3): ``weight_g`` (98.5%
+# Not used in group C (project decision, Task 4.3): ``weight_g`` (98.5%
 # missing in training), the single dimensions (height, width ... 58–94%
 # missing), and the parsing columns (``dim_n_measurements``,
 # ``dim_unit_assumed``, ``dim_has_repeated_label``, ``dim_parse_status``),
@@ -93,7 +93,7 @@ LOCALE_COLUMN = "locale_clean"
 FIND_CONTEXT_COLUMNS: tuple[str, ...] = (REGION_COLUMN, SUBREGION_COLUMN, LOCALE_COLUMN)
 # Category given to a missing value, so "find spot unknown" is a feature.
 MISSING_CATEGORY = "missing"
-# Not used in group D (student decision, Task 4.4): the Locale *name* (a
+# Not used in group D (project decision, Task 4.4): the Locale *name* (a
 # lookup table for the period, often containing a royal name; tested as a
 # separate experiment in Phase 6), Locus (73% missing, near-unique), Country
 # (99.5% Egypt), City/State/County/River (empty). Excavation is used in
@@ -105,7 +105,7 @@ EXCAVATION_COLUMN = "excavation_clean"
 ACCESSION_YEAR_COLUMN = "AccessionYear"
 ACQUISITION_COLUMNS: tuple[str, ...] = (CREDIT_LINE_COLUMN, EXCAVATION_COLUMN,
                                         ACCESSION_YEAR_COLUMN)
-# Not used in group E (student decision, Task 4.5): the full Credit Line and
+# Not used in group E (project decision, Task 4.5): the full Credit Line and
 # donor names (58 of the 106 Credit Lines with >= 20 training records come
 # from a single accession lot, so they work as a lot identifier), and the
 # full Excavation value (its season year is close to a lot identifier; the
@@ -126,7 +126,7 @@ PROVENANCE_UNCERTAIN_PATTERN = r"probably|possibly|said to be|presumably|reporte
 # Only this status of dim_parse_status is used: "missing" and
 # "no_measurement" are exactly the size-missing indicator of group C.
 DIM_UNLABELED_STATUS = "unlabeled_only"
-# Not used in group F (student decision, Task 4.6): ``dim_unit_assumed`` (all
+# Not used in group F (project decision, Task 4.6): ``dim_unit_assumed`` (all
 # 139 training records come from one accession lot), ``object_name_had_royal_name``
 # (royal names must not reveal the period; 100 records, V = 0.03), Tags
 # (subject content, including "MK-Kings" and royal names: Task 4.8),
@@ -519,7 +519,7 @@ def record_metadata_transformer() -> ColumnTransformer:
     catalogued and dated (Wikidata projects, image rights, highlights,
     subject tagging). They are strongly associated with the period
     (``has_wikidata``: V = 0.34) for reasons that cannot be checked in the
-    data, so they may carry the label indirectly. The student decided (Task
+    data, so they may carry the label indirectly. It was decided (Task
     4.6, Option A) to keep them out of the main model and to measure in
     Phase 6 how much they add.
 
@@ -631,7 +631,7 @@ def leakage_probe_transformer(min_count: int = MIN_CATEGORY_COUNT) -> ColumnTran
 
     Both columns are decided *after* the object is dated: curators place an
     object in the gallery of its period and choose Timeline works to
-    represent periods. They therefore carry the label. The student decided
+    represent periods. They therefore carry the label. It was decided
     (Task 4.7, Option A) never to use them in the main model, and to measure
     in Phase 6 how much they would inflate the scores.
 

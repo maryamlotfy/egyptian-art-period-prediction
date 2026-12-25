@@ -4,7 +4,7 @@ Input:  processed/egyptian_clean.csv (run_03_clean.py) and
 outputs/models/fold_scores.csv (run_05_models.py).
 Output: outputs/evaluation/.
 
-See EXPERIMENTS.md for the protocols and RESULTS.md for the results.
+The README describes the evaluation protocol and the results.
 """
 
 import compare_splits

@@ -1,4 +1,4 @@
-"""Task 7.6: confident errors for the student to inspect.
+"""Task 7.6: confident errors to inspect by hand.
 
 Selects about 30 objects that all three splits predict as the *same* wrong
 period, the most confident first, with at most :data:`MAX_PER_LOT` objects per
@@ -12,7 +12,7 @@ the model sees them, i.e. by the features after scaling.
 Output in ``outputs/interpretation/``:
 
 * ``confident_errors.csv`` and ``confident_errors.html`` (cards with images);
-* ``confident_errors_review.csv``: the student's verdict and note. Existing
+* ``confident_errors_review.csv``: the verdict and note. Existing
   entries are kept when the script runs again. No label is changed by them.
 
 Image addresses come from the Met's public Collection API, which is asked once
@@ -52,7 +52,7 @@ N_NEIGHBOURS: int = 5
 
 API_URL = "https://collectionapi.metmuseum.org/public/collection/v1/objects/{}"
 OBJECT_URL = "https://www.metmuseum.org/art/collection/search/{}"
-# Shown to the student; the dates are for checking the label, never features.
+# Shown to the reviewer; the dates are for checking the label, never features.
 SHOWN_COLUMNS: tuple[str, ...] = ("Title", "Object Name", "Medium", "Dimensions", "Region",
                                   "Subregion", "Locale", "Period", "Dynasty", "Object Date",
                                   "Credit Line")

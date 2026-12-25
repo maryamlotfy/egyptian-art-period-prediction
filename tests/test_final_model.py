@@ -48,5 +48,5 @@ def test_predictions_that_do_not_reproduce_task_6_4_are_refused(monkeypatch, tmp
         fm.tuned_predictions("m", pd.DataFrame())
 
 
-def test_the_final_model_is_the_students_choice():
+def test_the_final_model_is_the_chosen_one():
     assert fm.FINAL_MODEL == "rbf_svm" and fm.FINAL_MODEL in GRIDS

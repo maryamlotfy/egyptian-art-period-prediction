@@ -1,8 +1,8 @@
 # Data Dictionary
 
 Describes the datasets the project produces and every derived column.
-Only implemented columns are listed. Original Met fields will be documented
-in detail as they are cleaned and used (Phases 3–4).
+The original Met fields are described in the
+[Met Open Access repository](https://github.com/metmuseum/openaccess).
 
 ## Datasets
 
@@ -13,8 +13,8 @@ in detail as they are cleaned and used (Phases 3–4).
 | `processed/egyptian_labeled.csv` | `build_labeled_dataset.py` | 28,159 | The subset's 54 original columns (unchanged, same order) + 17 label columns below. Input to Phase 3. |
 | `processed/egyptian_clean.csv` | `build_clean_dataset.py` | 28,159 | All 71 columns of `egyptian_labeled.csv`, unchanged, + Phase 3 cleaned columns below. |
 
-`processed/` is not in git; rebuild it with `main.py`, then
-`build_labeled_dataset.py`, then `build_clean_dataset.py`.
+`processed/` is not in git; rebuild it with `run_01_subset.py`,
+`run_02_labels.py` and `run_03_clean.py`.
 
 ## Label columns in `egyptian_labeled.csv`
 
@@ -97,7 +97,7 @@ Vocabulary and counts: `outputs/materials.csv`; unrecognised parts:
 | `dim_max_cm` | float | Largest linear size anywhere in the text (labelled or not) | 11.0 |
 | `dim_n_measurements` | int | Number of measurements read (after frame/mount removal) | 3 |
 | `dim_has_repeated_label` | bool | A dimension appears more than once (several parts) | False |
-| `dim_unit_assumed` | bool | Text gave numbers only; cm was assumed (student decision) | False |
+| `dim_unit_assumed` | bool | Text gave numbers only; cm was assumed | False |
 | `dim_parse_status` | text | parsed / unlabeled_only / no_measurement / missing | parsed |
 
 Summary: `outputs/dimension_parse_summary.csv`.
@@ -106,7 +106,7 @@ Summary: `outputs/dimension_parse_summary.csv`.
 
 | Column | Type | Meaning | Example ("Facsimile, Nakht (TT 52)", "Tempera on paper") |
 |---|---|---|---|
-| `is_facsimile` | bool | Modern painted copy of an ancient wall (rule in METHODOLOGY.md §3.5) | True |
+| `is_facsimile` | bool | Modern painted copy of an ancient wall (rule in `facsimiles.py`) | True |
 | `modeling_role` | text | `record_role`, except facsimiles get `facsimile` and date-contradicted labels get `label_doubt` (Task 3.6). **Use `modeling_role == "train"` to select training records from Phase 4 on.** | facsimile |
 
 `record_role` and `class_label` are unchanged; a facsimile keeps the class of
@@ -117,7 +117,7 @@ the original painting (for Phase 7 analysis only). Review list:
 
 | Column | Type | Meaning | Example |
 |---|---|---|---|
-| `date_doubt_reason` | text / empty | For former training records only: `outside_class` (Object Date outside the class's range, METHODOLOGY.md §3.6) or `modern_date`; empty otherwise | outside_class |
+| `date_doubt_reason` | text / empty | For former training records only: `outside_class` (Object Date outside the class's range, see `dates.py`) or `modern_date`; empty otherwise | outside_class |
 
 `modeling_role` gains the value `label_doubt` (6 records). Review list:
 `outputs/label_doubts.csv`. **`Object Begin Date` / `Object End Date` are
@@ -169,7 +169,7 @@ features per fold: 714/681/715/682/718. Groups F2 and L are not part of it.
 | `object_flags` | `object_is_fragment`, `object_is_model` | 0/1 | the object is a fragment / a model | `object_flags__object_is_fragment` |
 
 99–107 features depending on the fold. `object_name_had_royal_name` is not
-a group-B input (see METHODOLOGY.md §4.2).
+a group-B input.
 
 ### Group C — size (Task 4.3, `size_transformer`)
 

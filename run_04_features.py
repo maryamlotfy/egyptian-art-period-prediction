@@ -5,7 +5,7 @@ Output: outputs/feature_counts.csv, outputs/feature_names_fold1.csv.
 
 No feature table is saved: the transformers in features.py are fitted inside
 each training fold by the Phase 5 models. This stage only reports how many
-features every group produces on the real folds (see METHODOLOGY.md, Phase 4).
+features every group produces on the real folds.
 """
 
 import report_features

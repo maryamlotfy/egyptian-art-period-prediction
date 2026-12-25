@@ -4,7 +4,7 @@ Locale names a find spot, often with a royal name: "Palace of Amenhotep III",
 "Temple of Hatshepsut", "Tomb of Siptah (KV 47)". The name itself works like
 a lookup table for the period (81 of the 96 Locales with >= 20 training
 records are >= 95% one class), and a royal name reveals the period directly.
-The student decided (Task 4.4, Option A) to keep only the kind of place:
+The project keeps (Task 4.4) only the kind of place:
 
     "Palace of Amenhotep III"            -> palace
     "Tomb of Meketre (TT 280, MMA 1101)" -> tomb

@@ -189,7 +189,7 @@ def plot_top_levels(nodes: pd.DataFrame, title: str) -> plt.Figure:
     ax.set_title(title, loc="left", fontsize=11, color=TEXT_PRIMARY)
     fig.text(0.01, 0.01,
              "Shares use the balanced class weights. Left branch: feature <= threshold "
-             "(for 0/1 features: no). Group letters A-G as in METHODOLOGY.md.",
+             "(for 0/1 features: no). Group letters A-G as in docs/DATA_DICTIONARY.md.",
              fontsize=7.5, color=TEXT_SECONDARY)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     return fig

@@ -1,6 +1,6 @@
 """Task 6.7: settings, per-period quality and final fit of the chosen model.
 
-The student chose the tuned RBF SVM (Option A, 2026-12-23). This script:
+The final model is the tuned RBF SVM. This script:
 
 1. scores the model's candidate settings (``tuning.GRIDS``) on the 15 grouped
    test folds of the three splits and takes the highest mean Macro F1. These

@@ -5,7 +5,7 @@ Output: outputs/models/ (per-fold scores, model summary, and for each model
 its out-of-fold predictions, per-class table and confusion matrix), plus the
 top levels of the fold-1 decision tree (outputs/models/ and outputs/figures/).
 
-See EXPERIMENTS.md for the evaluation protocol and RESULTS.md for the results.
+The README describes the evaluation protocol and the results.
 """
 
 import inspect_tree

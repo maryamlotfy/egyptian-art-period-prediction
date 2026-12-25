@@ -77,7 +77,7 @@ _FRAME_RE = re.compile(r"\b(?:framed|frame|with mount|mount|mounted)\b")
 _SCALE_RE = re.compile(r"scale\s*:?\s*\d+\s*:\s*\d+")
 _SPLIT_CM_RE = re.compile(r"(?<=\d)\s*c\s+m\b")   # typo "36.8 c m"
 # A text made only of numbers and separators ("6 x 5.8 x 4.3"). Such sizes
-# are assumed to be in cm (student decision, Task 3.4): records of the same
+# are assumed to be in cm (project decision, Task 3.4): records of the same
 # lots that do give a unit use cm with similar numbers. Anything with words
 # ("see 30.8.66") is never given an assumed unit.
 _UNITLESS_SIZES_RE = re.compile(r"[\d\s.,x×/\-]*\d[\d\s.,x×/\-]*")

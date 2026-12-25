@@ -5,7 +5,7 @@ tomb or temple painting. The Met labels it with the period of the *original*
 wall, but its Medium and Dimensions describe the *modern copy*. Training on it
 would teach the model a museum habit ("paper means New Kingdom") instead of
 anything about ancient objects, so facsimiles are kept out of training
-(student decision, Option A) but kept in the data for later analysis.
+(project decision) but kept in the data for later analysis.
 
 Detection is by what the object is, not by how its date was catalogued: a
 record is a facsimile if

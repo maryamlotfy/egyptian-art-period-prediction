@@ -3,7 +3,7 @@
 Credit Line and Excavation say *how* an object came to the Met, but their
 full text also names the donor and the year, which identifies one accession
 lot: 58 of the 106 Credit Lines with >= 20 training records come from a
-single lot ("Gift of Helen Miller Gould, 1910"). The student decided (Task
+single lot ("Gift of Helen Miller Gould, 1910"). It was decided (Task
 4.5, Option A) to keep only the general part:
 
     Credit Line -> acquisition method

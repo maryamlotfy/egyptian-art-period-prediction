@@ -51,7 +51,7 @@ logger = logging.getLogger(__name__)
 
 
 def signed(value: float) -> str:
-    """Three decimals with sign, halves rounded away from zero as in RESULTS.md."""
+    """Three decimals with sign, halves rounded away from zero as in the report."""
     return f"{value + (1e-9 if value >= 0 else -1e-9):+.3f}"
 
 

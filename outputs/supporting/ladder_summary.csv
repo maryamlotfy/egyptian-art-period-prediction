@@ -1,0 +1,13 @@
+model,groups,macro_f1,gain,folds_better
+linear_svm,A-C,0.2989,,0
+linear_svm,A-D,0.4489,0.15,15
+linear_svm,A-E,0.4806,0.0316,13
+linear_svm,A-G,0.5014,0.0209,13
+random_forest,A-C,0.3078,,0
+random_forest,A-D,0.4569,0.149,15
+random_forest,A-E,0.457,0.0001,9
+random_forest,A-G,0.5205,0.0635,14
+rbf_svm,A-C,0.2979,,0
+rbf_svm,A-D,0.4776,0.1797,15
+rbf_svm,A-E,0.4885,0.0109,10
+rbf_svm,A-G,0.523,0.0345,13

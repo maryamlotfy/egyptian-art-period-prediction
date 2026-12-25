@@ -1,0 +1,910 @@
+period,material_family,region,n_records
+ALL,ALL,ALL,23208
+Early Dynastic,ALL,ALL,370
+Late Period,ALL,ALL,1745
+Middle Kingdom,ALL,ALL,4742
+New Kingdom,ALL,ALL,11823
+Old Kingdom,ALL,ALL,551
+Predynastic,ALL,ALL,652
+Prehistoric,ALL,ALL,156
+Ptolemaic Period,ALL,ALL,531
+Roman Period,ALL,ALL,711
+Second Intermediate Period,ALL,ALL,570
+Third Intermediate Period,ALL,ALL,1357
+ALL,animal,ALL,519
+ALL,ceramic,ALL,4133
+ALL,composite,ALL,117
+ALL,faience,ALL,5337
+ALL,glass,ALL,1128
+ALL,metal,ALL,1767
+ALL,plant,ALL,1415
+ALL,stone,ALL,8134
+ALL,surface,ALL,33
+ALL,textile,ALL,605
+ALL,unknown,ALL,20
+ALL,ALL,1st Cataract,3
+ALL,ALL,Aegean,1
+ALL,ALL,Alexandria Region,3
+ALL,ALL,Alexandria Region|Memphite Region,1
+ALL,ALL,Alexandria region,2
+ALL,ALL,Anatolia,2
+ALL,ALL,Central Delta,8
+ALL,ALL,Delta,4
+ALL,ALL,Eastern Delta,550
+ALL,ALL,Eastern Delta or Fayum,6
+ALL,ALL,Fayum,145
+ALL,ALL,Fayum Entrance Area,164
+ALL,ALL,"Fayum, near Qasr el-Sagha",9
+ALL,ALL,Fayum|Middle Egypt,1
+ALL,ALL,Levant,13
+ALL,ALL,Lower Egypt,15
+ALL,ALL,Lower Egypt: Eastern Delta,1
+ALL,ALL,Lower Nubia,1
+ALL,ALL,Memphite Area,1
+ALL,ALL,Memphite Region,3985
+ALL,ALL,Memphite Region or Delta,1
+ALL,ALL,Memphite region,1
+ALL,ALL,Middle Egypt,1215
+ALL,ALL,Middle Egypt|Middle Egypt,2
+ALL,ALL,Northern Upper Egypt,563
+ALL,ALL,Northern Upper Egypt|Northern Upper Egypt,1
+ALL,ALL,Northwestern Europe,1
+ALL,ALL,Nubia,48
+ALL,ALL,Sinai,44
+ALL,ALL,Southern Europe,2
+ALL,ALL,"Southern Region, near Episkopi",3
+ALL,ALL,Southern Upper Egypt,182
+ALL,ALL,Southern Upper Egypt|Middle Egypt,1
+ALL,ALL,Upper Egypt,51
+ALL,ALL,"Upper Egypt, Memphite Region",1
+ALL,ALL,"Upper Egypt, Thebes",10384
+ALL,ALL,"Upper Egypt, Thebes or Northern Upper Egypt",1
+ALL,ALL,"Upper Egypt, Thebes|Upper Egypt, Thebes",6
+ALL,ALL,Upper Egypt; Thebes,6
+ALL,ALL,Western Delta,46
+ALL,ALL,Western Desert; Dakhla Oasis,7
+ALL,ALL,Western Desert; Kharga Oasis,27
+ALL,ALL,not recorded,5698
+ALL,ALL,the Delta,2
+Early Dynastic,animal,ALL,41
+Early Dynastic,ceramic,ALL,39
+Early Dynastic,faience,ALL,27
+Early Dynastic,metal,ALL,12
+Early Dynastic,plant,ALL,8
+Early Dynastic,stone,ALL,239
+Early Dynastic,textile,ALL,4
+Late Period,animal,ALL,11
+Late Period,ceramic,ALL,81
+Late Period,composite,ALL,1
+Late Period,faience,ALL,676
+Late Period,glass,ALL,37
+Late Period,metal,ALL,214
+Late Period,plant,ALL,60
+Late Period,stone,ALL,636
+Late Period,surface,ALL,2
+Late Period,textile,ALL,27
+Middle Kingdom,animal,ALL,129
+Middle Kingdom,ceramic,ALL,825
+Middle Kingdom,composite,ALL,33
+Middle Kingdom,faience,ALL,397
+Middle Kingdom,glass,ALL,2
+Middle Kingdom,metal,ALL,243
+Middle Kingdom,plant,ALL,540
+Middle Kingdom,stone,ALL,2227
+Middle Kingdom,surface,ALL,5
+Middle Kingdom,textile,ALL,338
+Middle Kingdom,unknown,ALL,3
+New Kingdom,animal,ALL,136
+New Kingdom,ceramic,ALL,2820
+New Kingdom,composite,ALL,15
+New Kingdom,faience,ALL,3152
+New Kingdom,glass,ALL,775
+New Kingdom,metal,ALL,762
+New Kingdom,plant,ALL,522
+New Kingdom,stone,ALL,3470
+New Kingdom,surface,ALL,21
+New Kingdom,textile,ALL,137
+New Kingdom,unknown,ALL,13
+Old Kingdom,animal,ALL,18
+Old Kingdom,ceramic,ALL,41
+Old Kingdom,composite,ALL,7
+Old Kingdom,faience,ALL,50
+Old Kingdom,metal,ALL,11
+Old Kingdom,plant,ALL,61
+Old Kingdom,stone,ALL,352
+Old Kingdom,textile,ALL,10
+Old Kingdom,unknown,ALL,1
+Predynastic,animal,ALL,92
+Predynastic,ceramic,ALL,224
+Predynastic,faience,ALL,4
+Predynastic,metal,ALL,4
+Predynastic,plant,ALL,1
+Predynastic,stone,ALL,326
+Predynastic,unknown,ALL,1
+Prehistoric,animal,ALL,2
+Prehistoric,ceramic,ALL,10
+Prehistoric,plant,ALL,1
+Prehistoric,stone,ALL,143
+Ptolemaic Period,animal,ALL,10
+Ptolemaic Period,ceramic,ALL,32
+Ptolemaic Period,composite,ALL,7
+Ptolemaic Period,faience,ALL,61
+Ptolemaic Period,glass,ALL,23
+Ptolemaic Period,metal,ALL,301
+Ptolemaic Period,plant,ALL,21
+Ptolemaic Period,stone,ALL,63
+Ptolemaic Period,surface,ALL,3
+Ptolemaic Period,textile,ALL,10
+Roman Period,animal,ALL,49
+Roman Period,ceramic,ALL,28
+Roman Period,composite,ALL,32
+Roman Period,faience,ALL,47
+Roman Period,glass,ALL,277
+Roman Period,metal,ALL,140
+Roman Period,plant,ALL,67
+Roman Period,stone,ALL,52
+Roman Period,textile,ALL,18
+Roman Period,unknown,ALL,1
+Second Intermediate Period,animal,ALL,20
+Second Intermediate Period,ceramic,ALL,6
+Second Intermediate Period,faience,ALL,24
+Second Intermediate Period,metal,ALL,23
+Second Intermediate Period,plant,ALL,12
+Second Intermediate Period,stone,ALL,481
+Second Intermediate Period,surface,ALL,2
+Second Intermediate Period,textile,ALL,1
+Second Intermediate Period,unknown,ALL,1
+Third Intermediate Period,animal,ALL,11
+Third Intermediate Period,ceramic,ALL,27
+Third Intermediate Period,composite,ALL,22
+Third Intermediate Period,faience,ALL,899
+Third Intermediate Period,glass,ALL,14
+Third Intermediate Period,metal,ALL,57
+Third Intermediate Period,plant,ALL,122
+Third Intermediate Period,stone,ALL,145
+Third Intermediate Period,textile,ALL,60
+Early Dynastic,ALL,Fayum,5
+Early Dynastic,ALL,Fayum Entrance Area,12
+Early Dynastic,ALL,"Fayum, near Qasr el-Sagha",1
+Early Dynastic,ALL,Memphite Region,95
+Early Dynastic,ALL,Northern Upper Egypt,161
+Early Dynastic,ALL,Southern Upper Egypt,12
+Early Dynastic,ALL,"Upper Egypt, Thebes",3
+Early Dynastic,ALL,not recorded,81
+Late Period,ALL,Aegean,1
+Late Period,ALL,Alexandria Region|Memphite Region,1
+Late Period,ALL,Central Delta,5
+Late Period,ALL,Delta,2
+Late Period,ALL,Eastern Delta,4
+Late Period,ALL,Fayum,1
+Late Period,ALL,Fayum Entrance Area,1
+Late Period,ALL,Lower Egypt,1
+Late Period,ALL,Lower Nubia,1
+Late Period,ALL,Memphite Region,147
+Late Period,ALL,Memphite Region or Delta,1
+Late Period,ALL,Middle Egypt,6
+Late Period,ALL,Northern Upper Egypt,30
+Late Period,ALL,Nubia,1
+Late Period,ALL,Southern Europe,1
+Late Period,ALL,"Southern Region, near Episkopi",1
+Late Period,ALL,Southern Upper Egypt,3
+Late Period,ALL,Upper Egypt,2
+Late Period,ALL,"Upper Egypt, Memphite Region",1
+Late Period,ALL,"Upper Egypt, Thebes",544
+Late Period,ALL,Western Desert; Kharga Oasis,8
+Late Period,ALL,not recorded,983
+Middle Kingdom,ALL,Anatolia,1
+Middle Kingdom,ALL,Eastern Delta,7
+Middle Kingdom,ALL,Fayum,2
+Middle Kingdom,ALL,Fayum Entrance Area,100
+Middle Kingdom,ALL,Levant,4
+Middle Kingdom,ALL,Memphite Region,2128
+Middle Kingdom,ALL,Middle Egypt,120
+Middle Kingdom,ALL,Northern Upper Egypt,83
+Middle Kingdom,ALL,Sinai,1
+Middle Kingdom,ALL,Southern Upper Egypt,9
+Middle Kingdom,ALL,Upper Egypt,1
+Middle Kingdom,ALL,"Upper Egypt, Thebes",2001
+Middle Kingdom,ALL,"Upper Egypt, Thebes or Northern Upper Egypt",1
+Middle Kingdom,ALL,not recorded,284
+New Kingdom,ALL,Eastern Delta,471
+New Kingdom,ALL,Fayum Entrance Area,20
+New Kingdom,ALL,Levant,3
+New Kingdom,ALL,Lower Egypt,1
+New Kingdom,ALL,Memphite Area,1
+New Kingdom,ALL,Memphite Region,1139
+New Kingdom,ALL,Memphite region,1
+New Kingdom,ALL,Middle Egypt,938
+New Kingdom,ALL,Middle Egypt|Middle Egypt,1
+New Kingdom,ALL,Northern Upper Egypt,134
+New Kingdom,ALL,Nubia,1
+New Kingdom,ALL,Sinai,43
+New Kingdom,ALL,"Southern Region, near Episkopi",1
+New Kingdom,ALL,Southern Upper Egypt,21
+New Kingdom,ALL,Southern Upper Egypt|Middle Egypt,1
+New Kingdom,ALL,Upper Egypt,46
+New Kingdom,ALL,"Upper Egypt, Thebes",6477
+New Kingdom,ALL,"Upper Egypt, Thebes|Upper Egypt, Thebes",5
+New Kingdom,ALL,Upper Egypt; Thebes,4
+New Kingdom,ALL,not recorded,2515
+Old Kingdom,ALL,Eastern Delta,1
+Old Kingdom,ALL,Fayum,7
+Old Kingdom,ALL,Fayum Entrance Area,10
+Old Kingdom,ALL,"Fayum, near Qasr el-Sagha",3
+Old Kingdom,ALL,Levant,1
+Old Kingdom,ALL,Memphite Region,380
+Old Kingdom,ALL,Middle Egypt,7
+Old Kingdom,ALL,Northern Upper Egypt,21
+Old Kingdom,ALL,Northern Upper Egypt|Northern Upper Egypt,1
+Old Kingdom,ALL,Southern Upper Egypt,15
+Old Kingdom,ALL,"Upper Egypt, Thebes",2
+Old Kingdom,ALL,not recorded,103
+Predynastic,ALL,Eastern Delta,1
+Predynastic,ALL,Fayum,57
+Predynastic,ALL,Fayum Entrance Area,4
+Predynastic,ALL,"Fayum, near Qasr el-Sagha",4
+Predynastic,ALL,Northern Upper Egypt,95
+Predynastic,ALL,Nubia,1
+Predynastic,ALL,Southern Upper Egypt,115
+Predynastic,ALL,Upper Egypt,1
+Predynastic,ALL,"Upper Egypt, Thebes",10
+Predynastic,ALL,Western Desert; Dakhla Oasis,7
+Predynastic,ALL,not recorded,357
+Prehistoric,ALL,Eastern Delta,1
+Prehistoric,ALL,Eastern Delta or Fayum,6
+Prehistoric,ALL,Fayum,38
+Prehistoric,ALL,Fayum Entrance Area,2
+Prehistoric,ALL,"Fayum, near Qasr el-Sagha",1
+Prehistoric,ALL,"Upper Egypt, Thebes",42
+Prehistoric,ALL,Western Delta,44
+Prehistoric,ALL,Western Desert; Kharga Oasis,10
+Prehistoric,ALL,not recorded,12
+Ptolemaic Period,ALL,Alexandria Region,1
+Ptolemaic Period,ALL,Alexandria region,2
+Ptolemaic Period,ALL,Central Delta,2
+Ptolemaic Period,ALL,Delta,2
+Ptolemaic Period,ALL,Eastern Delta,6
+Ptolemaic Period,ALL,Fayum,1
+Ptolemaic Period,ALL,Fayum Entrance Area,1
+Ptolemaic Period,ALL,Lower Egypt,4
+Ptolemaic Period,ALL,Memphite Region,10
+Ptolemaic Period,ALL,Middle Egypt,13
+Ptolemaic Period,ALL,Middle Egypt|Middle Egypt,1
+Ptolemaic Period,ALL,Northern Upper Egypt,12
+Ptolemaic Period,ALL,Southern Upper Egypt,3
+Ptolemaic Period,ALL,Upper Egypt,1
+Ptolemaic Period,ALL,"Upper Egypt, Thebes",229
+Ptolemaic Period,ALL,Western Delta,2
+Ptolemaic Period,ALL,Western Desert; Kharga Oasis,2
+Ptolemaic Period,ALL,not recorded,239
+Roman Period,ALL,1st Cataract,3
+Roman Period,ALL,Alexandria Region,2
+Roman Period,ALL,Anatolia,1
+Roman Period,ALL,Central Delta,1
+Roman Period,ALL,Eastern Delta,1
+Roman Period,ALL,Fayum,33
+Roman Period,ALL,Fayum Entrance Area,3
+Roman Period,ALL,Fayum|Middle Egypt,1
+Roman Period,ALL,Levant,1
+Roman Period,ALL,Lower Egypt,9
+Roman Period,ALL,Lower Egypt: Eastern Delta,1
+Roman Period,ALL,Memphite Region,35
+Roman Period,ALL,Middle Egypt,127
+Roman Period,ALL,Northern Upper Egypt,17
+Roman Period,ALL,Northwestern Europe,1
+Roman Period,ALL,Southern Europe,1
+Roman Period,ALL,Southern Upper Egypt,2
+Roman Period,ALL,"Upper Egypt, Thebes",38
+Roman Period,ALL,Western Desert; Kharga Oasis,7
+Roman Period,ALL,not recorded,427
+Second Intermediate Period,ALL,Eastern Delta,31
+Second Intermediate Period,ALL,Levant,3
+Second Intermediate Period,ALL,Memphite Region,42
+Second Intermediate Period,ALL,Northern Upper Egypt,9
+Second Intermediate Period,ALL,Nubia,3
+Second Intermediate Period,ALL,"Southern Region, near Episkopi",1
+Second Intermediate Period,ALL,Southern Upper Egypt,1
+Second Intermediate Period,ALL,"Upper Egypt, Thebes",33
+Second Intermediate Period,ALL,not recorded,447
+Third Intermediate Period,ALL,Eastern Delta,27
+Third Intermediate Period,ALL,Fayum,1
+Third Intermediate Period,ALL,Fayum Entrance Area,11
+Third Intermediate Period,ALL,Levant,1
+Third Intermediate Period,ALL,Memphite Region,9
+Third Intermediate Period,ALL,Middle Egypt,4
+Third Intermediate Period,ALL,Northern Upper Egypt,1
+Third Intermediate Period,ALL,Nubia,42
+Third Intermediate Period,ALL,Southern Upper Egypt,1
+Third Intermediate Period,ALL,"Upper Egypt, Thebes",1005
+Third Intermediate Period,ALL,"Upper Egypt, Thebes|Upper Egypt, Thebes",1
+Third Intermediate Period,ALL,Upper Egypt; Thebes,2
+Third Intermediate Period,ALL,not recorded,250
+Third Intermediate Period,ALL,the Delta,2
+ALL,animal,Alexandria Region,1
+ALL,animal,Fayum,2
+ALL,animal,Fayum Entrance Area,3
+ALL,animal,Levant,1
+ALL,animal,Memphite Region,151
+ALL,animal,Middle Egypt,49
+ALL,animal,Northern Upper Egypt,61
+ALL,animal,Nubia,3
+ALL,animal,Southern Upper Egypt,26
+ALL,animal,Upper Egypt,5
+ALL,animal,"Upper Egypt, Thebes",69
+ALL,animal,Upper Egypt; Thebes,1
+ALL,animal,Western Delta,2
+ALL,animal,not recorded,145
+ALL,ceramic,Eastern Delta,1
+ALL,ceramic,Fayum,1
+ALL,ceramic,Fayum Entrance Area,13
+ALL,ceramic,Memphite Region,865
+ALL,ceramic,Middle Egypt,121
+ALL,ceramic,Northern Upper Egypt,102
+ALL,ceramic,Sinai,1
+ALL,ceramic,Southern Upper Egypt,74
+ALL,ceramic,"Upper Egypt, Thebes",2673
+ALL,ceramic,Upper Egypt; Thebes,1
+ALL,ceramic,Western Delta,10
+ALL,ceramic,not recorded,271
+ALL,composite,Fayum Entrance Area,2
+ALL,composite,Memphite Region,11
+ALL,composite,Middle Egypt,8
+ALL,composite,Northern Upper Egypt,2
+ALL,composite,"Upper Egypt, Thebes",59
+ALL,composite,not recorded,35
+ALL,faience,Aegean,1
+ALL,faience,Alexandria region,2
+ALL,faience,Delta,2
+ALL,faience,Eastern Delta,399
+ALL,faience,Fayum,7
+ALL,faience,Fayum Entrance Area,6
+ALL,faience,Lower Nubia,1
+ALL,faience,Memphite Region,732
+ALL,faience,Memphite region,1
+ALL,faience,Middle Egypt,258
+ALL,faience,Middle Egypt|Middle Egypt,1
+ALL,faience,Northern Upper Egypt,79
+ALL,faience,Nubia,22
+ALL,faience,Sinai,42
+ALL,faience,Southern Upper Egypt,2
+ALL,faience,Upper Egypt,40
+ALL,faience,"Upper Egypt, Thebes",2195
+ALL,faience,"Upper Egypt, Thebes|Upper Egypt, Thebes",1
+ALL,faience,Upper Egypt; Thebes,3
+ALL,faience,Western Delta,1
+ALL,faience,not recorded,1542
+ALL,glass,Fayum,23
+ALL,glass,Fayum Entrance Area,6
+ALL,glass,Memphite Region,271
+ALL,glass,Middle Egypt,20
+ALL,glass,Northern Upper Egypt,2
+ALL,glass,"Upper Egypt, Thebes",385
+ALL,glass,not recorded,421
+ALL,metal,Alexandria Region,2
+ALL,metal,Anatolia,1
+ALL,metal,Central Delta,2
+ALL,metal,Delta,2
+ALL,metal,Eastern Delta,118
+ALL,metal,Fayum Entrance Area,64
+ALL,metal,Levant,3
+ALL,metal,Lower Egypt,13
+ALL,metal,Lower Egypt: Eastern Delta,1
+ALL,metal,Memphite Region,308
+ALL,metal,Middle Egypt,49
+ALL,metal,Northern Upper Egypt,67
+ALL,metal,Northwestern Europe,1
+ALL,metal,Nubia,5
+ALL,metal,Southern Europe,1
+ALL,metal,Southern Upper Egypt,4
+ALL,metal,"Upper Egypt, Memphite Region",1
+ALL,metal,"Upper Egypt, Thebes",623
+ALL,metal,Western Desert; Kharga Oasis,4
+ALL,metal,not recorded,498
+ALL,plant,Fayum,3
+ALL,plant,Fayum Entrance Area,7
+ALL,plant,Memphite Region,276
+ALL,plant,Middle Egypt,112
+ALL,plant,Middle Egypt|Middle Egypt,1
+ALL,plant,Northern Upper Egypt,23
+ALL,plant,Southern Upper Egypt,11
+ALL,plant,Upper Egypt,3
+ALL,plant,"Upper Egypt, Thebes",807
+ALL,plant,"Upper Egypt, Thebes or Northern Upper Egypt",1
+ALL,plant,Upper Egypt; Thebes,1
+ALL,plant,Western Desert; Kharga Oasis,5
+ALL,plant,not recorded,165
+ALL,stone,1st Cataract,3
+ALL,stone,Alexandria Region|Memphite Region,1
+ALL,stone,Anatolia,1
+ALL,stone,Central Delta,6
+ALL,stone,Eastern Delta,32
+ALL,stone,Eastern Delta or Fayum,6
+ALL,stone,Fayum,109
+ALL,stone,Fayum Entrance Area,44
+ALL,stone,"Fayum, near Qasr el-Sagha",9
+ALL,stone,Levant,9
+ALL,stone,Lower Egypt,1
+ALL,stone,Memphite Area,1
+ALL,stone,Memphite Region,1329
+ALL,stone,Memphite Region or Delta,1
+ALL,stone,Middle Egypt,593
+ALL,stone,Northern Upper Egypt,224
+ALL,stone,Northern Upper Egypt|Northern Upper Egypt,1
+ALL,stone,Nubia,18
+ALL,stone,Sinai,1
+ALL,stone,Southern Europe,1
+ALL,stone,"Southern Region, near Episkopi",3
+ALL,stone,Southern Upper Egypt,63
+ALL,stone,Southern Upper Egypt|Middle Egypt,1
+ALL,stone,Upper Egypt,3
+ALL,stone,"Upper Egypt, Thebes",3042
+ALL,stone,Western Delta,33
+ALL,stone,Western Desert; Dakhla Oasis,7
+ALL,stone,Western Desert; Kharga Oasis,14
+ALL,stone,not recorded,2576
+ALL,stone,the Delta,2
+ALL,surface,Lower Egypt,1
+ALL,surface,Memphite Region,4
+ALL,surface,Middle Egypt,1
+ALL,surface,Southern Upper Egypt,1
+ALL,surface,"Upper Egypt, Thebes",4
+ALL,surface,not recorded,22
+ALL,textile,Fayum Entrance Area,19
+ALL,textile,Fayum|Middle Egypt,1
+ALL,textile,Memphite Region,32
+ALL,textile,Middle Egypt,4
+ALL,textile,Northern Upper Egypt,3
+ALL,textile,Southern Upper Egypt,1
+ALL,textile,"Upper Egypt, Thebes",520
+ALL,textile,"Upper Egypt, Thebes|Upper Egypt, Thebes",5
+ALL,textile,Western Desert; Kharga Oasis,4
+ALL,textile,not recorded,16
+ALL,unknown,Memphite Region,6
+ALL,unknown,"Upper Egypt, Thebes",7
+ALL,unknown,not recorded,7
+Early Dynastic,animal,Fayum Entrance Area,1
+Early Dynastic,animal,Memphite Region,1
+Early Dynastic,animal,Northern Upper Egypt,28
+Early Dynastic,animal,Southern Upper Egypt,7
+Early Dynastic,animal,not recorded,4
+Early Dynastic,ceramic,Fayum,1
+Early Dynastic,ceramic,Fayum Entrance Area,4
+Early Dynastic,ceramic,Northern Upper Egypt,33
+Early Dynastic,ceramic,not recorded,1
+Early Dynastic,faience,Fayum Entrance Area,1
+Early Dynastic,faience,Memphite Region,9
+Early Dynastic,faience,Northern Upper Egypt,17
+Early Dynastic,metal,Northern Upper Egypt,12
+Early Dynastic,plant,Fayum Entrance Area,2
+Early Dynastic,plant,Northern Upper Egypt,3
+Early Dynastic,plant,Southern Upper Egypt,2
+Early Dynastic,plant,not recorded,1
+Early Dynastic,stone,Fayum,4
+Early Dynastic,stone,"Fayum, near Qasr el-Sagha",1
+Early Dynastic,stone,Memphite Region,85
+Early Dynastic,stone,Northern Upper Egypt,68
+Early Dynastic,stone,Southern Upper Egypt,3
+Early Dynastic,stone,"Upper Egypt, Thebes",3
+Early Dynastic,stone,not recorded,75
+Early Dynastic,textile,Fayum Entrance Area,4
+Late Period,animal,"Upper Egypt, Thebes",3
+Late Period,animal,not recorded,8
+Late Period,ceramic,Memphite Region,19
+Late Period,ceramic,Northern Upper Egypt,4
+Late Period,ceramic,Southern Upper Egypt,1
+Late Period,ceramic,"Upper Egypt, Thebes",27
+Late Period,ceramic,not recorded,30
+Late Period,composite,"Upper Egypt, Thebes",1
+Late Period,faience,Aegean,1
+Late Period,faience,Delta,2
+Late Period,faience,Eastern Delta,2
+Late Period,faience,Fayum,1
+Late Period,faience,Lower Nubia,1
+Late Period,faience,Memphite Region,28
+Late Period,faience,Middle Egypt,6
+Late Period,faience,Northern Upper Egypt,8
+Late Period,faience,Nubia,1
+Late Period,faience,"Upper Egypt, Thebes",163
+Late Period,faience,not recorded,463
+Late Period,glass,Memphite Region,1
+Late Period,glass,"Upper Egypt, Thebes",4
+Late Period,glass,not recorded,32
+Late Period,metal,Lower Egypt,1
+Late Period,metal,Memphite Region,64
+Late Period,metal,Northern Upper Egypt,5
+Late Period,metal,"Upper Egypt, Memphite Region",1
+Late Period,metal,"Upper Egypt, Thebes",12
+Late Period,metal,Western Desert; Kharga Oasis,4
+Late Period,metal,not recorded,127
+Late Period,plant,Memphite Region,2
+Late Period,plant,Northern Upper Egypt,1
+Late Period,plant,Southern Upper Egypt,2
+Late Period,plant,Upper Egypt,1
+Late Period,plant,"Upper Egypt, Thebes",39
+Late Period,plant,not recorded,15
+Late Period,stone,Alexandria Region|Memphite Region,1
+Late Period,stone,Central Delta,5
+Late Period,stone,Eastern Delta,2
+Late Period,stone,Memphite Region,17
+Late Period,stone,Memphite Region or Delta,1
+Late Period,stone,Northern Upper Egypt,12
+Late Period,stone,Southern Europe,1
+Late Period,stone,"Southern Region, near Episkopi",1
+Late Period,stone,Upper Egypt,1
+Late Period,stone,"Upper Egypt, Thebes",286
+Late Period,stone,Western Desert; Kharga Oasis,4
+Late Period,stone,not recorded,305
+Late Period,surface,not recorded,2
+Late Period,textile,Fayum Entrance Area,1
+Late Period,textile,Memphite Region,16
+Late Period,textile,"Upper Egypt, Thebes",9
+Late Period,textile,not recorded,1
+Middle Kingdom,animal,Levant,1
+Middle Kingdom,animal,Memphite Region,99
+Middle Kingdom,animal,Middle Egypt,3
+Middle Kingdom,animal,"Upper Egypt, Thebes",21
+Middle Kingdom,animal,not recorded,5
+Middle Kingdom,ceramic,Fayum Entrance Area,1
+Middle Kingdom,ceramic,Memphite Region,745
+Middle Kingdom,ceramic,Middle Egypt,2
+Middle Kingdom,ceramic,Northern Upper Egypt,7
+Middle Kingdom,ceramic,Southern Upper Egypt,3
+Middle Kingdom,ceramic,"Upper Egypt, Thebes",66
+Middle Kingdom,ceramic,not recorded,1
+Middle Kingdom,composite,Memphite Region,3
+Middle Kingdom,composite,Middle Egypt,2
+Middle Kingdom,composite,"Upper Egypt, Thebes",28
+Middle Kingdom,faience,Memphite Region,344
+Middle Kingdom,faience,Middle Egypt,5
+Middle Kingdom,faience,Northern Upper Egypt,6
+Middle Kingdom,faience,"Upper Egypt, Thebes",28
+Middle Kingdom,faience,not recorded,14
+Middle Kingdom,glass,Memphite Region,1
+Middle Kingdom,glass,not recorded,1
+Middle Kingdom,metal,Eastern Delta,2
+Middle Kingdom,metal,Fayum Entrance Area,63
+Middle Kingdom,metal,Levant,1
+Middle Kingdom,metal,Memphite Region,79
+Middle Kingdom,metal,Middle Egypt,19
+Middle Kingdom,metal,Northern Upper Egypt,21
+Middle Kingdom,metal,"Upper Egypt, Thebes",49
+Middle Kingdom,metal,not recorded,9
+Middle Kingdom,plant,Fayum Entrance Area,3
+Middle Kingdom,plant,Memphite Region,117
+Middle Kingdom,plant,Middle Egypt,72
+Middle Kingdom,plant,Northern Upper Egypt,2
+Middle Kingdom,plant,Southern Upper Egypt,3
+Middle Kingdom,plant,"Upper Egypt, Thebes",300
+Middle Kingdom,plant,"Upper Egypt, Thebes or Northern Upper Egypt",1
+Middle Kingdom,plant,not recorded,42
+Middle Kingdom,stone,Anatolia,1
+Middle Kingdom,stone,Eastern Delta,5
+Middle Kingdom,stone,Fayum,2
+Middle Kingdom,stone,Fayum Entrance Area,33
+Middle Kingdom,stone,Levant,2
+Middle Kingdom,stone,Memphite Region,731
+Middle Kingdom,stone,Middle Egypt,12
+Middle Kingdom,stone,Northern Upper Egypt,47
+Middle Kingdom,stone,Sinai,1
+Middle Kingdom,stone,Southern Upper Egypt,3
+Middle Kingdom,stone,Upper Egypt,1
+Middle Kingdom,stone,"Upper Egypt, Thebes",1177
+Middle Kingdom,stone,not recorded,212
+Middle Kingdom,surface,Memphite Region,4
+Middle Kingdom,surface,Middle Egypt,1
+Middle Kingdom,textile,Memphite Region,3
+Middle Kingdom,textile,Middle Egypt,4
+Middle Kingdom,textile,"Upper Egypt, Thebes",331
+Middle Kingdom,unknown,Memphite Region,2
+Middle Kingdom,unknown,"Upper Egypt, Thebes",1
+New Kingdom,animal,Fayum Entrance Area,2
+New Kingdom,animal,Memphite Region,47
+New Kingdom,animal,Middle Egypt,2
+New Kingdom,animal,Northern Upper Egypt,17
+New Kingdom,animal,Upper Egypt,4
+New Kingdom,animal,"Upper Egypt, Thebes",30
+New Kingdom,animal,Upper Egypt; Thebes,1
+New Kingdom,animal,not recorded,33
+New Kingdom,ceramic,Eastern Delta,1
+New Kingdom,ceramic,Fayum Entrance Area,2
+New Kingdom,ceramic,Memphite Region,69
+New Kingdom,ceramic,Middle Egypt,110
+New Kingdom,ceramic,Northern Upper Egypt,5
+New Kingdom,ceramic,Sinai,1
+New Kingdom,ceramic,"Upper Egypt, Thebes",2519
+New Kingdom,ceramic,Upper Egypt; Thebes,1
+New Kingdom,ceramic,not recorded,112
+New Kingdom,composite,Memphite Region,1
+New Kingdom,composite,Middle Egypt,3
+New Kingdom,composite,"Upper Egypt, Thebes",10
+New Kingdom,composite,not recorded,1
+New Kingdom,faience,Eastern Delta,392
+New Kingdom,faience,Fayum Entrance Area,5
+New Kingdom,faience,Memphite Region,277
+New Kingdom,faience,Memphite region,1
+New Kingdom,faience,Middle Egypt,241
+New Kingdom,faience,Middle Egypt|Middle Egypt,1
+New Kingdom,faience,Northern Upper Egypt,44
+New Kingdom,faience,Sinai,42
+New Kingdom,faience,Southern Upper Egypt,2
+New Kingdom,faience,Upper Egypt,39
+New Kingdom,faience,"Upper Egypt, Thebes",1250
+New Kingdom,faience,Upper Egypt; Thebes,1
+New Kingdom,faience,not recorded,857
+New Kingdom,glass,Fayum Entrance Area,3
+New Kingdom,glass,Memphite Region,269
+New Kingdom,glass,Middle Egypt,4
+New Kingdom,glass,Northern Upper Egypt,1
+New Kingdom,glass,"Upper Egypt, Thebes",378
+New Kingdom,glass,not recorded,120
+New Kingdom,metal,Eastern Delta,73
+New Kingdom,metal,Fayum Entrance Area,1
+New Kingdom,metal,Memphite Region,144
+New Kingdom,metal,Middle Egypt,6
+New Kingdom,metal,Northern Upper Egypt,23
+New Kingdom,metal,"Upper Egypt, Thebes",364
+New Kingdom,metal,not recorded,151
+New Kingdom,plant,Memphite Region,100
+New Kingdom,plant,Northern Upper Egypt,7
+New Kingdom,plant,Southern Upper Egypt,4
+New Kingdom,plant,Upper Egypt,2
+New Kingdom,plant,"Upper Egypt, Thebes",334
+New Kingdom,plant,Upper Egypt; Thebes,1
+New Kingdom,plant,not recorded,74
+New Kingdom,stone,Eastern Delta,5
+New Kingdom,stone,Fayum Entrance Area,7
+New Kingdom,stone,Levant,3
+New Kingdom,stone,Lower Egypt,1
+New Kingdom,stone,Memphite Area,1
+New Kingdom,stone,Memphite Region,221
+New Kingdom,stone,Middle Egypt,572
+New Kingdom,stone,Northern Upper Egypt,37
+New Kingdom,stone,Nubia,1
+New Kingdom,stone,"Southern Region, near Episkopi",1
+New Kingdom,stone,Southern Upper Egypt,14
+New Kingdom,stone,Southern Upper Egypt|Middle Egypt,1
+New Kingdom,stone,Upper Egypt,1
+New Kingdom,stone,"Upper Egypt, Thebes",1462
+New Kingdom,stone,not recorded,1143
+New Kingdom,surface,"Upper Egypt, Thebes",4
+New Kingdom,surface,not recorded,17
+New Kingdom,textile,Memphite Region,7
+New Kingdom,textile,Southern Upper Egypt,1
+New Kingdom,textile,"Upper Egypt, Thebes",121
+New Kingdom,textile,"Upper Egypt, Thebes|Upper Egypt, Thebes",5
+New Kingdom,textile,not recorded,3
+New Kingdom,unknown,Memphite Region,4
+New Kingdom,unknown,"Upper Egypt, Thebes",5
+New Kingdom,unknown,not recorded,4
+Old Kingdom,animal,Memphite Region,1
+Old Kingdom,animal,Southern Upper Egypt,1
+Old Kingdom,animal,not recorded,16
+Old Kingdom,ceramic,Fayum Entrance Area,2
+Old Kingdom,ceramic,Memphite Region,26
+Old Kingdom,ceramic,Northern Upper Egypt,8
+Old Kingdom,ceramic,not recorded,5
+Old Kingdom,composite,Memphite Region,7
+Old Kingdom,faience,Memphite Region,48
+Old Kingdom,faience,not recorded,2
+Old Kingdom,metal,Memphite Region,5
+Old Kingdom,metal,not recorded,6
+Old Kingdom,plant,Fayum Entrance Area,2
+Old Kingdom,plant,Memphite Region,55
+Old Kingdom,plant,Middle Egypt,2
+Old Kingdom,plant,not recorded,2
+Old Kingdom,stone,Eastern Delta,1
+Old Kingdom,stone,Fayum,7
+Old Kingdom,stone,Fayum Entrance Area,1
+Old Kingdom,stone,"Fayum, near Qasr el-Sagha",3
+Old Kingdom,stone,Levant,1
+Old Kingdom,stone,Memphite Region,233
+Old Kingdom,stone,Middle Egypt,5
+Old Kingdom,stone,Northern Upper Egypt,13
+Old Kingdom,stone,Northern Upper Egypt|Northern Upper Egypt,1
+Old Kingdom,stone,Southern Upper Egypt,14
+Old Kingdom,stone,"Upper Egypt, Thebes",2
+Old Kingdom,stone,not recorded,71
+Old Kingdom,textile,Fayum Entrance Area,5
+Old Kingdom,textile,Memphite Region,5
+Old Kingdom,unknown,not recorded,1
+Predynastic,animal,Northern Upper Egypt,13
+Predynastic,animal,Southern Upper Egypt,18
+Predynastic,animal,Upper Egypt,1
+Predynastic,animal,"Upper Egypt, Thebes",1
+Predynastic,animal,not recorded,59
+Predynastic,ceramic,Fayum Entrance Area,4
+Predynastic,ceramic,Northern Upper Egypt,45
+Predynastic,ceramic,Southern Upper Egypt,67
+Predynastic,ceramic,"Upper Egypt, Thebes",1
+Predynastic,ceramic,not recorded,107
+Predynastic,faience,Northern Upper Egypt,3
+Predynastic,faience,not recorded,1
+Predynastic,metal,Northern Upper Egypt,1
+Predynastic,metal,Southern Upper Egypt,3
+Predynastic,plant,not recorded,1
+Predynastic,stone,Eastern Delta,1
+Predynastic,stone,Fayum,57
+Predynastic,stone,"Fayum, near Qasr el-Sagha",4
+Predynastic,stone,Northern Upper Egypt,33
+Predynastic,stone,Nubia,1
+Predynastic,stone,Southern Upper Egypt,27
+Predynastic,stone,"Upper Egypt, Thebes",8
+Predynastic,stone,Western Desert; Dakhla Oasis,7
+Predynastic,stone,not recorded,188
+Predynastic,unknown,not recorded,1
+Prehistoric,animal,Western Delta,2
+Prehistoric,ceramic,Western Delta,10
+Prehistoric,plant,Fayum,1
+Prehistoric,stone,Eastern Delta,1
+Prehistoric,stone,Eastern Delta or Fayum,6
+Prehistoric,stone,Fayum,37
+Prehistoric,stone,Fayum Entrance Area,2
+Prehistoric,stone,"Fayum, near Qasr el-Sagha",1
+Prehistoric,stone,"Upper Egypt, Thebes",42
+Prehistoric,stone,Western Delta,32
+Prehistoric,stone,Western Desert; Kharga Oasis,10
+Prehistoric,stone,not recorded,12
+Ptolemaic Period,animal,Alexandria Region,1
+Ptolemaic Period,animal,Middle Egypt,1
+Ptolemaic Period,animal,Northern Upper Egypt,3
+Ptolemaic Period,animal,not recorded,5
+Ptolemaic Period,ceramic,Memphite Region,2
+Ptolemaic Period,ceramic,Southern Upper Egypt,2
+Ptolemaic Period,ceramic,"Upper Egypt, Thebes",24
+Ptolemaic Period,ceramic,not recorded,4
+Ptolemaic Period,composite,Northern Upper Egypt,2
+Ptolemaic Period,composite,not recorded,5
+Ptolemaic Period,faience,Alexandria region,2
+Ptolemaic Period,faience,Middle Egypt,1
+Ptolemaic Period,faience,Northern Upper Egypt,1
+Ptolemaic Period,faience,Upper Egypt,1
+Ptolemaic Period,faience,"Upper Egypt, Thebes",11
+Ptolemaic Period,faience,Western Delta,1
+Ptolemaic Period,faience,not recorded,44
+Ptolemaic Period,glass,Middle Egypt,1
+Ptolemaic Period,glass,not recorded,22
+Ptolemaic Period,metal,Central Delta,1
+Ptolemaic Period,metal,Delta,2
+Ptolemaic Period,metal,Eastern Delta,5
+Ptolemaic Period,metal,Lower Egypt,3
+Ptolemaic Period,metal,Memphite Region,4
+Ptolemaic Period,metal,Northern Upper Egypt,2
+Ptolemaic Period,metal,"Upper Egypt, Thebes",182
+Ptolemaic Period,metal,not recorded,102
+Ptolemaic Period,plant,Fayum,1
+Ptolemaic Period,plant,Middle Egypt,7
+Ptolemaic Period,plant,Middle Egypt|Middle Egypt,1
+Ptolemaic Period,plant,Northern Upper Egypt,1
+Ptolemaic Period,plant,"Upper Egypt, Thebes",1
+Ptolemaic Period,plant,Western Desert; Kharga Oasis,1
+Ptolemaic Period,plant,not recorded,9
+Ptolemaic Period,stone,Central Delta,1
+Ptolemaic Period,stone,Eastern Delta,1
+Ptolemaic Period,stone,Fayum Entrance Area,1
+Ptolemaic Period,stone,Memphite Region,4
+Ptolemaic Period,stone,Middle Egypt,3
+Ptolemaic Period,stone,Northern Upper Egypt,3
+Ptolemaic Period,stone,Southern Upper Egypt,1
+Ptolemaic Period,stone,"Upper Egypt, Thebes",11
+Ptolemaic Period,stone,Western Delta,1
+Ptolemaic Period,stone,not recorded,37
+Ptolemaic Period,surface,Lower Egypt,1
+Ptolemaic Period,surface,not recorded,2
+Ptolemaic Period,textile,Western Desert; Kharga Oasis,1
+Ptolemaic Period,textile,not recorded,9
+Roman Period,animal,Fayum,2
+Roman Period,animal,Middle Egypt,42
+Roman Period,animal,"Upper Egypt, Thebes",3
+Roman Period,animal,not recorded,2
+Roman Period,ceramic,Middle Egypt,9
+Roman Period,ceramic,"Upper Egypt, Thebes",10
+Roman Period,ceramic,not recorded,9
+Roman Period,composite,Middle Egypt,3
+Roman Period,composite,"Upper Egypt, Thebes",2
+Roman Period,composite,not recorded,27
+Roman Period,faience,Fayum,6
+Roman Period,faience,Memphite Region,15
+Roman Period,faience,Middle Egypt,3
+Roman Period,faience,not recorded,23
+Roman Period,glass,Fayum,23
+Roman Period,glass,Fayum Entrance Area,3
+Roman Period,glass,Middle Egypt,15
+Roman Period,glass,Northern Upper Egypt,1
+Roman Period,glass,not recorded,235
+Roman Period,metal,Alexandria Region,2
+Roman Period,metal,Anatolia,1
+Roman Period,metal,Central Delta,1
+Roman Period,metal,Levant,1
+Roman Period,metal,Lower Egypt,9
+Roman Period,metal,Lower Egypt: Eastern Delta,1
+Roman Period,metal,Memphite Region,12
+Roman Period,metal,Middle Egypt,23
+Roman Period,metal,Northwestern Europe,1
+Roman Period,metal,Southern Europe,1
+Roman Period,metal,Southern Upper Egypt,1
+Roman Period,metal,"Upper Egypt, Thebes",6
+Roman Period,metal,not recorded,81
+Roman Period,plant,Fayum,1
+Roman Period,plant,Middle Egypt,31
+Roman Period,plant,Northern Upper Egypt,9
+Roman Period,plant,"Upper Egypt, Thebes",9
+Roman Period,plant,Western Desert; Kharga Oasis,4
+Roman Period,plant,not recorded,13
+Roman Period,stone,1st Cataract,3
+Roman Period,stone,Eastern Delta,1
+Roman Period,stone,Fayum,1
+Roman Period,stone,Memphite Region,8
+Roman Period,stone,Middle Egypt,1
+Roman Period,stone,Northern Upper Egypt,4
+Roman Period,stone,Southern Upper Egypt,1
+Roman Period,stone,not recorded,33
+Roman Period,textile,Fayum|Middle Egypt,1
+Roman Period,textile,Northern Upper Egypt,3
+Roman Period,textile,"Upper Egypt, Thebes",8
+Roman Period,textile,Western Desert; Kharga Oasis,3
+Roman Period,textile,not recorded,3
+Roman Period,unknown,not recorded,1
+Second Intermediate Period,animal,Memphite Region,3
+Second Intermediate Period,animal,Nubia,3
+Second Intermediate Period,animal,"Upper Egypt, Thebes",2
+Second Intermediate Period,animal,not recorded,12
+Second Intermediate Period,ceramic,Memphite Region,4
+Second Intermediate Period,ceramic,"Upper Egypt, Thebes",2
+Second Intermediate Period,faience,Eastern Delta,1
+Second Intermediate Period,faience,Memphite Region,8
+Second Intermediate Period,faience,not recorded,15
+Second Intermediate Period,metal,Eastern Delta,16
+Second Intermediate Period,metal,Northern Upper Egypt,2
+Second Intermediate Period,metal,"Upper Egypt, Thebes",1
+Second Intermediate Period,metal,not recorded,4
+Second Intermediate Period,plant,Memphite Region,2
+Second Intermediate Period,plant,"Upper Egypt, Thebes",10
+Second Intermediate Period,stone,Eastern Delta,14
+Second Intermediate Period,stone,Levant,3
+Second Intermediate Period,stone,Memphite Region,25
+Second Intermediate Period,stone,Northern Upper Egypt,7
+Second Intermediate Period,stone,"Southern Region, near Episkopi",1
+Second Intermediate Period,stone,"Upper Egypt, Thebes",16
+Second Intermediate Period,stone,not recorded,415
+Second Intermediate Period,surface,Southern Upper Egypt,1
+Second Intermediate Period,surface,not recorded,1
+Second Intermediate Period,textile,"Upper Egypt, Thebes",1
+Second Intermediate Period,unknown,"Upper Egypt, Thebes",1
+Third Intermediate Period,animal,Middle Egypt,1
+Third Intermediate Period,animal,"Upper Egypt, Thebes",9
+Third Intermediate Period,animal,not recorded,1
+Third Intermediate Period,ceramic,Southern Upper Egypt,1
+Third Intermediate Period,ceramic,"Upper Egypt, Thebes",24
+Third Intermediate Period,ceramic,not recorded,2
+Third Intermediate Period,composite,Fayum Entrance Area,2
+Third Intermediate Period,composite,"Upper Egypt, Thebes",18
+Third Intermediate Period,composite,not recorded,2
+Third Intermediate Period,faience,Eastern Delta,4
+Third Intermediate Period,faience,Memphite Region,3
+Third Intermediate Period,faience,Middle Egypt,2
+Third Intermediate Period,faience,Nubia,21
+Third Intermediate Period,faience,"Upper Egypt, Thebes",743
+Third Intermediate Period,faience,"Upper Egypt, Thebes|Upper Egypt, Thebes",1
+Third Intermediate Period,faience,Upper Egypt; Thebes,2
+Third Intermediate Period,faience,not recorded,123
+Third Intermediate Period,glass,"Upper Egypt, Thebes",3
+Third Intermediate Period,glass,not recorded,11
+Third Intermediate Period,metal,Eastern Delta,22
+Third Intermediate Period,metal,Levant,1
+Third Intermediate Period,metal,Middle Egypt,1
+Third Intermediate Period,metal,Northern Upper Egypt,1
+Third Intermediate Period,metal,Nubia,5
+Third Intermediate Period,metal,"Upper Egypt, Thebes",9
+Third Intermediate Period,metal,not recorded,18
+Third Intermediate Period,plant,"Upper Egypt, Thebes",114
+Third Intermediate Period,plant,not recorded,8
+Third Intermediate Period,stone,Eastern Delta,1
+Third Intermediate Period,stone,Fayum,1
+Third Intermediate Period,stone,Memphite Region,5
+Third Intermediate Period,stone,Nubia,16
+Third Intermediate Period,stone,"Upper Egypt, Thebes",35
+Third Intermediate Period,stone,not recorded,85
+Third Intermediate Period,stone,the Delta,2
+Third Intermediate Period,textile,Fayum Entrance Area,9
+Third Intermediate Period,textile,Memphite Region,1
+Third Intermediate Period,textile,"Upper Egypt, Thebes",50

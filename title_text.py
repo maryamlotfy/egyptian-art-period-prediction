@@ -9,7 +9,7 @@ by a fixed blocklist **before** any feature is learned:
   supplementary names of Task 3.2, and the names found by the Task 4.8
   audit (:data:`TITLE_EXTRA_ROYAL_NAMES`);
 * names that point to one reign although they are not kings
-  (:data:`PERIOD_ASSOCIATED_NAMES`, student decision);
+  (:data:`PERIOD_ASSOCIATED_NAMES`, project decision);
 * period words (:data:`PERIOD_WORDS`);
 * period tags (:data:`BLOCKED_TAGS`).
 
@@ -35,7 +35,7 @@ TITLE_EXTRA_ROYAL_NAMES: frozenset[str] = frozenset({
     "khasekhemwy",                               # king, Early Dynastic
 })
 
-# Not royal names, but tied to a single reign (student decision, Task 4.8):
+# Not royal names, but tied to a single reign (project decision, Task 4.8):
 # the Aten is the god of Akhenaten's reign; 135 training titles, all New
 # Kingdom.
 PERIOD_ASSOCIATED_NAMES: frozenset[str] = frozenset({"aten"})

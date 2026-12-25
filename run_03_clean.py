@@ -2,7 +2,7 @@
 
 Input:  processed/egyptian_labeled.csv (from run_02_labels.py).
 Output: processed/egyptian_clean.csv and the Phase 3 tables and figure in
-outputs/ (see METHODOLOGY.md, Phase 3).
+outputs/.
 """
 
 import analyze_missing_data

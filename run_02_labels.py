@@ -2,7 +2,7 @@
 
 Input:  processed/met_egyptian_raw_subset.csv (from run_01_subset.py).
 Output: processed/egyptian_labeled.csv and the Phase 2 tables and figure in
-outputs/ (see METHODOLOGY.md, Phase 2).
+outputs/.
 """
 
 import analyze_ambiguous_periods

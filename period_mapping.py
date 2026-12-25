@@ -215,12 +215,12 @@ LABEL_GROUPS: tuple[str, ...] = (
 )
 
 
-# Decision (Task 2.3, approved by the student on 2026-12-10):
+# Decision (Task 2.3, approved on 2026-12-10):
 # only records with a certain, single-era label are used to train and
 # cross-validate models. Multi-era, uncertain ("?") and open-ended ("or later")
 # records are kept out of training but used as a separate range-check set:
 # does the model's prediction fall inside the recorded range (or at/after the
-# lower bound)? See METHODOLOGY.md, section 2.3.
+# lower bound)?
 TRAINING_LABEL_GROUPS: tuple[str, ...] = ("certain_single",)
 RANGE_CHECK_LABEL_GROUPS: tuple[str, ...] = (
     "multi_era",
@@ -229,7 +229,7 @@ RANGE_CHECK_LABEL_GROUPS: tuple[str, ...] = (
 )
 
 
-# Decisions (Task 2.4, approved by the student on 2026-12-10), based on the
+# Decisions (Task 2.4, approved on 2026-12-10), based on the
 # grouped-CV fold simulation in analyze_rare_classes.py:
 # * Paleolithic (45 records, 93% from one lot) and Neolithic (111) are merged
 #   into one "Prehistoric" class (156 records, 13 lots, present in every fold).

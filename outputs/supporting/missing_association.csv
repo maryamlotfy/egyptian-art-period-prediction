@@ -1,0 +1,19 @@
+field,factor,pct_missing,cramers_v,chi2,dof,p_value
+size,period,21.3,0.292,1976.7,10,0.0
+size,object type,21.3,0.529,6505.7,20,0.0
+size,acquisition,21.3,0.212,1047.5,6,4.847146351339988e-223
+region,period,24.6,0.404,3783.1,10,0.0
+region,object type,24.6,0.478,5311.6,20,0.0
+region,acquisition,24.6,0.55,7027.5,6,0.0
+subregion,period,28.1,0.402,3747.6,10,0.0
+subregion,object type,28.1,0.487,5503.3,20,0.0
+subregion,acquisition,28.1,0.582,7860.4,6,0.0
+excavation,period,35.8,0.4,3710.6,10,0.0
+excavation,object type,35.8,0.484,5433.6,20,0.0
+excavation,acquisition,35.8,0.617,8841.1,6,0.0
+locale,period,39.0,0.43,4294.6,10,0.0
+locale,object type,39.0,0.44,4483.8,20,0.0
+locale,acquisition,39.0,0.568,7492.1,6,0.0
+tags,period,84.0,0.098,222.6,10,3.087822458160387e-42
+tags,object type,84.0,0.342,2722.4,20,0.0
+tags,acquisition,84.0,0.071,115.9,6,1.191955902292223e-22

@@ -29,12 +29,12 @@ from period_mapping import CLASSES, ERA_INDEX, RECORD_ROLES, TRAINING_LABEL_GROU
 
 SUBSET_PATH = PROCESSED_DIR / "met_egyptian_raw_subset.csv"
 
-# Evaluation protocol from the Technical Plan.
+# Evaluation protocol of this project.
 N_SPLITS = 5
 SEEDS: tuple[int, ...] = (0, 1, 2)
 
 # Classes with fewer training records than this are examined in detail.
-# 100 is the threshold proposed in the Technical Plan: with 5 folds it gives
+# 100 is the threshold planned for this project: with 5 folds it gives
 # about 20 test records per fold if the records spread evenly.
 RARE_CLASS_THRESHOLD = 100
 

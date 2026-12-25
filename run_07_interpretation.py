@@ -6,7 +6,7 @@ Output: outputs/interpretation/ and figures.
 
 The confident errors (Task 7.6) ask the Met's public API for image addresses
 that are not stored yet; without a connection the step still works. See
-METHODOLOGY.md for the methods and RESULTS.md for the results.
+README for a summary of the results.
 """
 
 import confident_errors

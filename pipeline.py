@@ -1,9 +1,8 @@
 """Shared helper for the numbered ``run_NN_*.py`` pipeline scripts.
 
-Project structure decision (2026-12-15, student chose the "hybrid" option):
-the reusable code stays in the existing modules (``features.py``,
+The reusable code stays in the existing modules (``features.py``,
 ``build_clean_dataset.py``, ...), and a few thin, numbered scripts show the
-order in which the pipeline must be run, as the Technical Plan asks::
+order in which the pipeline must be run::
 
     run_01_subset.py    raw MetObjects.csv -> Egyptian subset
     run_02_labels.py    Phase 2: period mapping and labelled dataset
@@ -12,6 +11,7 @@ order in which the pipeline must be run, as the Technical Plan asks::
     run_05_models.py    Phase 5: models evaluated on the same folds
     run_06_evaluation.py  Phase 6: protocol checks and tuning
     run_07_interpretation.py  Phase 7: errors, lot effects, feature importance
+    run_08_supporting.py  Phase 8: rules, missing data, collection structure
 
 The run scripts contain no data logic of their own: each one only lists the
 existing ``main()`` functions of its stage and passes them to ``run_steps``.

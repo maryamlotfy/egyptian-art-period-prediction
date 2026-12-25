@@ -191,7 +191,7 @@ class BalancedVoteKNN(ClassifierMixin, BaseEstimator):
     neighbour, with class shares 0.52 and 0.006, give scores of about
     (14/15) / 0.52 = 1.8 and (1/15) / 0.006 = 10.7, so Prehistoric is
     predicted. A single neighbour of a rare class can therefore win; that
-    is the price of the correction and is reported in RESULTS.md.
+    is the price of the correction and is reported with the results.
 
     Ties are broken in favour of the class that comes first in
     ``classes_`` (alphabetical order), as in scikit-learn's own KNN.

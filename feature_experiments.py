@@ -116,6 +116,10 @@ def build_experiments() -> dict[str, Experiment]:
         "6.5", exclude=tuple(other for other in groups if other != group)) for group in groups}
     experiments["only_A_to_D"] = Experiment(
         "6.5", exclude=("E_acquisition", "F_documentation", "G_title_text"))
+    # Other steps of the ladder A-C, A-D, A-E (Task 8.3). No models: only
+    # feature_ladder.py runs them, so the outputs of Task 6.5 stay as they are.
+    experiments["only_A_to_C"] = Experiment("8.3", exclude=groups[3:], models=())
+    experiments["only_A_to_E"] = Experiment("8.3", exclude=groups[5:], models=())
     experiments["D_recorded_only"] = Experiment(
         "6.5", overrides={"D_find_context": find_place_recorded_transformer})
     experiments["C_without_missing_flag"] = Experiment(

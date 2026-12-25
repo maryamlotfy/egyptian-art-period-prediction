@@ -1,0 +1,75 @@
+period,items,records,lots,coverage,confidence,lift,largest_lot_share,lot_confidence,lot_lift,about,holds_per_lot
+Prehistoric,material=flint + type=arrowhead,34,8,0.2179,0.6071,90.3242,0.5,0.581,70.3876,object,True
+Prehistoric,acquired=gift + material=flint + size=6-14 cm,32,5,0.2051,0.6275,93.3454,0.4375,0.4545,55.0686,context,False
+Prehistoric,acquired=gift + material=flint + size=2-6 cm,23,7,0.1474,0.5111,76.0376,0.3043,0.7,84.8056,context,True
+Prehistoric,size=2-6 cm + type=arrowhead,21,8,0.1346,0.5676,84.4366,0.3333,0.7273,88.1097,object,True
+Prehistoric,material=flint + size=2-6 cm + type=arrowhead,20,8,0.1282,0.8,119.0154,0.35,0.8,96.9207,object,True
+Predynastic,material=pottery + type=jar,134,20,0.2055,0.5234,18.6318,0.3806,0.3173,8.5905,object,False
+Predynastic,type=palette,56,14,0.0859,0.8235,29.3136,0.375,0.6324,17.1232,object,True
+Predynastic,material=greywacke,50,13,0.0767,0.5051,17.9773,0.36,0.2868,7.7667,object,False
+Predynastic,material=greywacke + type=palette,46,13,0.0706,0.9583,34.112,0.3913,0.9923,26.8677,object,True
+Predynastic,type=knife,42,11,0.0644,0.5,17.7975,0.4524,0.3417,9.251,object,False
+Predynastic,material=pottery + region=Northern Upper Egypt,42,6,0.0644,0.5185,18.4567,0.619,0.3909,10.5842,context,False
+Predynastic,acquired=fund + material=greywacke,41,6,0.0629,0.5694,20.2694,0.439,0.2642,7.1527,context,False
+Predynastic,acquired=fund + material=pottery + type=bowl,39,6,0.0598,0.5,17.7975,0.3333,0.3542,9.5894,context,False
+Predynastic,material=flint + type=knife,35,10,0.0537,0.5645,20.094,0.5429,0.4643,12.571,object,False
+Early Dynastic,place=Abydos + size=2-6 cm,48,6,0.1297,0.5854,36.7167,0.5,0.6037,29.2156,context,True
+Early Dynastic,material=ivory + place=Abydos,27,7,0.073,1.0,62.7243,0.5926,1.0,48.391,context,True
+Early Dynastic,material=ivory + region=Northern Upper Egypt,27,7,0.073,0.8182,51.3199,0.5926,0.7037,34.0529,context,True
+Early Dynastic,material=stone + type=jar,24,9,0.0649,0.6,37.6346,0.625,0.5673,27.4526,object,True
+Early Dynastic,material=stone + type=bowl,23,5,0.0622,0.7419,46.5374,0.7391,0.5938,28.7321,object,True
+Old Kingdom,place=Saqqara,252,26,0.4574,0.5316,22.3928,0.5079,0.502,7.3402,context,True
+Old Kingdom,acquired=gift + region=Memphite Region,171,14,0.3103,0.5,21.0599,0.7485,0.2843,4.1577,context,False
+Old Kingdom,acquired=gift + place=Saqqara,164,10,0.2976,0.6667,28.0799,0.7805,0.516,7.5453,context,True
+Old Kingdom,material=limestone + place=Saqqara,99,16,0.1797,0.8609,36.2596,0.7374,0.6957,10.1719,context,True
+Old Kingdom,acquired=gift + material=limestone + region=Memphite Region,82,8,0.1488,0.7736,32.5832,0.8902,0.4167,6.0926,context,False
+Old Kingdom,acquired=gift + material=limestone + place=Saqqara,79,6,0.1434,0.9753,41.0798,0.9241,0.8571,12.5333,context,True
+Middle Kingdom,region=Memphite Region,2128,37,0.4488,0.534,2.6135,0.3003,0.2797,2.3959,context,False
+Middle Kingdom,acquired=fund + region=Memphite Region,2058,24,0.434,0.5848,2.8622,0.3105,0.3475,2.9761,context,False
+Middle Kingdom,place=Lisht North,1304,24,0.275,0.5299,2.5932,0.49,0.7973,6.8296,context,True
+Middle Kingdom,acquired=fund + material=limestone,1304,37,0.275,0.6186,3.0275,0.5959,0.2517,2.1556,context,False
+Middle Kingdom,place=Southern Asasif,1280,5,0.2699,0.9922,4.8562,0.8586,0.9,7.709,context,True
+Middle Kingdom,type=relief,1244,35,0.2623,0.7717,3.7769,0.6198,0.3506,3.0027,object,False
+Middle Kingdom,"material=limestone + region=Upper Egypt, Thebes",1116,24,0.2353,0.6561,3.211,0.6962,0.228,1.9531,context,False
+Middle Kingdom,"acquired=fund + material=limestone + region=Upper Egypt, Thebes",1063,12,0.2242,0.7149,3.4986,0.731,0.1557,1.3337,context,False
+Middle Kingdom,place=Lisht South,790,19,0.1666,0.9611,4.7036,0.3734,0.8932,7.6506,context,True
+Middle Kingdom,type=sealing,674,9,0.1421,0.6456,3.1596,0.4214,0.3385,2.8998,object,False
+Middle Kingdom,region=Memphite Region + type=sealing,666,6,0.1404,0.9985,4.8868,0.4264,0.8571,7.3419,context,True
+Middle Kingdom,material=clay,405,8,0.0854,0.8785,4.2996,0.6346,0.2639,2.2606,object,False
+Middle Kingdom,acquired=fund + material=clay,405,8,0.0854,0.9397,4.5989,0.6346,0.4872,4.1734,context,False
+Middle Kingdom,material=clay + region=Memphite Region,403,6,0.085,0.9805,4.7989,0.6377,0.7416,6.3522,context,True
+Middle Kingdom,material=clay + type=sealing,393,6,0.0829,0.9357,4.5795,0.6539,0.375,3.2121,object,False
+Middle Kingdom,material=linen,335,11,0.0706,0.5621,2.7509,0.609,0.1741,1.4913,object,False
+Middle Kingdom,acquired=fund + material=linen,331,10,0.0698,0.7088,3.4689,0.6163,0.3057,2.6184,context,False
+Middle Kingdom,"material=linen + region=Upper Egypt, Thebes",328,8,0.0692,0.6406,3.1353,0.622,0.2632,2.2545,context,False
+New Kingdom,place=Malqata,2711,12,0.2293,1.0,1.963,0.5614,1.0,2.3849,context,True
+New Kingdom,material=pottery,2411,79,0.2039,0.8137,1.5973,0.6288,0.5102,1.2168,object,False
+New Kingdom,"material=pottery + region=Upper Egypt, Thebes",2146,42,0.1815,0.9512,1.8672,0.7064,0.7336,1.7497,context,True
+New Kingdom,material=faience + size=up to 2 cm,1262,52,0.1067,0.8221,1.6138,0.1854,0.6271,1.4957,object,False
+New Kingdom,"region=Upper Egypt, Thebes + size=up to 2 cm",1207,38,0.1021,0.9371,1.8395,0.2129,0.7893,1.8825,context,True
+New Kingdom,"acquired=gift + region=Upper Egypt, Thebes",1162,58,0.0983,0.8639,1.6959,0.4028,0.7305,1.7422,context,True
+New Kingdom,region=Middle Egypt,938,42,0.0793,0.772,1.5154,0.5032,0.6346,1.5136,context,True
+New Kingdom,place=Amarna (Akhetaten),775,28,0.0656,1.0,1.963,0.609,1.0,2.3849,context,True
+New Kingdom,place=Valley of the Kings,713,18,0.0603,1.0,1.963,0.6003,1.0,2.3849,context,True
+New Kingdom,acquired=purchase + material=faience,700,12,0.0592,0.8393,1.6476,0.5329,0.4375,1.0433,context,False
+Third Intermediate Period,material=faience + size=6-14 cm,745,21,0.549,0.6132,10.4867,0.5342,0.1339,2.4948,object,False
+Third Intermediate Period,material=faience + place=Deir el-Bahri,710,5,0.5232,0.6749,11.5425,0.5746,0.2766,5.1542,context,False
+Third Intermediate Period,"material=faience + region=Upper Egypt, Thebes + size=6-14 cm",710,8,0.5232,0.8875,15.1784,0.5606,0.2418,4.5062,context,False
+Third Intermediate Period,acquired=fund + material=faience + size=6-14 cm,700,7,0.5158,0.8264,14.1342,0.5686,0.1074,2.0021,context,False
+Third Intermediate Period,type=shabti,552,18,0.4068,0.7254,12.4054,0.529,0.1873,3.4911,object,False
+Third Intermediate Period,material=faience + type=shabti,534,13,0.3935,0.8627,14.754,0.5468,0.2749,5.1236,object,False
+Third Intermediate Period,"region=Upper Egypt, Thebes + type=shabti",531,13,0.3913,0.8523,14.5769,0.5499,0.4169,7.7698,context,False
+Third Intermediate Period,size=6-14 cm + type=shabti,528,14,0.3891,0.9151,15.6501,0.553,0.3826,7.1294,object,False
+Third Intermediate Period,"material=faience + region=Upper Egypt, Thebes + type=shabti",521,11,0.3839,0.9775,16.7174,0.5605,0.6333,11.8026,context,True
+Third Intermediate Period,acquired=fund + type=shabti,511,10,0.3766,0.8934,15.2786,0.5714,0.3397,6.3298,context,False
+Third Intermediate Period,"acquired=fund + region=Upper Egypt, Thebes + type=shabti",507,8,0.3736,0.9477,16.2074,0.5759,0.5492,10.2341,context,True
+Third Intermediate Period,acquired=fund + size=6-14 cm + type=shabti,499,7,0.3677,0.9823,16.7994,0.5852,0.5767,10.7466,context,True
+Third Intermediate Period,acquired=fund + material=faience + type=shabti,498,6,0.367,0.9595,16.4104,0.5863,0.5,9.3178,context,True
+Late Period,acquired=gift + type=amulet,360,31,0.2063,0.5902,7.849,0.325,0.5313,4.1991,context,True
+Late Period,size=2-6 cm + type=amulet,281,41,0.161,0.5499,7.3135,0.2206,0.4402,3.4795,object,False
+Late Period,material=limestone + place=Deir el-Bahri,262,5,0.1501,0.5127,6.819,0.9466,0.1325,1.0474,context,False
+Late Period,acquired=gift + size=2-6 cm + type=amulet,219,24,0.1255,0.678,9.0175,0.2831,0.6002,4.7438,context,True
+Late Period,acquired=gift + material=faience + type=amulet,177,22,0.1014,0.6507,8.6546,0.2429,0.5795,4.5805,context,True
+Late Period,size=2-6 cm + type=inlay,125,5,0.0716,0.576,7.6611,0.92,0.1256,0.993,object,False
+Roman Period,acquired=gift + material=glass,210,10,0.2954,0.5753,18.78,0.8667,0.361,6.3973,context,False
+Roman Period,place=Oxyrhynchus (Bahnasa),118,5,0.166,1.0,32.6414,0.5339,1.0,17.7234,context,True

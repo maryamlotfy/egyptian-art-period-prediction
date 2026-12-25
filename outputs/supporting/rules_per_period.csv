@@ -1,0 +1,12 @@
+period,records,rules,object_rules,hold_per_lot,covered,model_f1
+Prehistoric,156,5,3,4,0.4487,0.4116
+Predynastic,652,9,6,2,0.4417,0.6975
+Early Dynastic,370,5,2,5,0.3081,0.5945
+Old Kingdom,551,6,0,4,0.4701,0.5544
+Middle Kingdom,4742,18,5,5,0.79,0.7707
+Second Intermediate Period,570,0,0,0,0.0,0.4439
+New Kingdom,11823,10,2,7,0.6046,0.8054
+Third Intermediate Period,1357,13,4,4,0.5844,0.6745
+Late Period,1745,6,2,3,0.4636,0.4084
+Ptolemaic Period,531,0,0,0,0.0,0.3858
+Roman Period,711,2,0,1,0.4444,0.5167
