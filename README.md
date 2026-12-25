@@ -39,8 +39,8 @@ Eight classifiers are compared: decision tree, Naive Bayes, two versions of k-ne
 Python 3.12 is needed.
 
 ```bash
-git clone https://github.com/maryamlotfy/met-egyptian-period-prediction.git
-cd met-egyptian-period-prediction
+git clone https://github.com/maryamlotfy/egyptian-art-period-prediction.git
+cd egyptian-art-period-prediction
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
